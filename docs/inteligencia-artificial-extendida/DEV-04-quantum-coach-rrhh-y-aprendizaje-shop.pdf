@@ -1,0 +1,200 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3983 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-04) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Quantum Coach RRHH: transferencia del) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (aprendizaje de Shop) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (1. Resumen y evidencia de transferencia) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (H1: reutilizar el runtime Business de Appdesplegada a trav\351s de un puente autenticado) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (produce respuestas equivalentes a las de la App para el mismo usuario, empresa y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (evidencia, sin duplicar agentes. H2: un contrato versionado y degradaci\363n controlada) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (reducen errores y cruces de contexto. M\351todo: an\341lisis de arquitectura comparativa de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Shop, Developers y Appdesplegada; se propone validaci\363n mediante pruebas pareadas, no) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (se reportan resultados productivos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (Shop aporta una experiencia concreta. Prime #64 y Appdesplegada #884 se citan en) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (COGNITIVE_COMMERCE_BRIDGE_RUNBOOK \(14 nov 2026\): contrato v2, identidad vinculada en) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (ambas aplicaciones, consentimientos expl\355citos, estado de personalizaci\363n y pruebas) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (de revocaci\363n/cambio de usuario. coach_client.py implementa cliente con timeout,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (circuito, respuestas de error tipificadas y endpoints separados de visi\363n/voz. El) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (runbook distingue CI, despliegue y prueba real. No se asume que todos los casos est\351n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (operativos hoy.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Transferible a Developers: identificaci\363n estable, autenticaci\363n de servicio,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (permisos en fuente, contrato versionado, procedencia, separaci\363n de conversaciones,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (estados claros, rollback por flags. No transferible autom\341ticamente: scopes de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (comercio, datos de medidas, memoria de ventas, secreto de servicio o rol vendedor. El) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (Coach RRHH requiere dominio BUSINESS expl\355cito.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (Appdesplegada documenta AsistenteRRHH.html, business_rrhh_v1, roles) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (PERSONAL/BUSINESS/ADMIN, memoria por organizaci\363n y recursos de equipo, bienestar y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (reportes. El estudio del 10 sep 2026 advierte posibles brechas del runtime; deben) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (revalidarse en c\363digo actual. El objetivo es reutilizar las capacidades autorizadas,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 304 Tm (no crear un asistente nuevo.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (1 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3985 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-04) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Quantum Coach RRHH: transferencia del) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (aprendizaje de Shop) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (2. Arquitectura de puente y experiencia) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Flujo: usuario autenticado -> Developers BFF -> decisi\363n de contexto -> puente) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (autenticado -> Appdesplegada / runtime Business -> cat\341logo de evidencia -> Quantum) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (Coach RRHH -> respuesta estructurada -> interfaz. El BFF no invoca una URL arbitraria) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (elegida por el usuario. La fuente revalida el sujeto, membres\355a, roles y permisos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Los datos corporativos se consultan en servidor, no se copian masivamente al prompt.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 560 Tm (Contrato nuevo propuesto business_coach_turn_v1: request_id, conversation_id,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (actor_subject \(derivado en servidor\), context=BUSINESS, organization_id validado,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (message, requested_capability, locale. Aserci\363n de servicio de corta vigencia con) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (aud, exp, jti y versi\363n; no enviar tokens en URL. Respuesta: answer, evidence_refs,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (generated_at, organization_id, partial, warnings, report_handle opcional, trace_id.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (Errores 401 sesi\363n, 403 permiso, 429 cuota, 503 fuente. No mostrar detalles internos) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (al cliente.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (Experiencia: replicar patrones de App y Shop, no el personaje comercial. Inicio con) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (preguntas sugeridas de bienestar, adopci\363n, pausas activas y reportes. Conversaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (persistente por \(subject, context, org, conversation\); cambio de contexto rota epoch) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (y descarta cach\351 incompatible. Estado de fuente y datos insuficientes expl\355citos. El) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (usuario puede volver a su espacio personal sin heredar la conversaci\363n de empresa.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (Privacidad: consultas agregadas, umbral de cohorte definido por fuente, supresi\363n de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (detalles y protecci\363n contra reidentificaci\363n mediante consultas repetidas. No acceso) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (a conversaciones privadas, respuestas individuales IF o salud de empleados. Los casos) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (laborales, env\355o, n\363mina y modificaciones quedan fuera del piloto. No usar bienestar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (para decisiones automatizadas de contrataci\363n, despido o rendimiento.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (2 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4261 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-04) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Quantum Coach RRHH: transferencia del) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (aprendizaje de Shop) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (3. Dise\361o t\351cnico de implementaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Developers: crear frontend/pages/QuantumCoachPage.tsx,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (components/coach/CoachShell.tsx y hooks/useCoachConversation.ts; adaptar AppRouter y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (sidebar por permisos y contexto. Backend: agregar routes/coach-turn.routes.ts,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (services/coach-bridge.service.ts, policy/context-authorizer.ts,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (clients/appdesplegada-client.ts. Los nombres son propuestos; reutilizar m\363dulos) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (existentes tras inventario. Incorporar flags por organizaci\363n y modo de solo lectura.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (Appdesplegada: localizar runtime can\363nico y su funci\363n de autorizaci\363n; exponer un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (adaptador interno versionado si no existe contrato compatible. Resolver actor por) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (identidad estable, consultar membres\355a en cada turno y fijar AIRole.BUSINESS.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (Reutilizar providers existentes: /api/business/team/overview/, /analytics/,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (/active_breaks/ y /api/business/wellbeing/corporate/. Generar reportes mediante) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (capacidad autorizada existente; si no est\341 disponible, devolver informe estructurado) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (sin prometer PDF.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Pseudoc\363digo: session = authenticate\(request\); ctx = resolve_context\(session,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (requested_org\); require_permission\(ctx,'coach.business.read'\); proof =) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (issue_audience_bound_assertion\(ctx\); result = coach.turn\(proof,message,conversation\);) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (verify_result_context\(result,ctx\); return redact_and_audit\(result\). En App: verify) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (proof, consume jti atomically, lookup actor, check active membership, resolve runtime) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (Business, fetch permitted evidence, reason and return.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (Presupuesto de latencia propuesto: p95 identidad/autorizaci\363n 400 ms, evidencia 1500) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (ms, razonamiento hasta 8000 ms, transporte 600 ms; medir fases, no sumar percentiles) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (como garant\355a. Paralelizar fuentes independientes con l\355mites; evitar reintentos de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 304 Tm (operaciones no idempotentes; circuito por dependencia. Reportes largos usan) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 290 Tm (estado/handle con autorizaci\363n en descarga. Fallback: respuesta parcial con fuente) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 276 Tm (ausente, nunca cifras simuladas.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (3 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3690 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-04) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Quantum Coach RRHH: transferencia del) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (aprendizaje de Shop) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (4. Experimento y referencias) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Comparaci\363n pareada: 30 preguntas sint\351ticas, 10 de bienestar, 10 de adopci\363n/pausas,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (10 de reportes y l\355mites. Ejecutar en App y Developers con misma organizaci\363n,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (ventana y fuente congelada. Evaluar exactitud num\351rica, congruencia de contexto,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (cobertura de evidencia, utilidad por dos revisores y p50/p95 de latencia. No exigir) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (igualdad textual; exigir igualdad de hechos y permisos. Registrar discrepancias y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (versi\363n. Criterio inicial: 100% de hechos num\351ricos coincidentes en conjunto de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (prueba, cero fuga, respuesta expl\355cita a evidencia ausente.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (Pruebas negativas: dos usuarios y dos empresas; org ajena; membres\355a revocada; replay) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (jti; firma/audiencia incorrecta; cambio de cuenta en misma pesta\361a; timeout y 429;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (petici\363n de informe individual; intento de acceder al \341mbito ADMIN; instrucci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (maliciosa dentro de un documento; descarga de reporte por usuario ajeno. Prueba) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (funcional: reporte agregado con fuente, periodo, muestra y fecha. Rollback por flag,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (sin borrar memoria o cuentas.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Referencias internas: Prime, docs/identity/COGNITIVE_COMMERCE_BRIDGE_RUNBOOK.md;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (COMMERCE_OMNICHANNEL_V2_FOUNDATION.md; gotogym/vendedor/coach_client.py \(main) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (dac4e38\). Appdesplegada,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (docs/architecture/QUANTUM_COACH_RRHH_BUSINESS_KNOWLEDGE_RESOURCE_ADMINISTRATION_PLAN_) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (2026-09-10.md; backend/api/urls.py. Developers) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (docs/COACH_CONTEXT_BUSINESS_ENDPOINT_MAP.md. Externas: RFC 9700; NIST AI RMF 1.0;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 355 Tm (Colombia Ley 1581/2012. Limitaci\363n: arquitectura y protocolo propuestos, no una) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 341 Tm (implementaci\363n ejecutada ni un estudio de eficacia del Coach.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (4 / 4) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000004503 00000 n 
+0000004639 00000 n 
+0000008675 00000 n 
+0000008812 00000 n 
+0000013125 00000 n 
+0000013263 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+17005
+%%EOF

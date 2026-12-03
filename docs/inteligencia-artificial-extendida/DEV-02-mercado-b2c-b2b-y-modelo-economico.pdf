@@ -1,0 +1,187 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3629 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-02) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Mercado B2C, B2B y econom\355a de plataforma) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 711 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 685 Tm (1. Resumen y oportunidad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 662 Tm (La extensi\363n de inteligencia permite que un usuario utilice capacidades GoToGym desde) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 648 Tm (otro asistente o aplicaci\363n, y que una empresa consulte informaci\363n agregada desde un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 634 Tm (ERP o sistema de RRHH. El tercer participante es el integrador, que reduce costos de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 620 Tm (conexi\363n al disponer de documentaci\363n y contratos estables. H1: una integraci\363n \372til) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 606 Tm (aumenta la recurrencia de uso respecto a un portal exclusivamente consultivo. H2: la) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 592 Tm (disponibilidad de un entorno de prueba y documentaci\363n reduce el tiempo hasta la) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 578 Tm (primera llamada v\341lida. Ninguna hip\363tesis ha sido validada con clientes.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (M\351todo: dise\361o de propuesta de valor y experimentos de mercado, con an\341lisis de las) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 541 Tm (capacidades reales y simuladas del repositorio. Rochet y Tirole \(2003\) ofrecen un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 527 Tm (marco de mercados de dos lados; su aplicaci\363n aqu\355 es conceptual: el valor para) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 513 Tm (usuarios puede aumentar cuando hay m\341s integraciones \372tiles y viceversa. No se) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 499 Tm (infiere un efecto de red ya existente ni un tama\361o de mercado.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (B2C: persona que quiere acceder a su progreso, recomendaciones, experiencias y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (conexiones desde su propio entorno de IA. B2B: responsable de RRHH o gerencia que) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 448 Tm (quiere interpretar indicadores organizacionales; TI necesita integrar sistemas sin) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 434 Tm (copiar informaci\363n sensible. Integradores: desarrolladores internos y aliados que) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 420 Tm (quieren una especificaci\363n clara, credenciales limitadas y soporte.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (Posicionamiento: una capa de interoperabilidad de bienestar y conocimiento,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (complementaria a la App y Shop. No comercializarla como diagn\363stico cl\355nico ni como) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (sistema de vigilancia laboral. No vender acceso a datos personales.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (1 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3691 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-02) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Mercado B2C, B2B y econom\355a de plataforma) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 711 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 685 Tm (2. Dise\361o de ofertas y journeys) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 662 Tm (Oferta Personal: documentaci\363n p\372blica, conexi\363n y revocaci\363n desde Mi cuenta, acceso) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 648 Tm (a datos propios seg\372n plan, consentimiento y disponibilidad. El usuario puede) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 634 Tm (vincular un cliente MCP compatible y consultar un resumen permitido. No se exige una) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 620 Tm (empresa. La inteligencia personal permanece en Appdesplegada; el portal gestiona) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 606 Tm (permisos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Oferta Business: workspace verificado, Coach RRHH, lectura de bienestar agregado,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (reportes y conexiones corporativas; las funciones dependen de membres\355a y contrato.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (TI puede configurar una aplicaci\363n y usar un entorno sint\351tico. La empresa no recibe) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 541 Tm (informaci\363n privada individual de los empleados por comprar un plan.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (Oferta Integradores: gu\355as de inicio, cat\341logo de operaciones, OpenAPI, ejemplos de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (OAuth y MCP, pruebas de compatibilidad, estado del servicio y soporte. Registro de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (aplicaciones sujeto a revisi\363n proporcional al riesgo. No prometer conectores SAP,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (Odoo u otros hasta certificar uno por uno.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (Hip\363tesis de empaquetado: incluir conexiones b\341sicas en planes vigentes cuando el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (costo lo permita; ofrecer cuotas de uso y soporte empresarial como opciones, sin) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (cambiar precios existentes. Un modelo de cobro por consumo debe mostrar unidades y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (l\355mites antes de contratar; nunca incentivar la exportaci\363n de datos sensibles.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (Journey: descubrir documentaci\363n -> autenticar -> elegir contexto -> autorizar scopes) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (-> ejecutar consulta verificable -> observar valor -> renovar o revocar. En B2B,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (a\361adir autorizaci\363n del responsable y registro de la organizaci\363n. En B2C, evitar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (pedir credenciales t\351cnicas si solo se conecta un asistente.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (2 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3556 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-02) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Mercado B2C, B2B y econom\355a de plataforma) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 711 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 685 Tm (3. Modelo cuantitativo y experimento comercial) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 662 Tm (Variables: N usuarios elegibles, a activaci\363n, r retenci\363n mensual, q llamadas) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 648 Tm (mensuales por activo, p ingreso incremental por activo, c costo variable por llamada) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 634 Tm (y F costo fijo incremental. Margen mensual simplificado M = N*a*r*\(p - q*c\) - F. No) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 620 Tm (incluye impuestos, adquisici\363n, facturaci\363n ni otros costos; no es una proyecci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 606 Tm (contable. Debe sustituirse por costos observados por proveedor y contexto.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Ejercicio hipot\351tico, moneda COP: N=1000, a=0.20, r=0.75, p=12000, q=20, c=100,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (F=1000000. Activos retenidos=150; margen unitario=10000; M=500000. Punto de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (equilibrio=100 activos retenidos. Si c=300, M=-100000; si a=0.10 con c=100,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 541 Tm (M=-250000. Los n\372meros son supuestos aritm\351ticos, no ventas, precios aprobados ni) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 527 Tm (demanda medida.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (Piloto de 4 semanas: reclutar voluntarios B2C y empresas con responsables) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (autorizados; separar cohortes por segmento. Comparar documentaci\363n actual vs gu\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (paso a paso, y portal sin consulta conversacional vs experiencia Coach si ambas son) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (seguras. Medir activaci\363n, tiempo hasta primer \351xito, repetici\363n a 7/30 d\355as, costo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 448 Tm (por resultado, CSAT y abandono. Predefinir eventos y consentimientos; evitar atribuir) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 434 Tm (causalidad con muestras peque\361as.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (Embudo: elegibles -> interesados -> autorizan -> primera llamada v\341lida -> segunda) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (semana activa -> retienen. Denominadores expl\355citos y eventos deduplicados. Una) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (conexi\363n fallida no se registra como activa. Para mercado, construir TAM/SAM/SOM con) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (fuentes externas y entrevistas, no con un porcentaje arbitrario de poblaci\363n.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (3 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3675 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-02) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Mercado B2C, B2B y econom\355a de plataforma) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 711 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 685 Tm (4. Validaci\363n de mercado y bibliograf\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 662 Tm (Criterios piloto sugeridos, no metas aprobadas: 80% de participantes autorizados) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 648 Tm (completa una consulta v\341lida sin soporte; mediana de tiempo hasta primer \351xito menor) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 634 Tm (a 15 minutos; cero accesos fuera de alcance; al menos 50% de quienes completan el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 620 Tm (primer uso repiten en 7 d\355as. Reportar intervalos de incertidumbre y causas de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 606 Tm (abandono; ajustar umbrales tras l\355nea base. No extrapolar los resultados a todo el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 592 Tm (mercado.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (Experimentos cualitativos: entrevistar a 5 usuarios personales, 5 responsables RRHH y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (5 integradores como primera muestra intencional; preguntar por tareas reales,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 541 Tm (barreras, frecuencia y disposici\363n a pagar sin inducir respuestas. Recoger evidencia) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 527 Tm (de tareas completadas, no solo satisfacci\363n declarada. Realizar pruebas de precio) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 513 Tm (solo con autorizaci\363n comercial.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (Riesgos: dependencia de compatibilidad de hosts MCP, costos de IA imprevisibles,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (fricci\363n de consentimiento y expectativas excesivas sobre reportes. Mitigaciones:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (cat\341logo de disponibilidad, cuotas, observabilidad y explicaci\363n clara de fuentes. Si) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 448 Tm (la integraci\363n no genera valor medible, simplificar o detener; no invertir en) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 434 Tm (m\372ltiples conectores antes de certificar uno.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (Referencias: Rochet y Tirole \(2003\), doi:10.1162/154247603322493212; Ghazawneh y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (Henfridsson \(2013\), doi:10.1111/j.1365-2575.2012.00406.x; NIST AI RMF \(2023\),) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (doi:10.6028/NIST.AI.100-1. Fuente de requisitos: diagn\363stico de Santiago, 1 dic 2026,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (pp. 2-4 y 7-9; Developers docs/INTEGRACIONES_ESCENARIO_REAL_2026-06-27.md. Colombia,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 355 Tm (Ley 1581 de 2012, arts. 5-6 y 9 \(validar aplicaci\363n jur\355dica antes de producci\363n\).) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (4 / 4) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000004149 00000 n 
+0000004285 00000 n 
+0000008027 00000 n 
+0000008164 00000 n 
+0000011772 00000 n 
+0000011910 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+15637
+%%EOF
