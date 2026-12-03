@@ -68,3 +68,11 @@ test('local development may use localhost without exposing production to plain H
   expect(await identityAvailable()).toBe(false);
   expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/v1/auth/identity/status', {cache:'no-store'});
 });
+
+
+test('disabled or non-success status does not permit universal login', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ok:true,json:async()=>({enabled:false,ready:true})});
+  expect(await identityAvailable()).toBe(false);
+  global.fetch = jest.fn().mockResolvedValue({ok:false,status:503});
+  expect(await identityAvailable()).toBe(false);
+});

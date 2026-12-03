@@ -62,7 +62,7 @@ const Home: React.FC = () => {
             Contacto
           </button>
           <Link to="/login" className="gtg-home-login">
-            Iniciar sesion
+            Iniciar sesión
           </Link>
         </nav>
       </header>
@@ -76,9 +76,9 @@ const Home: React.FC = () => {
             diaria: entrenamiento, descanso, nutricion y equilibrio emocional.
           </p>
           <div className="gtg-home-hero-actions">
-            <button type="button" className="gtg-home-primary-action" onClick={handleContactClick}>
-              Hablar con soporte
-            </button>
+            <Link to="/login" className="gtg-home-primary-action">
+              Acceder a GoToGym
+            </Link>
             <a className="gtg-home-secondary-action" href="#historia">
               Conocer GoToGym
             </a>
