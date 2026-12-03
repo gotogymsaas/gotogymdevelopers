@@ -46,7 +46,7 @@ export function getCapabilities(req: Request, res: Response, next: NextFunction)
 
 export async function getContext(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = await buildCoachContext(requireOAuthToken(req), req.body ?? {});
+    const data = { ...(await buildCoachContext(requireOAuthToken(req), req.body ?? {})), dataSource: 'simulated' as const };
     const response: ApiResponse<typeof data> = { success: true, data };
     res.json(response);
   } catch (err) {
@@ -66,11 +66,11 @@ export async function executeQAF(req: Request, res: Response, next: NextFunction
 
 export function getMetrics(req: Request, res: Response, next: NextFunction) {
   try {
-    const data = getAggregateMetrics(requireOAuthToken(req), {
+    const data = { ...getAggregateMetrics(requireOAuthToken(req), {
       organizationId: typeof req.query.organizationId === 'string' ? req.query.organizationId : undefined,
       period: String(req.query.period ?? '30d') as any,
       cohort: typeof req.query.cohort === 'string' ? req.query.cohort : 'all',
-    });
+    }), dataSource: 'simulated' as const };
     const response: ApiResponse<typeof data> = { success: true, data };
     res.json(response);
   } catch (err) {

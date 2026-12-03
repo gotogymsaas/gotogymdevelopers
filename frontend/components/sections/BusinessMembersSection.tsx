@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useCorporateWellbeing } from '../../hooks/useCorporateWellbeing';
+import { DemoDataNotice } from '../ui/DemoDataNotice';
 
 type MemberStatus = 'active' | 'invited' | 'inactive';
 type OperationalState = 'ok' | 'attention' | 'pending';
@@ -170,6 +171,7 @@ export const BusinessMembersSection: React.FC = () => {
 
   return (
     <section className="gtg-business-members">
+      <DemoDataNotice scope="El listado de integrantes y sus indicadores es de ejemplo." />
       <div className="gtg-business-members-hero">
         <div>
           <span className="gtg-business-kicker">Equipo empresa</span>

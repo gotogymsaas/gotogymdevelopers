@@ -8,9 +8,11 @@ import SmartwatchPage from '../pages/SmartwatchPage';
 import AppGoToGymPage from '../pages/AppGoToGymPage';
 import BusinessWellbeingPage from '../pages/BusinessWellbeingPage';
 import BusinessMembersPage from '../pages/BusinessMembersPage';
+import CoachRRHHPage from '../pages/CoachRRHHPage';
 import IntegrationsPage from '../pages/IntegrationsPage';
 import ApplicationsPage from '../pages/ApplicationsPage';
 import ConsentsPage from '../pages/ConsentsPage';
+import DocsPage from '../pages/DocsPage';
 import ProtectedRoute from './ProtectedRoute';
 
 interface AppRouterProps {
@@ -23,6 +25,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/docs" element={<DocsPage />} />
       <Route
         path="/login"
         element={<Login isAuthenticated={isAuthenticated} onLogin={onLogin} />}
@@ -68,9 +71,17 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
         )}
       />
       <Route
+        path="/coach-rrhh"
+        element={(
+          <ProtectedRoute allowedRoles={['user', 'gym', 'admin']}>
+            <CoachRRHHPage onLogout={onLogout} />
+          </ProtectedRoute>
+        )}
+      />
+      <Route
         path="/integrations"
         element={(
-          <ProtectedRoute allowedRoles={['gym', 'admin']}>
+          <ProtectedRoute allowedRoles={['user', 'gym', 'admin']}>
             <IntegrationsPage onLogout={onLogout} />
           </ProtectedRoute>
         )}
@@ -78,7 +89,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route
         path="/applications"
         element={(
-          <ProtectedRoute allowedRoles={['gym', 'admin']}>
+          <ProtectedRoute allowedRoles={['user', 'gym', 'admin']}>
             <ApplicationsPage onLogout={onLogout} />
           </ProtectedRoute>
         )}

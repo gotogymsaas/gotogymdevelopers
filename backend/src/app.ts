@@ -9,6 +9,7 @@ import applicationRoutes from './api/routes/application.routes';
 import consentRoutes from './api/routes/consent.routes';
 import oauthRoutes from './api/routes/oauth.routes';
 import coachIntegrationRoutes from './coach-integrations/routes/coach-integrations.routes';
+import { mcpRouter } from './mcp/mcp.routes';
 import { errorHandler } from './api/middlewares/error.middleware';
 
 const allowedOrigins = (process.env.CORS_ORIGINS ?? 'https://developers.gotogym.store,http://localhost:5173')
@@ -40,6 +41,7 @@ app.use('/api/v1/business/wellbeing', corporateWellbeingRoutes);
 app.use('/api/v1/applications', applicationRoutes);
 app.use('/api/v1/consents', consentRoutes);
 app.use('/api/v1/coach-integrations', coachIntegrationRoutes);
+app.use('/', mcpRouter);
 app.use('/oauth', oauthRoutes);
 app.use('/', oauthRoutes);
 

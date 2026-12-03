@@ -1,5 +1,5 @@
 /** First-party OIDC client. It is deliberately separate from /oauth (third-party IdP). */
-import { createHash, createPublicKey, randomBytes, timingSafeEqual } from 'crypto';
+import { createHash, createHmac, createPublicKey, randomBytes, randomUUID, timingSafeEqual } from 'crypto';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { saveFlow, consumeFlow, saveTicket, consumeTicket, identityStoreReady } from '../repositories/identity.repository';
 import { issueIdentitySession } from './auth.service';
@@ -86,6 +86,13 @@ export async function readiness(): Promise<boolean> {
   }
 }
 
+/** B2C: an individual has a personal context, not an artificial company membership. */
+export const personalTenant = (userId: string) => ({
+  tenantId: `personal-${userId}`,
+  organizationId: `personal-${userId}`,
+  membershipId: `personal-${userId}`,
+});
+
 // Provisioning is explicit by stable issuer+oid. Token roles, email and tenant hints are never authority.
 export function binding(subject: string): AuthUser {
   const c = config();
@@ -93,11 +100,35 @@ export function binding(subject: string): AuthUser {
   if (!Array.isArray(list)) throw new Error('identity_bindings');
   const matches = list.filter(x => x.issuer === c.issuer && x.oid === subject && x.active === true);
   if (matches.length !== 1) throw new Error('identity_not_provisioned');
-  const user = matches[0].user as AuthUser;
+  const entry = matches[0];
+  const user = (entry.contextType === 'personal' && entry.user && !entry.user.tenant
+    ? { ...entry.user, tenant: personalTenant(String(entry.user.id)) }
+    : entry.user) as AuthUser;
   if (user?.tokenType !== 'user') throw new Error('identity_bindings');
   // Shared validation with local JWT consumer, no new privilege interpretation.
   issueIdentitySession(user);
   return user;
+}
+/**
+ * Central API session. The identity is validated here (PKCE, nonce, signed id_token);
+ * the central API only trusts a signed (issuer, oid) pair and the ExternalIdentityLink it already has.
+ */
+export const centralEnabled = () => Boolean(process.env.CENTRAL_SESSION_EXCHANGE_URL && (process.env.CENTRAL_SESSION_HMAC_KEY || '').length >= 32);
+export async function centralSession(subject: string) {
+  const issuer = config().issuer;
+  const url = httpsUrl(process.env.CENTRAL_SESSION_EXCHANGE_URL);
+  const body = JSON.stringify({ issuer, oid: subject, nonce: randomUUID() });
+  const stamp = String(Math.floor(Date.now() / 1000));
+  const signature = createHmac('sha256', process.env.CENTRAL_SESSION_HMAC_KEY as string).update(stamp + '.' + body).digest('hex');
+  const response = await fetch(url, {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+    headers: { 'Content-Type': 'application/json', 'X-GTG-Dev-Timestamp': stamp, 'X-GTG-Dev-Signature': signature },
+    body,
+  });
+  if (!response.ok) throw new Error('identity_central_not_linked');
+  const payload = await response.json() as any;
+  if (!payload || payload.success !== true || typeof payload.access !== 'string' || typeof payload.refresh !== 'string') throw new Error('identity_central_invalid');
+  return { access: payload.access as string, refresh: payload.refresh as string, user: payload.user ?? {} };
 }
 export async function begin(challenge: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) throw new Error('identity_challenge');
@@ -125,7 +156,8 @@ export async function complete(state: string, code: string, browser: string) {
   // When emitted, email_verified must be a real boolean true; strings and null are not proof.
   // Entra External ID may omit the claim, so deployment must separately verify the user flow.
   if (claims.email_verified !== undefined && claims.email_verified !== true) throw new Error('identity_email');
-  binding(claims.oid);
+  // With a central exchange the central API decides whether the account is linked; otherwise explicit bindings apply.
+  if (!centralEnabled()) binding(claims.oid);
   const ticket = random();
   await saveTicket({ hash: digest(ticket), subject: claims.oid, challenge: f.challenge, expires: Date.now() + 60000 });
   return c.frontend + '#sso_ticket=' + encodeURIComponent(ticket);
@@ -133,7 +165,11 @@ export async function complete(state: string, code: string, browser: string) {
 export async function exchange(ticket: string, verifier: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(ticket) || !/^[A-Za-z0-9_-]{43,128}$/.test(verifier)) throw new Error('identity_ticket');
   const subject = await consumeTicket(digest(ticket), digest(verifier));
-  return issueIdentitySession(binding(subject));
+  if (!centralEnabled()) return issueIdentitySession(binding(subject));
+  const central = await centralSession(subject);
+  let local: ReturnType<typeof issueIdentitySession> | undefined;
+  try { local = issueIdentitySession(binding(subject)); } catch { local = undefined; }
+  return { ...(local ?? {}), central };
 }
 export function frontendOrigin() { return new URL(config().frontend).origin; }
 

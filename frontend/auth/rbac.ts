@@ -397,6 +397,31 @@ export const loginWithMockUsers = (email: string, password: string): AuthSession
   return session;
 };
 
+/** Session for an account authenticated through the central API (traditional or universal login). */
+export const buildCentralSession = (
+  central: { access?: unknown; refresh?: unknown; user?: AppDesplegadaLoginResponse['user'] },
+): AuthSession | null => {
+  if (typeof central.access !== 'string' || central.access.length === 0) {
+    return null;
+  }
+
+  const role = inferRoleFromBackendUser(central.user);
+  const email = typeof central.user?.email === 'string' ? central.user.email.toLowerCase() : '';
+  const session: AuthSession = {
+    token: central.access,
+    role,
+    email,
+    permissions: defaultPermissionsByRole(role),
+  };
+  if (typeof central.refresh === 'string') {
+    session.refreshToken = central.refresh;
+  }
+  if (typeof central.user?.username === 'string' && central.user.username.length > 0) {
+    session.username = central.user.username;
+  }
+  return session;
+};
+
 export const loginWithApi = async (email: string, password: string): Promise<AuthSession | null> => {
   try {
     const baseUrl = getApiBaseUrl().replace(/\/$/, '');

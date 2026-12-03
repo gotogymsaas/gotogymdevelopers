@@ -7,6 +7,7 @@ export type Section =
   | 'dashboard'
   | 'business-wellbeing'
   | 'business-members'
+  | 'coach-rrhh'
   | 'smartwatch'
   | 'app-gotogym'
   | 'cards'
@@ -26,6 +27,7 @@ interface AppSidebarProps {
   roleLabel: string;
   role: UserRole;
   hasBusinessAccess?: boolean;
+  userName?: string | undefined;
 }
 
 /* ── Inline SVG icons ─────────────────────────────────────────── */
@@ -146,6 +148,7 @@ const mainNav: NavItem[] = [
   { id: 'dashboard',      label: 'Dashboard',       icon: <IcoGrid />,    section: 'dashboard' },
   { id: 'business-wellbeing', label: 'Empresa',      icon: <IcoPulse />,   section: 'business-wellbeing' },
   { id: 'business-members', label: 'Equipo Empresa', icon: <IcoTeam />,    section: 'business-members' },
+  { id: 'coach-rrhh',     label: 'Coach RRHH',      icon: <IcoPulse />,   section: 'coach-rrhh' },
   { id: 'smartwatch',     label: 'Smartwatch',      icon: <IcoWatch />,   section: 'smartwatch' },
   { id: 'app-gotogym',    label: 'APP GOTO GYM',    icon: <IcoGym />,     section: 'app-gotogym' },
   { id: 'cards',          label: 'Cards',            icon: <IcoCard />,    section: 'cards' },
@@ -158,9 +161,9 @@ const mainNav: NavItem[] = [
 ];
 
 const resourceNav = [
-  { id: 'docs',      label: 'Documentación', icon: <IcoBook />,   disabled: true },
-  { id: 'apikeys',   label: 'API Keys',       icon: <IcoKey />,    disabled: true },
-  { id: 'security',  label: 'Seguridad',      icon: <IcoShield />, disabled: true },
+  { id: 'docs',      label: 'Documentación', icon: <IcoBook />,   disabled: false, href: '/docs' },
+  { id: 'apikeys',   label: 'API Keys',       icon: <IcoKey />,    disabled: true, href: undefined },
+  { id: 'security',  label: 'Seguridad',      icon: <IcoShield />, disabled: true, href: undefined },
 ];
 
 const adminModuleIcons: Record<AdminModule, React.ReactNode> = {
@@ -179,6 +182,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   roleLabel,
   role,
   hasBusinessAccess = false,
+  userName,
 }) => {
   const isUser = role === 'user';
   const isGym = role === 'gym';
@@ -190,12 +194,15 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       || item.section === 'smartwatch'
       || item.section === 'app-gotogym'
       || item.section === 'consents'
-      || (hasBusinessAccess && item.section === 'business-members'))
+      || item.section === 'integrations'
+      || item.section === 'applications'
+      || (hasBusinessAccess && (item.section === 'business-members' || item.section === 'coach-rrhh')))
     : isGym
       ? mainNav.filter(item =>
         item.section === 'dashboard'
         || item.section === 'business-wellbeing'
         || item.section === 'business-members'
+        || item.section === 'coach-rrhh'
         || item.section === 'integrations'
         || item.section === 'applications'
         || item.section === 'consents')
@@ -259,11 +266,12 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
               <button
                 key={item.id}
                 className="gtg-nav-item"
-                disabled
+                disabled={item.disabled}
+                onClick={item.href ? () => window.location.assign(item.href as string) : undefined}
                 data-label={item.label}
                 title={isCollapsed ? item.label : undefined}
                 aria-label={item.label}
-                style={{ opacity: .45, cursor: 'not-allowed' }}
+                style={item.disabled ? { opacity: .45, cursor: 'not-allowed' } : undefined}
               >
                 <span className="gtg-nav-icon">{item.icon}</span>
                 <span className="gtg-nav-label">{item.label}</span>
@@ -280,9 +288,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           <span className="gtg-env-text">Production</span>
         </div>
         <div className="gtg-sidebar-user">
-          <div className="gtg-sidebar-user-avatar">GG</div>
+          <div className="gtg-sidebar-user-avatar">{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>
           <div className="gtg-sidebar-user-info">
-            <span className="gtg-sidebar-user-name">Dev User</span>
+            <span className="gtg-sidebar-user-name">{userName || 'Mi cuenta'}</span>
             <span className="gtg-sidebar-user-role">{roleLabel}</span>
           </div>
         </div>
