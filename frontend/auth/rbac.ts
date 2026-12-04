@@ -20,6 +20,8 @@ export interface TenantContext {
 export interface AuthSession {
   token: string;
   refreshToken?: string;
+  /** Session of the Developers API, used for OAuth consent. `token` stays the central API session. */
+  nodeToken?: string;
   role: UserRole;
   email: string;
   username?: string;
@@ -246,6 +248,7 @@ const parseSession = (value: string | null): AuthSession | null => {
       return {
         token: parsed.token,
         refreshToken: typeof parsed.refreshToken === 'string' ? parsed.refreshToken : undefined,
+        nodeToken: typeof parsed.nodeToken === 'string' ? parsed.nodeToken : undefined,
         role: parsed.role,
         email: typeof parsed.email === 'string' ? parsed.email : '',
         username: typeof parsed.username === 'string' ? parsed.username : undefined,
@@ -296,6 +299,12 @@ export const clearStoredSession = (): void => {
 
 export const getAuthToken = (): string | null => {
   const token = getStoredSession()?.token ?? null;
+  return token && token !== FAKE_TOKEN ? token : null;
+};
+
+export const getNodeToken = (): string | null => {
+  const session = getStoredSession();
+  const token = session?.nodeToken ?? session?.token ?? null;
   return token && token !== FAKE_TOKEN ? token : null;
 };
 
@@ -394,6 +403,35 @@ export const loginWithMockUsers = (email: string, password: string): AuthSession
   }
 
   setStoredSession(session);
+  return session;
+};
+
+/** Session for an account authenticated through the central API (traditional or universal login). */
+export const buildCentralSession = (
+  central: { access?: unknown; refresh?: unknown; user?: AppDesplegadaLoginResponse['user'] },
+  nodeToken?: string,
+): AuthSession | null => {
+  if (typeof central.access !== 'string' || central.access.length === 0) {
+    return null;
+  }
+
+  const role = inferRoleFromBackendUser(central.user);
+  const email = typeof central.user?.email === 'string' ? central.user.email.toLowerCase() : '';
+  const session: AuthSession = {
+    token: central.access,
+    role,
+    email,
+    permissions: defaultPermissionsByRole(role),
+  };
+  if (typeof central.refresh === 'string') {
+    session.refreshToken = central.refresh;
+  }
+  if (nodeToken) {
+    session.nodeToken = nodeToken;
+  }
+  if (typeof central.user?.username === 'string' && central.user.username.length > 0) {
+    session.username = central.user.username;
+  }
   return session;
 };
 

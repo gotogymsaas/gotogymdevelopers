@@ -1,0 +1,35 @@
+export const INTEGRATION_DOC_TOPICS = ['overview', 'authentication', 'oauth', 'coach_api', 'mcp', 'data_status'] as const;
+export type IntegrationDocTopic = (typeof INTEGRATION_DOC_TOPICS)[number];
+
+export const INTEGRATION_DOCS: Record<IntegrationDocTopic, string> = {
+  overview: [
+    'GoToGym Developers es la plataforma de interoperabilidad del ecosistema GoToGym.',
+    'Permite que personas y organizaciones conecten el Quantum Coach con otras aplicaciones y asistentes de IA.',
+    'Contextos: personal (usuario sin empresa), empresarial (organización verificada) e integrador (aplicaciones externas).',
+  ].join('\n'),
+  authentication: [
+    'Los usuarios ingresan con su cuenta GoToGym (Microsoft Entra External ID) o con su acceso habitual.',
+    'La identidad se vincula por emisor y oid, nunca por correo. Los permisos los define GoToGym, no el proveedor de identidad.',
+  ].join('\n'),
+  oauth: [
+    'Las aplicaciones externas usan OAuth 2.0 Authorization Code con PKCE.',
+    'Endpoints: /oauth/authorize, /oauth/token, /oauth/introspect, /oauth/revoke. Claves públicas en /oauth/.well-known/jwks.json.',
+    'Scopes de integración: profile.read, wellbeing.read, analytics.read. El usuario debe consentir cada uno.',
+  ].join('\n'),
+  coach_api: [
+    'GET  /api/v1/coach-integrations/capabilities  (profile.read)',
+    'POST /api/v1/coach-integrations/context        (wellbeing.read)',
+    'POST /api/v1/coach-integrations/qaf/execute    (wellbeing.read)',
+    'GET  /api/v1/coach-integrations/metrics/aggregate (analytics.read)',
+  ].join('\n'),
+  mcp: [
+    'Servidor MCP (Streamable HTTP, JSON-RPC 2.0) en POST /mcp. Requiere token OAuth en el encabezado Authorization.',
+    'Descubrimiento de autorización: /.well-known/oauth-protected-resource.',
+    'Con token OAuth: get_integration_documentation, get_coach_capabilities, get_coach_context y get_aggregate_metrics (simulados).',
+    'Con sesión GoToGym (MCP_ACCEPT_CENTRAL_TOKENS=true): get_corporate_wellbeing, query_quantum_coach_rrhh, generate_business_report, get_my_coach_context.',
+  ].join('\n'),
+  data_status: [
+    'Estado de los datos: get_coach_context y get_aggregate_metrics devuelven datos simulados (dataSource: "simulated") y están apagados en producción salvo ALLOW_SIMULATED_COACH_DATA=true.',
+    'No deben usarse para decisiones sobre personas. El bienestar corporativo real se consulta desde la API central de GoToGym.',
+  ].join('\n'),
+};

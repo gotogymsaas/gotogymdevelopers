@@ -3,12 +3,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useDeveloperDashboard } from '../hooks/useDeveloperDashboard';
 import { AppHeader } from './layout/AppHeader';
 import { AppSidebar } from './layout/AppSidebar';
-import type { Section } from './layout/AppSidebar';
+import type { Section, Workspace } from './layout/AppSidebar';
 import type { UserRole } from '../auth/rbac';
-import { getRoleAccess, getRoleDisplayName } from '../auth/rbac';
+import { getRoleAccess, getRoleDisplayName, getStoredSession } from '../auth/rbac';
 import { DashboardWelcomeSection } from './sections/DashboardWelcomeSection';
 import { BusinessWellbeingSection } from './sections/BusinessWellbeingSection';
 import { BusinessMembersSection } from './sections/BusinessMembersSection';
+import { CoachRRHHSection } from './sections/CoachRRHHSection';
 import { AppGoToGymSection, AppGoToGymWidgetsSection } from './sections/AppGoToGymSection';
 import { CardsSection } from './sections/CardsSection';
 import { IntegrationsMarketplaceSection } from './sections/IntegrationsMarketplaceSection';
@@ -52,7 +53,7 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
   const roleAccess = getRoleAccess(role);
   const isAdmin = roleAccess.canViewSidebar;
   const showSidebar = isAdmin || isUser || isGym;
-  const brandedSections: Section[] = ['dashboard', 'smartwatch', 'app-gotogym', 'business-wellbeing', 'business-members'];
+  const brandedSections: Section[] = ['dashboard', 'smartwatch', 'app-gotogym', 'business-wellbeing', 'business-members', 'coach-rrhh'];
 
   const {
     data: coachContext,
@@ -75,6 +76,15 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
       )
     ),
   );
+  const [workspace, setWorkspaceState] = useState<Workspace>(() => {
+    const stored = typeof window !== 'undefined' ? window.sessionStorage.getItem('gtg_workspace') : null;
+    return stored === 'business' ? 'business' : 'personal';
+  });
+  const changeWorkspace = (next: Workspace) => {
+    setWorkspaceState(next);
+    window.sessionStorage.setItem('gtg_workspace', next);
+    navigate('/dashboard');
+  };
   const currentSection: Section = isUser
       ? location.pathname === '/smartwatch' || location.pathname === '/cards'
         ? 'smartwatch'
@@ -82,14 +92,22 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
         ? 'app-gotogym'
         : location.pathname === '/consents'
           ? 'consents'
+        : location.pathname === '/integrations'
+          ? 'integrations'
+        : location.pathname === '/applications'
+          ? 'applications'
         : location.pathname === '/business-members' && hasBusinessWorkspace
           ? 'business-members'
-          : 'dashboard'
+          : location.pathname === '/coach-rrhh' && hasBusinessWorkspace
+            ? 'coach-rrhh'
+            : 'dashboard'
     : isGym
       ? location.pathname === '/business-wellbeing'
         ? 'business-wellbeing'
         : location.pathname === '/business-members'
           ? 'business-members'
+          : location.pathname === '/coach-rrhh'
+            ? 'coach-rrhh'
           : location.pathname === '/integrations'
             ? 'integrations'
             : location.pathname === '/applications'
@@ -97,6 +115,8 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
               : location.pathname === '/consents'
                 ? 'consents'
           : 'dashboard'
+      : location.pathname === '/coach-rrhh'
+        ? 'coach-rrhh'
       : location.pathname === '/integrations'
         ? 'integrations'
         : location.pathname === '/applications'
@@ -160,8 +180,18 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
         return;
       }
 
+      if (section === 'coach-rrhh' && hasBusinessWorkspace) {
+        navigate('/coach-rrhh');
+        return;
+      }
+
       if (section === 'consents') {
         navigate('/consents');
+        return;
+      }
+
+      if (section === 'integrations' || section === 'applications') {
+        navigate(`/${section}`);
         return;
       }
 
@@ -177,6 +207,11 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
 
       if (section === 'business-members') {
         navigate('/business-members');
+        return;
+      }
+
+      if (section === 'coach-rrhh') {
+        navigate('/coach-rrhh');
         return;
       }
 
@@ -196,6 +231,11 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
       }
 
       navigate('/dashboard');
+      return;
+    }
+
+    if (isAdmin && section === 'coach-rrhh') {
+      navigate('/coach-rrhh');
       return;
     }
 
@@ -268,6 +308,13 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
 
         return <BusinessMembersSection />;
 
+      case 'coach-rrhh':
+        if (!hasBusinessWorkspace) {
+          return null;
+        }
+
+        return <CoachRRHHSection />;
+
       case 'smartwatch':
         if (!isUser) {
           return null;
@@ -322,10 +369,6 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
         );
 
       case 'integrations':
-        if (!isGym && !isAdmin) {
-          return null;
-        }
-
         return (
           <IntegrationsMarketplaceSection
             integrations={integrations}
@@ -339,10 +382,6 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
         );
 
       case 'applications':
-        if (!isGym && !isAdmin) {
-          return null;
-        }
-
         return <ApplicationsSection />;
 
       case 'consents':
@@ -392,6 +431,9 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           roleLabel={getRoleDisplayName(role)}
           role={role}
           hasBusinessAccess={hasBusinessWorkspace}
+          userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          workspace={workspace}
+          onWorkspaceChange={changeWorkspace}
         />
       )}
       <div className={`gtg-main-area${isBrandedSection ? ' gtg-main-area-dashboard-home' : ''}`}>
@@ -403,6 +445,7 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           sidebarCollapsed={sidebarCollapsed}
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
+          userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
         />
         <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}`}>
           {renderSection()}

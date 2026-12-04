@@ -12,12 +12,14 @@ interface AppHeaderProps {
   sidebarCollapsed: boolean;
   showSidebarToggle: boolean;
   onLogout: () => void;
+  userName?: string | undefined;
 }
 
 const sectionMeta: Record<Section, { title: string; desc: string }> = {
   dashboard: { title: 'Dashboard', desc: 'Vista general del sistema y metricas en tiempo real' },
   'business-wellbeing': { title: 'Bienestar Corporativo', desc: 'Panel ejecutivo agregado para empresarios y RRHH' },
   'business-members': { title: 'Equipo Empresa', desc: 'Directorio, operacion y bienestar agregado por empresa' },
+  'coach-rrhh': { title: 'Quantum Coach RRHH', desc: 'Consulta el bienestar de tu organizacion con el coach especializado' },
   smartwatch: { title: 'Smartwatch', desc: 'Tarjetas de datos de wearables y salud conectada' },
   'app-gotogym': { title: 'APP GOTO GYM', desc: 'Informacion dinamica del servicio de bienestar del usuario' },
   cards: { title: 'Cards', desc: 'Resumen de estadisticas clave de la plataforma' },
@@ -61,6 +63,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   sidebarCollapsed,
   showSidebarToggle,
   onLogout,
+  userName,
 }) => {
   const { title, desc } = sectionMeta[section];
   const { alerts, count, isOpen, toggle, close } = useNotifications(integrations);
@@ -103,7 +106,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         <button className="gtg-header-btn" title="Configuracion" aria-label="Configuracion">
           <SettingsIcon />
         </button>
-        <div className="gtg-header-avatar" title="GoToGym User">GG</div>
+        <div className="gtg-header-avatar" title={userName || 'Mi cuenta'}>{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>
       </div>
     </header>
   );

@@ -1,0 +1,59 @@
+import { identityApiOrigin } from '../../auth/identity';
+import { getNodeToken } from '../../auth/rbac';
+
+export const SCOPE_LABELS: Record<string, string> = {
+  'profile.read': 'Ver tu perfil básico de GoToGym',
+  'wellbeing.read': 'Consultar tu información de bienestar autorizada',
+  'analytics.read': 'Consultar métricas agregadas',
+  'metrics.read': 'Consultar tus métricas',
+  'devices.read': 'Ver tus dispositivos conectados',
+  'documents.read': 'Ver resúmenes de tus documentos',
+  'organization.read': 'Ver información de tu organización',
+};
+
+export type AuthorizeOutcome =
+  | { kind: 'redirect'; url: string }
+  | { kind: 'consent'; consentId: string; scopes: string[]; redirectUri: string; state: string | null };
+
+export class AuthorizeError extends Error {}
+
+const authHeaders = (): Record<string, string> => {
+  const token = getNodeToken();
+  if (!token) throw new AuthorizeError('Inicia sesión para continuar.');
+  return { Authorization: `Bearer ${token}` };
+};
+
+export const REQUIRED_PARAMS = ['client_id', 'redirect_uri', 'scope', 'code_challenge', 'code_challenge_method'] as const;
+
+export const hasRequiredParams = (params: URLSearchParams): boolean =>
+  REQUIRED_PARAMS.every(name => Boolean(params.get(name)));
+
+export async function requestAuthorization(params: URLSearchParams): Promise<AuthorizeOutcome> {
+  const response = await fetch(`${identityApiOrigin()}/oauth/authorize?${params.toString()}`, { headers: authHeaders(), cache: 'no-store' });
+  if (response.status === 401) throw new AuthorizeError('Tu sesión expiró. Inicia sesión nuevamente.');
+  if (!response.ok) throw new AuthorizeError('La aplicación no pudo ser autorizada. Revisa que la solicitud sea válida.');
+  const body = await response.json();
+  const data = body?.data ?? {};
+  if (typeof data.redirectUrl === 'string') return { kind: 'redirect', url: data.redirectUrl };
+  if (data.consentRequired === true && typeof data.consentId === 'string') {
+    return { kind: 'consent', consentId: data.consentId, scopes: Array.isArray(data.requestedScopes) ? data.requestedScopes.map(String) : [], redirectUri: params.get('redirect_uri') ?? '', state: params.get('state') };
+  }
+  throw new AuthorizeError('Respuesta de autorización inválida.');
+}
+
+const decide = async (consentId: string, action: 'authorize' | 'reject'): Promise<void> => {
+  const response = await fetch(`${identityApiOrigin()}/api/v1/consents/${encodeURIComponent(consentId)}/${action}`, {
+    method: 'POST', headers: { ...authHeaders(), 'Content-Type': 'application/json' }, body: '{}',
+  });
+  if (!response.ok) throw new AuthorizeError('No se pudo registrar tu decisión.');
+};
+
+export const approveConsent = (consentId: string) => decide(consentId, 'authorize');
+export const rejectConsent = (consentId: string) => decide(consentId, 'reject');
+
+export const deniedRedirect = (redirectUri: string, state: string | null): string => {
+  const url = new URL(redirectUri);
+  url.searchParams.set('error', 'access_denied');
+  if (state) url.searchParams.set('state', state);
+  return url.toString();
+};
