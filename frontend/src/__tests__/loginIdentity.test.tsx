@@ -21,18 +21,17 @@ beforeEach(() => {
 function mount() {
   return render(<MemoryRouter><Login isAuthenticated={false} onLogin={jest.fn()} /></MemoryRouter>);
 }
-test('universal button stays clickable and reports a failed retry without starting an unavailable service', async () => {
+test('universal button starts the real server flow even if advisory status is unavailable', async () => {
   available.mockResolvedValue(false);
   mount();
   await screen.findByText(/Pulsa Continuar con GoToGym/);
   expect(screen.getByRole('button',{name:'Continuar con GoToGym'})).toBeEnabled();
   expect(screen.getByRole('button',{name:'Iniciar sesión'})).toBeEnabled();
   fireEvent.click(screen.getByRole('button',{name:'Continuar con GoToGym'}));
-  await screen.findByText(/El servicio de acceso universal no está disponible/);
-  expect(start).not.toHaveBeenCalled();
-  expect(available).toHaveBeenCalledTimes(2);
+  await waitFor(()=>expect(start).toHaveBeenCalledTimes(1));
+  expect(available).toHaveBeenCalledTimes(1);
 });
-test('universal button starts only when the backend reports ready', async () => {
+test('universal button starts when the backend reports ready', async () => {
   available.mockResolvedValue(true);
   mount();
   const button = screen.getByRole('button',{name:'Continuar con GoToGym'});
@@ -51,10 +50,9 @@ test('failed universal start restores habitual access and reports an actionable 
   expect(screen.getByRole('button',{name:'Iniciar sesión'})).toBeEnabled();
 });
 
-test('a later click can recover when readiness changes from false to true', async () => {
-  available.mockResolvedValueOnce(false).mockResolvedValue(true);
+test('an unresolved readiness request does not block starting the real login flow', async () => {
+  available.mockImplementation(()=>new Promise(()=>{}));
   mount();
-  await screen.findByText(/Pulsa Continuar con GoToGym/);
   fireEvent.click(screen.getByRole('button',{name:'Continuar con GoToGym'}));
   await waitFor(()=>expect(start).toHaveBeenCalledTimes(1));
 });
