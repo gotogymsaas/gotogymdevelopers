@@ -44,7 +44,17 @@ const BLOCKS: DocBlock[] = [
     lines: [
       'POST /mcp (Streamable HTTP, JSON-RPC 2.0) con token OAuth en Authorization.',
       'Descubrimiento: /.well-known/oauth-protected-resource.',
-      'Herramientas: get_integration_documentation, get_coach_capabilities, get_coach_context, get_aggregate_metrics.',
+      'Con token OAuth: get_integration_documentation, get_coach_capabilities, get_coach_context y get_aggregate_metrics (estos dos simulados).',
+      'Con tu sesión GoToGym (si está habilitado): get_corporate_wellbeing, query_quantum_coach_rrhh, generate_business_report y get_my_coach_context.',
+    ],
+  },
+  {
+    id: 'erp',
+    title: 'Integración con ERP y RR. HH.',
+    lines: [
+      'Hoy se integra por API REST o MCP; los conectores nativos (SAP, Odoo, otros) están pendientes.',
+      'Pasos: registra tu aplicación, obtén un token con Authorization Code y PKCE, y llama a la API con Bearer.',
+      'GET /api/v1/docs/openapi.json (especificación OpenAPI 3.1)',
     ],
   },
   {

@@ -62,3 +62,13 @@ describe('contexto personal B2C', () => {
     expect(personalTenant('ana')).toEqual({ tenantId: 'personal-ana', organizationId: 'personal-ana', membershipId: 'personal-ana' });
   });
 });
+
+describe('OpenAPI', () => {
+  it('publica el documento sin autenticación y declara OAuth y MCP', async () => {
+    const res = await request(app).get('/api/v1/docs/openapi.json');
+    expect(res.status).toBe(200);
+    expect(res.body.openapi).toBe('3.1.0');
+    expect(Object.keys(res.body.paths)).toEqual(expect.arrayContaining(['/mcp', '/oauth/token', '/api/v1/coach-integrations/capabilities']));
+    expect(res.body.components.securitySchemes.oauth2.flows.authorizationCode.scopes['wellbeing.read']).toBeDefined();
+  });
+});

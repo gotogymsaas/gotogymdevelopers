@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { CoachChatError, sendCoachMessage } from '../../src/services/coachChatService';
+import { CoachChatError, requestBusinessReport, sendCoachMessage } from '../../src/services/coachChatService';
+import { getBusinessMembers } from '../../src/services/businessMembersService';
 
 interface ChatMessage {
   id: number;
@@ -31,6 +32,28 @@ export const CoachRRHHSection: React.FC = () => {
   const [error, setError] = useState('');
   const [sessionId, setSessionId] = useState<number | null>(null);
   const nextId = useRef(1);
+  const [reporting, setReporting] = useState(false);
+
+  const downloadReport = async () => {
+    if (reporting) return;
+    setError('');
+    setReporting(true);
+    try {
+      const { organizationId } = await getBusinessMembers();
+      if (!organizationId) throw new CoachChatError('forbidden', 'No encontramos una organización asociada a tu cuenta.');
+      const { blob, filename } = await requestBusinessReport(organizationId);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err instanceof CoachChatError ? err.message : 'No se pudo generar el informe.');
+    } finally {
+      setReporting(false);
+    }
+  };
 
   const submit = async (text: string) => {
     const message = text.trim();
@@ -148,6 +171,14 @@ export const CoachRRHHSection: React.FC = () => {
           disabled={sending}
           style={{ flex: 1, minHeight: '48px', borderRadius: '999px', border: `1px solid ${palette.border}`, background: 'transparent', color: '#fff', padding: '0 18px' }}
         />
+        <button
+          type="button"
+          onClick={() => { void downloadReport(); }}
+          disabled={reporting}
+          style={{ minHeight: '48px', padding: '0 18px', borderRadius: '999px', border: `1px solid ${palette.gold}`, background: 'transparent', color: palette.gold, cursor: 'pointer' }}
+        >
+          {reporting ? 'Generando…' : 'Informe PDF'}
+        </button>
         <button
           type="submit"
           disabled={sending || draft.trim().length === 0}

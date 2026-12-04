@@ -75,3 +75,26 @@ export const sendCoachMessage = async (message: string, sessionId?: number | nul
     throw new CoachChatError('unavailable', 'El Quantum Coach no está disponible en este momento. Inténtalo de nuevo.');
   }
 };
+
+export const BUSINESS_REPORT_PATH = '/api/business/reports/generate/';
+
+/** Generates the authorized executive report in the central API and returns the PDF. */
+export const requestBusinessReport = async (organizationId: number): Promise<{ blob: Blob; filename: string }> => {
+  try {
+    const response = await api.post(BUSINESS_REPORT_PATH, {
+      organization_id: organizationId,
+      report_type: 'hr_monthly',
+      artifact_format: 'pdf',
+    }, { responseType: 'blob' });
+    const disposition = String(response.headers?.['content-disposition'] ?? '');
+    return {
+      blob: response.data as Blob,
+      filename: /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'informe-rrhh.pdf',
+    };
+  } catch (error) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    if (status === 401) throw new CoachChatError('unauthorized', 'Tu sesión expiró. Inicia sesión nuevamente.');
+    if (status === 403) throw new CoachChatError('forbidden', 'Tu rol no tiene acceso a informes de esta organización.');
+    throw new CoachChatError('unavailable', 'No se pudo generar el informe en este momento.');
+  }
+};

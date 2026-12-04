@@ -24,6 +24,8 @@ Variables (Configuración > Variables de entorno), aplicar todas juntas para un 
 | `JWT_SECRET` | secreto largo y aleatorio (desde Key Vault) |
 | `CORS_ORIGINS` | `https://developers.gotogym.store` |
 | `MCP_PUBLIC_BASE_URL` | origen público HTTPS del backend, sin ruta |
+| `MCP_ACCEPT_CENTRAL_TOKENS` | `true` solo si se quiere que clientes MCP usen la sesión GoToGym (bienestar real, coach e informes); por defecto `false` |
+| `ALLOW_SIMULATED_COACH_DATA` | no definir en producción (los datos simulados quedan apagados) |
 | `CENTRAL_SESSION_EXCHANGE_URL` | `https://api.gotogym.store/api/identity/developers/session/` |
 | `CENTRAL_SESSION_HMAC_KEY` | clave compartida de 32+ caracteres, desde Key Vault |
 

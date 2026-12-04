@@ -34,3 +34,13 @@ describe('coachChatService', () => {
     expect(err.kind).toBe(kind);
   });
 });
+
+describe('requestBusinessReport', () => {
+  it('pide el PDF a la API central y extrae el nombre del archivo', async () => {
+    const { requestBusinessReport } = await import('../services/coachChatService');
+    post.mockResolvedValue({ data: new Blob(['x']), headers: { 'content-disposition': 'attachment; filename="rrhh.pdf"' } });
+    const result = await requestBusinessReport(7);
+    expect(result.filename).toBe('rrhh.pdf');
+    expect(post).toHaveBeenCalledWith('/api/business/reports/generate/', { organization_id: 7, report_type: 'hr_monthly', artifact_format: 'pdf' }, { responseType: 'blob' });
+  });
+});

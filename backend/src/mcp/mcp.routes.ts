@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 import * as OAuthService from '../services/oauth.service';
-import { MCP_TOOLS, SUPPORTED_SCOPES, scopesOf } from './mcp.tools';
+import { MCP_TOOLS, SUPPORTED_SCOPES, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
 
@@ -52,10 +52,17 @@ mcpRouter.post('/mcp', async (req, res) => {
   if (!authorization.toLowerCase().startsWith('bearer ')) {
     return challenge(req, res);
   }
-  const token = await OAuthService.introspectToken(authorization.slice(7).trim());
-  if (!token.active) {
+  const bearer = authorization.slice(7).trim();
+  const token = await OAuthService.introspectToken(bearer);
+  // A GoToGym session (JWT) is accepted only when explicitly enabled; the central API authorizes every call.
+  const centralSession = !token.active && centralTokensAccepted() && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(bearer);
+  if (!token.active && !centralSession) {
     return challenge(req, res, 'invalid_token');
   }
+  const context: McpContext = token.active ? { token, bearer } : { bearer };
+  const available = (tool: McpTool): boolean => token.active
+    ? Boolean(tool.requiredScope && scopesOf(token).includes(tool.requiredScope))
+    : Boolean(tool.central || tool.requiredScope === 'profile.read');
 
   const body = req.body as { jsonrpc?: string; id?: unknown; method?: string; params?: Record<string, unknown> } | unknown[];
   if (Array.isArray(body) || !body || typeof body !== 'object' || body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
@@ -80,9 +87,8 @@ mcpRouter.post('/mcp', async (req, res) => {
     case 'ping':
       return res.json(rpcResult(id, {}));
     case 'tools/list': {
-      const granted = scopesOf(token);
       return res.json(rpcResult(id, {
-        tools: MCP_TOOLS.filter(tool => granted.includes(tool.requiredScope)).map(({ name, title, description, inputSchema }) => ({
+        tools: MCP_TOOLS.filter(available).map(({ name, title, description, inputSchema }) => ({
           name, title, description, inputSchema,
         })),
       }));
@@ -92,12 +98,12 @@ mcpRouter.post('/mcp', async (req, res) => {
       if (!tool) {
         return res.json(rpcError(id, -32602, 'Herramienta desconocida.'));
       }
-      if (!scopesOf(token).includes(tool.requiredScope)) {
+      if (!available(tool)) {
         return challenge(req, res, 'insufficient_scope');
       }
       try {
         const args = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<string, unknown>;
-        return res.json(rpcResult(id, toolText(await tool.run(token, args))));
+        return res.json(rpcResult(id, toolText(await tool.run(context, args))));
       } catch (error) {
         const message = error instanceof Error ? error.message : 'La herramienta no pudo completarse.';
         return res.json(rpcResult(id, toolText({ error: message }, true)));

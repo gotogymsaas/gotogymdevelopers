@@ -3,16 +3,39 @@ import { buildCoachContext } from '../coach-integrations/services/coach-context-
 import { getAggregateMetrics } from '../coach-integrations/services/aggregate-metrics.service';
 import { parseGrantedScopes } from '../coach-integrations/services/third-party-consent-policy.service';
 import type { DeveloperScope } from '../types/developer-scopes';
+import { buildCorporateWellbeingQuery } from '../services/corporate-wellbeing.service';
+import { centralGetJson, centralPostBinary, centralPostJson } from './central-api';
 import { INTEGRATION_DOCS, INTEGRATION_DOC_TOPICS, type IntegrationDocTopic } from './integration-docs';
 
 export interface McpTool {
   name: string;
   title: string;
   description: string;
-  requiredScope: DeveloperScope;
+  /** OAuth tools need a scope of the Developers token; central tools use the user's own GoToGym session. */
+  requiredScope?: DeveloperScope;
+  central?: boolean;
   inputSchema: Record<string, unknown>;
-  run: (token: OAuthIntrospectionResponse, args: Record<string, unknown>) => Promise<unknown> | unknown;
+  run: (context: McpContext, args: Record<string, unknown>) => Promise<unknown> | unknown;
 }
+
+export interface McpContext {
+  token?: OAuthIntrospectionResponse;
+  bearer: string;
+}
+
+/** Simulated generators are never served in production unless explicitly allowed. */
+export const simulatedDataAllowed = (): boolean =>
+  process.env.NODE_ENV !== 'production' || process.env.ALLOW_SIMULATED_COACH_DATA === 'true';
+
+const oauthToken = (context: McpContext): OAuthIntrospectionResponse => {
+  if (!context.token) throw new Error('Esta herramienta requiere un token OAuth de Developers.');
+  return context.token;
+};
+const requireSimulated = () => {
+  if (!simulatedDataAllowed()) {
+    throw Object.assign(new Error('Esta fuente de datos aún no está conectada a información real.'), { code: 'DATA_SOURCE_UNAVAILABLE' });
+  }
+};
 
 export const COACH_CAPABILITIES = {
   contracts: ['quantum_coach.context.v1', 'quantum_coach.qaf_execution.v1', 'quantum_coach.aggregate_metrics.v1'],
@@ -46,7 +69,7 @@ export const MCP_TOOLS: McpTool[] = [
       properties: { topic: { type: 'string', enum: INTEGRATION_DOC_TOPICS, description: 'Tema a consultar. Por defecto, overview.' } },
       additionalProperties: false,
     },
-    run: (_token, args) => {
+    run: (_context, args) => {
       const topic = (typeof args.topic === 'string' ? args.topic : 'overview') as IntegrationDocTopic;
       if (!INTEGRATION_DOC_TOPICS.includes(topic)) {
         throw Object.assign(new Error('Tema de documentación no disponible.'), { code: 'INVALID_TOPIC' });
@@ -72,10 +95,13 @@ export const MCP_TOOLS: McpTool[] = [
       properties: { includeDocuments: { type: 'boolean' } },
       additionalProperties: false,
     },
-    run: async (token, args) => ({
-      ...(await buildCoachContext(token, { includeDocuments: args.includeDocuments === true } as never)),
-      ...SIMULATED,
-    }),
+    run: async (context, args) => {
+      requireSimulated();
+      return {
+        ...(await buildCoachContext(oauthToken(context), { includeDocuments: args.includeDocuments === true } as never)),
+        ...SIMULATED,
+      };
+    },
   },
   {
     name: 'get_aggregate_metrics',
@@ -90,16 +116,78 @@ export const MCP_TOOLS: McpTool[] = [
       },
       additionalProperties: false,
     },
-    run: (token, args) => ({
-      ...getAggregateMetrics(token, {
-        period: (typeof args.period === 'string' ? args.period : '30d') as never,
-        cohort: typeof args.cohort === 'string' ? args.cohort : 'all',
-      }),
-      ...SIMULATED,
+    run: (context, args) => {
+      requireSimulated();
+      return {
+        ...getAggregateMetrics(oauthToken(context), {
+          period: (typeof args.period === 'string' ? args.period : '30d') as never,
+          cohort: typeof args.cohort === 'string' ? args.cohort : 'all',
+        }),
+        ...SIMULATED,
+      };
+    },
+  },
+  // Real data: the user's own GoToGym session is used and the central API authorizes each call.
+  {
+    name: 'get_corporate_wellbeing',
+    title: 'Bienestar corporativo',
+    description: 'Indicadores agregados de bienestar de tu organización (7 a 180 días). Solo operadores de empresa.',
+    central: true,
+    inputSchema: { type: 'object', properties: { days: { type: 'integer', minimum: 7, maximum: 180 }, org: { type: 'string' } }, additionalProperties: false },
+    run: async (context, args) => {
+      const query = buildCorporateWellbeingQuery(args);
+      const search = new URLSearchParams({ days: String(query.days ?? 30), ...(query.org ? { org: query.org } : {}) });
+      return centralGetJson(context.bearer, `/api/business/wellbeing/corporate/?${search}`);
+    },
+  },
+  {
+    name: 'query_quantum_coach_rrhh',
+    title: 'Consultar al Quantum Coach RRHH',
+    description: 'Hace una consulta al Quantum Coach de Recursos Humanos (solo lectura, información agregada y autorizada).',
+    central: true,
+    inputSchema: {
+      type: 'object',
+      properties: { message: { type: 'string', minLength: 1, maxLength: 2000 }, session_id: { type: 'integer' } },
+      required: ['message'],
+      additionalProperties: false,
+    },
+    run: (context, args) => {
+      const message = typeof args.message === 'string' ? args.message.trim() : '';
+      if (!message) throw new Error('El mensaje es obligatorio.');
+      return centralPostJson(context.bearer, '/api/agents/business/message/', {
+        message, page: 'developers-mcp', ...(Number.isInteger(args.session_id) ? { session_id: args.session_id } : {}),
+      });
+    },
+  },
+  {
+    name: 'generate_business_report',
+    title: 'Generar informe empresarial',
+    description: 'Genera un informe autorizado de tu organización y lo devuelve codificado en base64.',
+    central: true,
+    inputSchema: {
+      type: 'object',
+      properties: { organization_id: { type: 'integer' }, report_type: { type: 'string', default: 'hr_monthly' }, artifact_format: { type: 'string', enum: ['pdf'], default: 'pdf' } },
+      required: ['organization_id'],
+      additionalProperties: false,
+    },
+    run: (context, args) => centralPostBinary(context.bearer, '/api/business/reports/generate/', {
+      organization_id: args.organization_id,
+      report_type: typeof args.report_type === 'string' ? args.report_type : 'hr_monthly',
+      artifact_format: 'pdf',
     }),
+  },
+  {
+    name: 'get_my_coach_context',
+    title: 'Mi contexto del Quantum Coach',
+    description: 'Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa.',
+    central: true,
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: context => centralGetJson(context.bearer, '/api/coach_context/?include_text=true'),
   },
 ];
 
 export const scopesOf = (token: OAuthIntrospectionResponse): DeveloperScope[] => parseGrantedScopes(token.scope);
 
-export const SUPPORTED_SCOPES: DeveloperScope[] = Array.from(new Set(MCP_TOOLS.map(tool => tool.requiredScope)));
+export const SUPPORTED_SCOPES: DeveloperScope[] = Array.from(new Set(MCP_TOOLS.flatMap(tool => (tool.requiredScope ? [tool.requiredScope] : []))));
+
+export const centralTokensAccepted = (): boolean => process.env.MCP_ACCEPT_CENTRAL_TOKENS === 'true';

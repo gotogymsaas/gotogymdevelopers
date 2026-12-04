@@ -10,6 +10,7 @@ import consentRoutes from './api/routes/consent.routes';
 import oauthRoutes from './api/routes/oauth.routes';
 import coachIntegrationRoutes from './coach-integrations/routes/coach-integrations.routes';
 import { mcpRouter } from './mcp/mcp.routes';
+import { openApiDocument } from './docs/openapi';
 import { errorHandler } from './api/middlewares/error.middleware';
 
 const allowedOrigins = (process.env.CORS_ORIGINS ?? 'https://developers.gotogym.store,http://localhost:5173')
@@ -31,6 +32,11 @@ app.get('/health', (_req, res) => {
     status: 'ok',
     timestamp: new Date().toISOString(),
   });
+});
+
+app.get('/api/v1/docs/openapi.json', (req, res) => {
+  const origin = (process.env.MCP_PUBLIC_BASE_URL ?? `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  res.json(openApiDocument(origin));
 });
 
 app.use('/api/integrations', integrationRoutes);

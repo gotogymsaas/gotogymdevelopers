@@ -18,6 +18,11 @@ export type Section =
   | 'results'
   | 'notifications';
 
+export type Workspace = 'personal' | 'business';
+
+const PERSONAL_SECTIONS: Section[] = ['dashboard', 'smartwatch', 'app-gotogym', 'integrations', 'applications', 'consents'];
+const BUSINESS_USER_SECTIONS: Section[] = ['dashboard', 'coach-rrhh', 'business-members', 'integrations', 'applications', 'consents'];
+
 interface AppSidebarProps {
   active: Section;
   onNavigate: (section: Section) => void;
@@ -28,6 +33,8 @@ interface AppSidebarProps {
   role: UserRole;
   hasBusinessAccess?: boolean;
   userName?: string | undefined;
+  workspace?: Workspace;
+  onWorkspaceChange?: ((workspace: Workspace) => void) | undefined;
 }
 
 /* ── Inline SVG icons ─────────────────────────────────────────── */
@@ -183,20 +190,15 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   role,
   hasBusinessAccess = false,
   userName,
+  workspace = 'personal',
+  onWorkspaceChange,
 }) => {
   const isUser = role === 'user';
   const isGym = role === 'gym';
   const isAdmin = role === 'admin';
 
   const visibleMainNav = isUser
-    ? mainNav.filter(item =>
-      item.section === 'dashboard'
-      || item.section === 'smartwatch'
-      || item.section === 'app-gotogym'
-      || item.section === 'consents'
-      || item.section === 'integrations'
-      || item.section === 'applications'
-      || (hasBusinessAccess && (item.section === 'business-members' || item.section === 'coach-rrhh')))
+    ? mainNav.filter(item => item.section && (hasBusinessAccess && workspace === 'business' ? BUSINESS_USER_SECTIONS : PERSONAL_SECTIONS).includes(item.section))
     : isGym
       ? mainNav.filter(item =>
         item.section === 'dashboard'
@@ -218,6 +220,27 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           <span className="gtg-brand-tag">Developers</span>
         </div>
       </div>
+
+      {hasBusinessAccess && isUser && onWorkspaceChange && !isCollapsed && (
+        <div role="group" aria-label="Espacio de trabajo" style={{ display: 'flex', gap: '6px', margin: '4px 14px 12px' }}>
+          {(['personal', 'business'] as Workspace[]).map(option => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={workspace === option}
+              onClick={() => onWorkspaceChange(option)}
+              style={{
+                flex: 1, minHeight: '34px', borderRadius: '999px', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem',
+                border: '1px solid rgba(0, 214, 203, 0.5)',
+                background: workspace === option ? 'rgba(0, 214, 203, 0.18)' : 'transparent',
+                color: workspace === option ? '#fff' : '#b8b8b8',
+              }}
+            >
+              {option === 'personal' ? 'Personal' : 'Empresarial'}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* ── Nav ── */}
       <nav className="gtg-sidebar-nav">

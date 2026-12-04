@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useDeveloperDashboard } from '../hooks/useDeveloperDashboard';
 import { AppHeader } from './layout/AppHeader';
 import { AppSidebar } from './layout/AppSidebar';
-import type { Section } from './layout/AppSidebar';
+import type { Section, Workspace } from './layout/AppSidebar';
 import type { UserRole } from '../auth/rbac';
 import { getRoleAccess, getRoleDisplayName, getStoredSession } from '../auth/rbac';
 import { DashboardWelcomeSection } from './sections/DashboardWelcomeSection';
@@ -76,6 +76,15 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
       )
     ),
   );
+  const [workspace, setWorkspaceState] = useState<Workspace>(() => {
+    const stored = typeof window !== 'undefined' ? window.sessionStorage.getItem('gtg_workspace') : null;
+    return stored === 'business' ? 'business' : 'personal';
+  });
+  const changeWorkspace = (next: Workspace) => {
+    setWorkspaceState(next);
+    window.sessionStorage.setItem('gtg_workspace', next);
+    navigate('/dashboard');
+  };
   const currentSection: Section = isUser
       ? location.pathname === '/smartwatch' || location.pathname === '/cards'
         ? 'smartwatch'
@@ -423,6 +432,8 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           role={role}
           hasBusinessAccess={hasBusinessWorkspace}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          workspace={workspace}
+          onWorkspaceChange={changeWorkspace}
         />
       )}
       <div className={`gtg-main-area${isBrandedSection ? ' gtg-main-area-dashboard-home' : ''}`}>
