@@ -1,0 +1,195 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3656 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-03) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Identidad universal y experiencia adaptativa) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (multicontexto) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (1. Resumen y diagn\363stico reproducible) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (H1: separar identidad, contexto y autorizaci\363n permite una experiencia \372nica sin) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (otorgar privilegios empresariales a usuarios personales. M\351todo: inspecci\363n del flujo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (de login, rutas y servicios de Developers, contraste con documentaci\363n Microsoft y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (evidencias visuales de la interfaz. El tenant de Entra existe seg\372n las capturas; no) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (se ha inspeccionado su configuraci\363n privada.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 560 Tm (En Developers, Login.tsx solo muestra Continuar con GoToGym cuando identityAvailable) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (devuelve true. frontend/auth/identity.ts exige VITE_IDENTITY_API_URL, distinta de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (api.gotogym.store. frontend/.env.production declara \372nicamente VITE_API_URL; el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (workflow de build no inyecta expl\355citamente el origen de identidad. Esto explica) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (plausiblemente la ausencia del bot\363n, pero requiere inspecci\363n del bundle y del) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (endpoint real para confirmaci\363n productiva.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (El backend identity.service.ts usa OIDC, PostgreSQL para flujos y tickets, y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (OIDC_BINDINGS_JSON para aprovisionar un sujeto issuer+oid expl\355citamente.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (auth.service.ts requiere organizaci\363n y membres\355a incluso para el usuario personal.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (AppRouter.tsx restringe integraciones y aplicaciones a gym/admin; por otro lado los) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (scopes OAuth incluyen end_user. La inconsistencia es real en c\363digo.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (El token de Developers es local y firmado para su propio consumo; el frontend y el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (proxy corporativo env\355an credenciales a Django. No se ha confirmado aceptaci\363n del) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (token OIDC local por Django. Nunca resolverlo compartiendo secretos o deshabilitando) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (validaci\363n de audiencia. Mantener el login legacy durante el canario.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (1 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3843 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-03) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Identidad universal y experiencia adaptativa) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (multicontexto) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (2. Modelo de identidad y autorizaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Identidad I=\(issuer, oid\) verificada por Entra; la asociaci\363n con un usuario interno) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (es una operaci\363n del servidor, no del navegador ni una coincidencia de email.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (Contexto C es PERSONAL\(subject\) o BUSINESS\(subject, org, membership\). Una identidad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (puede tener cero o varias membres\355as. Integraci\363n es una capacidad adicional, no un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (tercer dominio de datos. El espacio PERSONAL no requiere organizationId ficticio.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 560 Tm (Pol\355tica formal: Permit\(I,C,T,R\) = verified\(I\) AND linked\(I\) AND scope\(T,R\) AND) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (audience\(T,R\) AND context_match\(C,R\) AND grant_current\(C,R\). Para BUSINESS se a\361ade) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (active_membership\(I,org\) AND role_permission AND cohort_policy. Para PERSONAL se) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (exige resource.subject=subject. Denegar por defecto en ausencia de evidencia; validar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (de nuevo en la fuente. Los claims de rol no sustituyen la membres\355a can\363nica.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 481 Tm (Persistencia propuesta: external_identity\(issuer,oid,user_id\),) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (membership\(user_id,org_id,role,status\),) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (grant\(subject,context,client,scope,version,expires,revoked_at\),) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (session\(subject,context,epoch,expiry\). Restricci\363n \372nica issuer+oid; migraciones) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (aditivas; vinculaci\363n de cuenta existente mediante prueba de posesi\363n autenticada o) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (flujo aprobado. JIT para nuevas cuentas personales solo si la pol\355tica de registro y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (las pruebas de vinculaci\363n lo permiten. No sobrescribir perfiles ni planes.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (UX: documentaci\363n p\372blica; login universal preferente y alternativa legacy temporal;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (selector Personal/Organizaci\363n tras login; nombre verificado del operador; Mis) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (conexiones, Mis permisos, Coach, documentaci\363n y estado. En Business, indicadores y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (Coach RRHH. Si no hay datos, mostrar ausencia y fecha, no ejemplos disfrazados.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (2 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3831 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-03) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Identidad universal y experiencia adaptativa) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (multicontexto) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (3. Implementaci\363n t\351cnica y despliegue) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (P0 preflight: inventariar backend Node, DNS, TLS, CORS exacto y disponibilidad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (PostgreSQL; verificar registro independiente Developers en Entra, callback) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (/api/v1/auth/identity/callback, user flow com\372n y issuer exacto de discovery.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (Configurar credenciales por identidad administrada y Key Vault. No copiar secreto de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Shop o App. Definir VITE_IDENTITY_API_URL en build, recompilar y verificar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (/api/v1/auth/identity/status. El bot\363n solo se habilita con ready/enabled y un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (canario real.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (Cambios Developers: backend/src/services/identity.service.ts y auth.service.ts:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (sustituir lista est\341tica como fuente definitiva por consulta de identidad y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (membres\355as autorizadas, admitiendo PERSONAL sin organizaci\363n; actualizar tipos,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (repositorios y JWT/validadores; frontend/auth/identity.ts, rbac.ts y AppRouter.tsx:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (roles por contexto, rutas de conexiones personales, nombre y selector. No otorgar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (permisos por fallback de frontend.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Puente Django: usar un token de acceso con audiencia espec\355fica emitido por un broker) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (confiable, o una aserci\363n interna de corta duraci\363n con issuer, subject, audience,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (context, exp, jti y validaci\363n/replay en Appdesplegada. El backend resuelve identidad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (y membres\355a antes de consultar datos. No reenviar un ID token, ni un token destinado) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (al MCP, como credencial Django.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (Secuencia: staging -> migraciones -> backend fuente -> backend consumidor -> frontend) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (-> usuario canario -> dos usuarios y dos empresas -> activaci\363n gradual. Monitorear) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (401/403, callback fallido y latencia. Rollback: apagar flags de nueva ruta, preservar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (usuarios, migraciones, consentimientos y sesiones legacy v\341lidas.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (3 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4035 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-03) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Identidad universal y experiencia adaptativa) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (multicontexto) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (4. Pruebas, aceptaci\363n y referencias) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Matriz m\355nima: usuario personal sin organizaci\363n entra; usuario con dos empresas) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (cambia contexto sin mezclar historial; usuario sin membres\355a recibe 403; miembro) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (revocado pierde acceso; token de audiencia incorrecta o expirado se rechaza; callback) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (repetido no emite sesi\363n; correo coincidente con oid distinto no vincula; logout y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (cambio de cuenta limpian contexto; misma cuenta conserva planes y datos en App y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (Shop. Ejecutar pruebas negativas tambi\351n contra la API, no solo UI.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (M\351trica: tasa de login = sesiones v\341lidas / intentos elegibles; cobertura de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (migraci\363n = cuentas vinculadas y verificadas / cuentas elegibles; latencia p95 desde) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (inicio hasta sesi\363n disponible. Gates sugeridos: 100% de escenarios canario cr\355ticos,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (cero acceso cruzado en pruebas, evidencia de rollback y ausencia de regresi\363n legacy.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (No inferir seguridad completa de los resultados.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (Experimento de dise\361o: comparar una pol\355tica basada solo en rol global con pol\355tica) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (por sujeto/contexto/membres\355a. Casos: personal propio \(permitir\), personal ajeno) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (\(denegar\), Business propio activo \(permitir\), Business ajeno \(denegar\), membres\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (revocada \(denegar\). La pol\355tica contextual especifica el resultado esperado; no se) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (ejecut\363 contra producci\363n.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (Referencias: Microsoft Learn, External ID / customers /) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (how-to-user-flow-add-application; concept-planning-your-solution. RFC 9700, OAuth 2.0) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (Security BCP, 2025: rfc-editor.org/rfc/rfc9700.html. RFC 8707, Resource Indicators.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (Developers docs/identity/DEPLOYMENT_IDENTITY.md y VALIDATION.md;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (frontend/auth/identity.ts; backend/src/services/identity.service.ts; AppRouter.tsx.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (Prime docs/identity/PRIME_PRODUCCION_RUNBOOK_2026_11_05.md. Limitaci\363n: no hay sesi\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 304 Tm (Entra real verificada en esta investigaci\363n.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (4 / 4) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000004176 00000 n 
+0000004312 00000 n 
+0000008206 00000 n 
+0000008343 00000 n 
+0000012226 00000 n 
+0000012364 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+16451
+%%EOF
