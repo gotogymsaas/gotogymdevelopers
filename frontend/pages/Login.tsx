@@ -47,22 +47,38 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
-  const [identityEnabled, setIdentityEnabled] = useState(false);
+  const [identityEnabled, setIdentityEnabled] = useState<boolean | null>(null);
+  const [identityStarting, setIdentityStarting] = useState(false);
   const identityStarted = useRef(false);
   useEffect(() => {
-    void identityAvailable().then(setIdentityEnabled);
+    let active = true;
+    void identityAvailable().then(enabled => { if (active) setIdentityEnabled(enabled); });
     if (!identityStarted.current) {
       identityStarted.current = true;
       void finishIdentity().then(done => { if (done) { onLogin(); navigate('/dashboard', { replace: true }); } }).catch(e => setErrorMessage(e.message));
     }
+    return () => { active = false; };
   }, [navigate, onLogin]);
 
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const handleIdentityStart = async () => {
+    if (identityEnabled !== true || identityStarting || isSubmitting) return;
+    setErrorMessage('');
+    setIdentityStarting(true);
+    try {
+      await startIdentity();
+    } catch {
+      setErrorMessage('No se pudo iniciar el acceso con GoToGym. Inténtalo nuevamente o utiliza tu acceso habitual.');
+      setIdentityStarting(false);
+    }
+  };
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (identityStarting || isSubmitting) return;
     setErrorMessage('');
 
     if (!email.trim() || !password.trim()) {
@@ -75,7 +91,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     try {
       const session = await loginWithApi(email, password);
       if (!session) {
-        setErrorMessage('Credenciales invalidas o backend no disponible.');
+        setErrorMessage('Credenciales inválidas o servicio no disponible.');
         return;
       }
 
@@ -139,13 +155,31 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           La plataforma inteligente para construir, integrar y evolucionar soluciones digitales de bienestar y salud.
         </p>
         <p style={{ margin: '0 0 34px', color: '#929292', textAlign: 'center', fontSize: '0.94rem' }}>
-          Accede con tu cuenta para comenzar.
+          Accede con tu cuenta GoToGym para comenzar.
         </p>
 
         <div style={{ width: '100%', maxWidth: '420px' }}>
-          {identityEnabled && <button type="button" onClick={() => { void startIdentity().catch(() => setErrorMessage('No se pudo iniciar el acceso con GoToGym.')); }} style={{ ...inputStyle, cursor: 'pointer', marginBottom: '24px', color: '#e3c269' }}>Continuar con GoToGym</button>}
+          <button
+            type="button"
+            disabled={identityEnabled !== true || identityStarting || isSubmitting}
+            onClick={() => { void handleIdentityStart(); }}
+            aria-describedby="identity-status"
+            style={{
+              ...inputStyle, minHeight: '60px', borderRadius: '999px',
+              border: '2px solid #00d6cb', fontWeight: 800, color: '#ffffff',
+              cursor: identityEnabled === true && !identityStarting && !isSubmitting ? 'pointer' : 'not-allowed',
+              opacity: identityEnabled === true ? 1 : 0.55,
+              background: 'rgba(0, 214, 203, 0.09)',
+            }}
+          >
+            {identityStarting ? 'Conectando...' : 'Continuar con GoToGym'}
+          </button>
+          <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
+            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'El acceso universal aún no está disponible. Puedes ingresar con tu acceso habitual.'}
+          </p>
+          <p style={{ textAlign: 'center', color: '#c7c7c7', marginBottom: '20px', fontSize: '0.9rem' }}>O inicia sesión con tu acceso habitual</p>
           <label htmlFor="email" style={{ display: 'block', marginBottom: '14px', color: '#d9d9d9', fontWeight: 700 }}>
-            Email
+            Correo electrónico
             <input
               id="email"
               type="email"
@@ -158,7 +192,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           </label>
 
           <label htmlFor="password" style={{ display: 'block', marginBottom: '24px', color: '#d9d9d9', fontWeight: 700 }}>
-            Password
+            Contraseña
             <input
               id="password"
               type="password"
@@ -172,7 +206,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || identityStarting}
             style={{
               width: '100%',
               minHeight: '60px',
@@ -187,7 +221,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
               boxShadow: '0 0 18px rgba(227, 194, 105, 0.22)',
             }}
           >
-            {isSubmitting ? 'Iniciando...' : 'Iniciar sesion'}
+            {isSubmitting ? 'Iniciando...' : 'Iniciar sesión'}
           </button>
 
           {errorMessage && (
@@ -197,7 +231,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           )}
 
           <p style={{ marginTop: '18px', fontSize: '0.78rem', color: '#8b8b8b', lineHeight: 1.5, textAlign: 'center' }}>
-            Usa las credenciales reales de GoToGym. La consola consume el backend productivo con JWT.
+            Tu acceso habitual sigue disponible durante la transición al acceso universal.
           </p>
         </div>
 

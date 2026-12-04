@@ -27,5 +27,5 @@ jobs:
         working-directory: backend
       - run: npm ci --ignore-scripts && npm run build
         working-directory: frontend
-      - run: npm test -- --runInBand src/__tests__/identity.test.ts
+      - run: npm test -- --runInBand src/__tests__/identity.test.ts src/__tests__/loginIdentity.test.tsx
         working-directory: frontend
