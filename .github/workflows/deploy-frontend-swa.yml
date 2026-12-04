@@ -32,7 +32,7 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_IDENTITY_API_URL: ${{ vars.VITE_IDENTITY_API_URL }}
+          VITE_IDENTITY_API_URL: ${{ vars.VITE_IDENTITY_API_URL || 'https://api-gotogym-developers.azurewebsites.net' }}
         run: npm run build
 
       - name: Validate SWA deployment token
