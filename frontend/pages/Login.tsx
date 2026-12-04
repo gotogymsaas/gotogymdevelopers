@@ -65,10 +65,17 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
   }
 
   const handleIdentityStart = async () => {
-    if (identityEnabled !== true || identityStarting || isSubmitting) return;
+    if (identityStarting || isSubmitting) return;
     setErrorMessage('');
     setIdentityStarting(true);
     try {
+      if (!await identityAvailable()) {
+        setIdentityEnabled(false);
+        setErrorMessage('El servicio de acceso universal no está disponible en este momento. Vuelve a intentarlo o utiliza tu acceso habitual.');
+        setIdentityStarting(false);
+        return;
+      }
+      setIdentityEnabled(true);
       await startIdentity();
     } catch {
       setErrorMessage('No se pudo iniciar el acceso con GoToGym. Inténtalo nuevamente o utiliza tu acceso habitual.');
@@ -161,21 +168,21 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
         <div style={{ width: '100%', maxWidth: '420px' }}>
           <button
             type="button"
-            disabled={identityEnabled !== true || identityStarting || isSubmitting}
+            disabled={identityStarting || isSubmitting}
             onClick={() => { void handleIdentityStart(); }}
             aria-describedby="identity-status"
             style={{
               ...inputStyle, minHeight: '60px', borderRadius: '999px',
               border: '2px solid #00d6cb', fontWeight: 800, color: '#ffffff',
-              cursor: identityEnabled === true && !identityStarting && !isSubmitting ? 'pointer' : 'not-allowed',
-              opacity: identityEnabled === true ? 1 : 0.55,
+              cursor: !identityStarting && !isSubmitting ? 'pointer' : 'not-allowed',
+              opacity: identityStarting || isSubmitting ? 0.65 : 1,
               background: 'rgba(0, 214, 203, 0.09)',
             }}
           >
             {identityStarting ? 'Conectando...' : 'Continuar con GoToGym'}
           </button>
           <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
-            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'El acceso universal aún no está disponible. Puedes ingresar con tu acceso habitual.'}
+            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Pulsa Continuar con GoToGym para volver a comprobar el acceso universal. También puedes usar tu acceso habitual.'}
           </p>
           <p style={{ textAlign: 'center', color: '#c7c7c7', marginBottom: '20px', fontSize: '0.9rem' }}>O inicia sesión con tu acceso habitual</p>
           <label htmlFor="email" style={{ display: 'block', marginBottom: '14px', color: '#d9d9d9', fontWeight: 700 }}>
