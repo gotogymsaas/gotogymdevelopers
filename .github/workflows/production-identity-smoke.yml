@@ -1,0 +1,64 @@
+name: Production identity smoke (public)
+on:
+  push:
+    branches: [diagnostics/production-identity-smoke]
+    paths: ['.github/workflows/production-identity-smoke.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe public endpoints without credentials
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, urllib.parse, json, secrets, hashlib, base64, re
+          base = "https://api-gotogym-developers.azurewebsites.net"
+          frontend = "https://developers.gotogym.store"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect)
+          def probe(label, url, headers=None):
+              try:
+                  r = client.open(urllib.request.Request(url, headers=headers or {}), timeout=15)
+              except urllib.error.HTTPError as e:
+                  r = e
+              except Exception as e:
+                  print(label, "network_error", type(e).__name__, flush=True)
+                  return None, {}, b""
+              with r:
+                  body = r.read(2000000)
+                  h = r.headers
+                  print(label, "HTTP", r.code, "CORS", h.get("Access-Control-Allow-Origin", "none"), flush=True)
+                  return r.code, h, body
+          def safe_json(label, body, allowed):
+              try:
+                  d = json.loads(body)
+                  print(label, {k: d[k] for k in allowed if k in d and isinstance(d[k], (str, bool, int))}, flush=True)
+              except Exception:
+                  print(label, "non_json", flush=True)
+          origin = {"Origin": frontend}
+          _, _, b = probe("health", base + "/health", origin)
+          safe_json("health", b, ["success", "service", "status"])
+          _, _, b = probe("identity_status", base + "/api/v1/auth/identity/status", origin)
+          safe_json("identity_status", b, ["enabled", "ready", "error"])
+          challenge = base64.urlsafe_b64encode(hashlib.sha256(secrets.token_bytes(32)).digest()).decode().rstrip("=")
+          code, h, b = probe("identity_start", base + "/api/v1/auth/identity/start?challenge=" + challenge)
+          if code in (301, 302, 303, 307, 308):
+              loc = urllib.parse.urlsplit(h.get("Location", ""))
+              print("identity_start_redirect_host", loc.hostname, "path", loc.path, flush=True)
+              print("identity_start_cookie_present", bool(h.get("Set-Cookie")), flush=True)
+          else:
+              safe_json("identity_start", b, ["error"])
+          _, _, b = probe("frontend_login", frontend + "/login")
+          html = b.decode("utf-8", "replace")
+          match = re.search(r'<script[^>]+src="([^"]+\.js)"', html)
+          if match:
+              asset = urllib.parse.urljoin(frontend, match.group(1))
+              if urllib.parse.urlsplit(asset).netloc == urllib.parse.urlsplit(frontend).netloc:
+                  _, _, js = probe("frontend_js", asset)
+                  print("frontend_bundle_has_identity_api", base.encode() in js, flush=True)
+                  print("frontend_bundle_has_previous_retry_message", b"volver a comprobar el acceso universal" in js, flush=True)
+          PY
