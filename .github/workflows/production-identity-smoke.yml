@@ -61,4 +61,16 @@ jobs:
                   _, _, js = probe("frontend_js", asset)
                   print("frontend_bundle_has_identity_api", base.encode() in js, flush=True)
                   print("frontend_bundle_has_previous_retry_message", b"volver a comprobar el acceso universal" in js, flush=True)
+          issuer = "https://fe3cd367-0570-48e7-8a35-a777b62cc6f9.ciamlogin.com/fe3cd367-0570-48e7-8a35-a777b62cc6f9/v2.0"
+          for label, url in [
+              ("entra_discovery_guid", issuer + "/.well-known/openid-configuration"),
+              ("entra_discovery_domain", "https://gotogymidentity.ciamlogin.com/fe3cd367-0570-48e7-8a35-a777b62cc6f9/v2.0/.well-known/openid-configuration")
+          ]:
+              code, _, body = probe(label, url)
+              if code == 200:
+                  try:
+                      doc = json.loads(body)
+                      print(label, "issuer_exact", doc.get("issuer") == issuer, "https_endpoints", all(urllib.parse.urlsplit(doc.get(k, "")).scheme == "https" for k in ["authorization_endpoint","token_endpoint","jwks_uri"]), flush=True)
+                  except Exception:
+                      print(label, "invalid_metadata", flush=True)
           PY
