@@ -1,0 +1,117 @@
+import request from 'supertest';
+import app from '../src/app';
+import { resetDynamicRegistrationLimits } from '../src/services/dynamic-client.service';
+import { personalUser } from '../src/services/identity.service';
+import { issueIdentitySession } from '../src/services/auth.service';
+
+const registration = { client_name: 'ChatGPT', redirect_uris: ['https://chatgpt.com/connector/oauth/callback'], scope: 'profile.read wellbeing.read', token_endpoint_auth_method: 'none' };
+
+beforeEach(() => resetDynamicRegistrationLimits());
+
+describe('registro dinámico (RFC 7591) y metadatos', () => {
+  it('anuncia el endpoint de registro en ambos documentos de metadatos', async () => {
+    for (const path of ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration']) {
+      const res = await request(app).get(path);
+      expect(res.body.registration_endpoint).toMatch(/\/oauth\/register$/);
+      expect(res.body.code_challenge_methods_supported).toEqual(['S256']);
+    }
+  });
+
+  it('registra un cliente público y no emite secreto', async () => {
+    const res = await request(app).post('/oauth/register').send(registration);
+    expect(res.status).toBe(201);
+    expect(res.body.client_id).toMatch(/^gtg_dyn_/);
+    expect(res.body.client_secret).toBeUndefined();
+    expect(res.body.token_endpoint_auth_method).toBe('none');
+  });
+
+  it('rechaza redirecciones inseguras, secretos y scopes no permitidos', async () => {
+    const bad = (body: object) => request(app).post('/oauth/register').send({ ...registration, ...body });
+    expect((await bad({ redirect_uris: ['http://evil.example/cb'] })).body.error).toBe('invalid_redirect_uri');
+    expect((await bad({ redirect_uris: ['https://x.example/cb#frag'] })).status).toBe(400);
+    expect((await bad({ token_endpoint_auth_method: 'client_secret_post' })).body.error).toBe('invalid_client_metadata');
+    expect((await bad({ scope: 'profile.read analytics.read' })).body.error).toBe('invalid_client_metadata');
+    expect((await request(app).post('/oauth/register').send({})).status).toBe(400);
+  });
+
+  it('acepta loopback para clientes locales y limita el ritmo de registros', async () => {
+    expect((await request(app).post('/oauth/register').send({ ...registration, redirect_uris: ['http://127.0.0.1:8123/cb'] })).status).toBe(201);
+    let last = 0;
+    for (let i = 0; i < 25; i += 1) last = (await request(app).post('/oauth/register').send(registration)).status;
+    expect(last).toBe(429);
+  });
+});
+
+describe('flujo del navegador', () => {
+  it('redirige la navegación sin cabecera a la página de consentimiento conservando la consulta', async () => {
+    const res = await request(app).get('/oauth/authorize?client_id=abc&state=xyz&code_challenge=c');
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toMatch(/^https:\/\/developers\.gotogym\.store\/authorize\?/);
+    expect(res.headers.location).toContain('client_id=abc');
+    expect(res.headers.location).toContain('state=xyz');
+  });
+
+  it('con cabecera pero sin sesión válida responde 401 y no redirige', async () => {
+    const res = await request(app).get('/oauth/authorize?client_id=abc').set('Authorization', 'Bearer invalido');
+    expect(res.status).toBe(401);
+  });
+});
+
+describe('sesión personal para cuentas centrales', () => {
+  it('solo tiene permisos propios y contexto personal', () => {
+    const user = personalUser('11111111-2222-4333-8444-555555555555', 'ana@empresa.co');
+    const session = issueIdentitySession(user);
+    expect(session.role).toBe('end_user');
+    expect(session.user.scopes.every(scope => scope.endsWith(':self'))).toBe(true);
+    expect(session.user.tenant.organizationId).toBe(user.tenant.organizationId);
+    expect(session.user.tenant.organizationId.startsWith('personal-')).toBe(true);
+  });
+
+  it('no concede acceso a otra organización', () => {
+    const { tenant } = personalUser('abc');
+    expect(tenant.organizationId).not.toBe('org-1');
+  });
+});
+
+describe('flujo completo: registro, consentimiento, token y MCP', () => {
+  it('un cliente MCP registrado obtiene un token y usa las herramientas permitidas', async () => {
+    const verifier = 'v'.repeat(64);
+    const challenge = require('crypto').createHash('sha256').update(verifier).digest('base64url');
+    const redirect = 'https://chatgpt.com/connector/oauth/callback';
+    const client = (await request(app).post('/oauth/register').send({ client_name: 'Prueba', redirect_uris: [redirect], scope: 'profile.read wellbeing.read' })).body;
+    const session = issueIdentitySession(personalUser('11111111-2222-4333-8444-555555555555', 'ana@empresa.co'));
+    const bearer = { Authorization: `Bearer ${session.token}` };
+    const query = new URLSearchParams({ client_id: client.client_id, redirect_uri: redirect, scope: 'profile.read wellbeing.read', code_challenge: challenge, code_challenge_method: 'S256', state: 'st' });
+
+    const first = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+    expect(first.status).toBe(200);
+    expect(first.body.data.consentRequired).toBe(true);
+
+    const approved = await request(app).post(`/api/v1/consents/${first.body.data.consentId}/authorize`).set(bearer).send({});
+    expect(approved.status).toBeLessThan(300);
+
+    const second = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+    expect(second.body.data.redirectUrl).toContain('code=');
+    expect(second.body.data.redirectUrl).toContain('state=st');
+    const code = new URL(second.body.data.redirectUrl).searchParams.get('code');
+
+    const tokens = await request(app).post('/oauth/token').send({ grant_type: 'authorization_code', client_id: client.client_id, code, redirect_uri: redirect, code_verifier: verifier });
+    expect(tokens.status).toBe(200);
+    expect(tokens.body.access_token).toBeTruthy();
+
+    const reuse = await request(app).post('/oauth/token').send({ grant_type: 'authorization_code', client_id: client.client_id, code, redirect_uri: redirect, code_verifier: verifier });
+    expect(reuse.status).toBeGreaterThanOrEqual(400);
+
+    const list = await request(app).post('/mcp').set('Authorization', `Bearer ${tokens.body.access_token}`).send({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+    const names = list.body.result.tools.map((tool: { name: string }) => tool.name);
+    expect(names).toEqual(expect.arrayContaining(['get_integration_documentation', 'get_coach_context']));
+    expect(names).not.toContain('get_aggregate_metrics');
+  });
+
+  it('un cliente de otro registro no puede usar una redirección distinta', async () => {
+    const client = (await request(app).post('/oauth/register').send({ redirect_uris: ['https://app.example/cb'] })).body;
+    const session = issueIdentitySession(personalUser('abc', 'a@b.co'));
+    const res = await request(app).get(`/oauth/authorize?${new URLSearchParams({ client_id: client.client_id, redirect_uri: 'https://evil.example/cb', scope: 'profile.read', code_challenge: 'c'.repeat(43), code_challenge_method: 'S256' })}`).set('Authorization', `Bearer ${session.token}`);
+    expect(res.status).toBe(400);
+  });
+});

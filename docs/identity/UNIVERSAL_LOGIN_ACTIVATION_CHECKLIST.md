@@ -24,6 +24,9 @@ Variables (Configuración > Variables de entorno), aplicar todas juntas para un 
 | `JWT_SECRET` | secreto largo y aleatorio (desde Key Vault) |
 | `CORS_ORIGINS` | `https://developers.gotogym.store` |
 | `MCP_PUBLIC_BASE_URL` | origen público HTTPS del backend, sin ruta |
+| `OAUTH_ISSUER` | origen público HTTPS del backend, sin ruta (por defecto apunta al frontend y los metadatos OAuth quedarían mal) |
+| `OAUTH_CONSENT_URL` | `https://developers.gotogym.store/authorize` (página de consentimiento) |
+| `GTG_DATA_FILE` | `/home/data/gotogym-developers-store.json` para que aplicaciones, consentimientos y claves OAuth persistan entre reinicios |
 | `MCP_ACCEPT_CENTRAL_TOKENS` | `true` solo si se quiere que clientes MCP usen la sesión GoToGym (bienestar real, coach e informes); por defecto `false` |
 | `ALLOW_SIMULATED_COACH_DATA` | no definir en producción (los datos simulados quedan apagados) |
 | `CENTRAL_SESSION_EXCHANGE_URL` | `https://api.gotogym.store/api/identity/developers/session/` |
@@ -60,3 +63,9 @@ Con `contextType: "personal"` el backend crea el contexto `personal-<id>`. Empre
 ## 6. Pendiente de otros equipos
 - Rotar el secreto de cliente de Entra si su valor llegó a mostrarse en pantalla o capturas.
 - API central: activar `DEVELOPERS_SESSION_ENABLED`, definir la clave HMAC y el emisor permitido, y desplegar la rama `feat/developers-session-exchange` de `appdesplegada`.
+
+## 7. Conexión de clientes MCP (ChatGPT, Claude y similares)
+- El servidor anuncia `/.well-known/oauth-authorization-server` con `registration_endpoint` (`POST /oauth/register`, RFC 7591). Los clientes se registran solos como clientes públicos con PKCE; solo pueden pedir `profile.read` y `wellbeing.read`.
+- `GET /oauth/authorize` desde un navegador redirige a `OAUTH_CONSENT_URL`; la persona inicia sesión, ve los permisos y autoriza o cancela. Al volver, el cliente canjea el código en `/oauth/token`.
+- Limitación conocida: el almacén OAuth es un archivo JSON local (una sola instancia del App Service). Para varias instancias o alta disponibilidad hay que migrarlo a PostgreSQL.
+- Probado localmente de punta a punta: registro, consentimiento en el navegador, código, token y herramientas MCP.

@@ -445,6 +445,7 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           sidebarCollapsed={sidebarCollapsed}
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
+          userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
         />
         <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}`}>
           {renderSection()}

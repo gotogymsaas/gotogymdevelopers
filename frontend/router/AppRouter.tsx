@@ -13,7 +13,18 @@ import IntegrationsPage from '../pages/IntegrationsPage';
 import ApplicationsPage from '../pages/ApplicationsPage';
 import ConsentsPage from '../pages/ConsentsPage';
 import DocsPage from '../pages/DocsPage';
+import AuthorizePage, { PENDING_AUTHORIZE_KEY } from '../pages/AuthorizePage';
 import ProtectedRoute from './ProtectedRoute';
+
+/** After a login that started from an OAuth authorization request, return to it. */
+const ResumePendingAuthorize: React.FC<{ children: React.ReactElement }> = ({ children }) => {
+  const pending = sessionStorage.getItem(PENDING_AUTHORIZE_KEY);
+  if (pending && pending.startsWith('/authorize?')) {
+    sessionStorage.removeItem(PENDING_AUTHORIZE_KEY);
+    return <Navigate to={pending} replace />;
+  }
+  return children;
+};
 
 interface AppRouterProps {
   isAuthenticated: boolean;
@@ -26,6 +37,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/docs" element={<DocsPage />} />
+      <Route path="/authorize" element={<AuthorizePage />} />
       <Route
         path="/login"
         element={<Login isAuthenticated={isAuthenticated} onLogin={onLogin} />}
@@ -34,7 +46,9 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
         path="/dashboard"
         element={(
           <ProtectedRoute>
-            <Dashboard onLogout={onLogout} />
+            <ResumePendingAuthorize>
+              <Dashboard onLogout={onLogout} />
+            </ResumePendingAuthorize>
           </ProtectedRoute>
         )}
       />

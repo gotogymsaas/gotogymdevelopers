@@ -28,6 +28,8 @@ export const openApiDocument = (serverUrl: string) => ({
     '/api/v1/auth/identity/start': path({ summary: 'Inicia el acceso universal (redirige a Microsoft Entra)', tag: 'Identidad', security: 'none' }),
     '/api/v1/auth/identity/exchange': path({ summary: 'Canjea el ticket por la sesión', tag: 'Identidad', security: 'none', method: 'post', body: { type: 'object', required: ['ticket', 'verifier'], properties: { ticket: { type: 'string' }, verifier: { type: 'string' } } } }),
     '/oauth/authorize': path({ summary: 'Autorización OAuth 2.0 (Authorization Code con PKCE)', tag: 'OAuth', security: 'session' }),
+    '/oauth/register': path({ summary: 'Registro dinámico de clientes públicos (RFC 7591)', tag: 'OAuth', security: 'none', method: 'post', body: { type: 'object', required: ['redirect_uris'], properties: { client_name: { type: 'string' }, redirect_uris: { type: 'array', items: { type: 'string' } }, scope: { type: 'string' }, token_endpoint_auth_method: { const: 'none' } } } }),
+    '/.well-known/oauth-authorization-server': path({ summary: 'Metadatos del servidor de autorización (RFC 8414)', tag: 'OAuth', security: 'none' }),
     '/oauth/token': path({ summary: 'Emite tokens de acceso', tag: 'OAuth', security: 'none', method: 'post' }),
     '/oauth/introspect': path({ summary: 'Introspección de tokens', tag: 'OAuth', security: 'none', method: 'post' }),
     '/oauth/revoke': path({ summary: 'Revoca un token', tag: 'OAuth', security: 'none', method: 'post' }),

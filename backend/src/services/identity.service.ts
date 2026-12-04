@@ -130,6 +130,11 @@ export async function centralSession(subject: string) {
   if (!payload || payload.success !== true || typeof payload.access !== 'string' || typeof payload.refresh !== 'string') throw new Error('identity_central_invalid');
   return { access: payload.access as string, refresh: payload.refresh as string, user: payload.user ?? {} };
 }
+const PERSONAL_SCOPES = ['profile:read:self', 'coach_context:read:self', 'smartwatch:read:self', 'bodygraph:read:self'] as AuthUser['scopes'];
+export function personalUser(subject: string, email?: unknown): AuthUser {
+  const id = `central-${subject}`;
+  return { id, email: typeof email === 'string' ? email : '', role: 'end_user', scopes: [...PERSONAL_SCOPES], permissions: [...PERSONAL_SCOPES], tenant: personalTenant(id), tokenType: 'user' };
+}
 export async function begin(challenge: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) throw new Error('identity_challenge');
   const m = await metadata(); const c = config();
@@ -167,9 +172,10 @@ export async function exchange(ticket: string, verifier: string) {
   const subject = await consumeTicket(digest(ticket), digest(verifier));
   if (!centralEnabled()) return issueIdentitySession(binding(subject));
   const central = await centralSession(subject);
-  let local: ReturnType<typeof issueIdentitySession> | undefined;
-  try { local = issueIdentitySession(binding(subject)); } catch { local = undefined; }
-  return { ...(local ?? {}), central };
+  // Explicit binding (organization roles) wins; otherwise a self-scoped personal session, never organization privileges.
+  let local: ReturnType<typeof issueIdentitySession>;
+  try { local = issueIdentitySession(binding(subject)); } catch { local = issueIdentitySession(personalUser(subject, central.user?.email)); }
+  return { ...local, central };
 }
 export function frontendOrigin() { return new URL(config().frontend).origin; }
 

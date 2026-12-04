@@ -16,6 +16,8 @@ const base = (): string => {
   }
   return url.origin + '/api/v1/auth/identity';
 };
+/** Origin of the Developers API (OAuth, consents). Same validation as the identity base URL. */
+export const identityApiOrigin = (): string => base().replace(/\/api\/v1\/auth\/identity$/, '');
 export async function identityAvailable(): Promise<boolean> {
   try { const r = await fetch(base() + '/status', { cache: 'no-store' }); return r.ok && (await r.json()).enabled === true; } catch { return false; }
 }
@@ -40,7 +42,7 @@ export async function finishIdentity(): Promise<boolean> {
   const payload = await response.json(); const d = payload.data;
   // The central API is the authority for data and the coach: prefer its session when the backend obtained one.
   if (d?.central) {
-    const central = buildCentralSession(d.central);
+    const central = buildCentralSession(d.central, typeof d.token === 'string' ? d.token : undefined);
     if (!central) throw new Error('Respuesta de identidad inválida.');
     setStoredSession(central); return true;
   }

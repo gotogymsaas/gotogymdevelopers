@@ -26,6 +26,7 @@ const BLOCKS: DocBlock[] = [
     lines: [
       'Authorization Code con PKCE. Endpoints: /oauth/authorize, /oauth/token, /oauth/introspect, /oauth/revoke.',
       'Scopes: profile.read, wellbeing.read, analytics.read. Cada persona debe consentir y puede revocar.',
+      'Asistentes de IA: registro dinámico en POST /oauth/register y metadatos en /.well-known/oauth-authorization-server.',
     ],
   },
   {
@@ -68,6 +69,7 @@ const BLOCKS: DocBlock[] = [
 ];
 
 const DocsPage: React.FC = () => (
+  <div style={{ background: '#070d0d', minHeight: '100vh' }}>
   <main style={{ maxWidth: '860px', margin: '0 auto', padding: '40px 20px', color: '#f1f1f1' }}>
     <p><Link to="/" style={{ color: '#00d6cb' }}>← GoToGym Developers</Link></p>
     <h1>Documentación</h1>
@@ -82,6 +84,7 @@ const DocsPage: React.FC = () => (
       </section>
     ))}
   </main>
+  </div>
 );
 
 export default DocsPage;

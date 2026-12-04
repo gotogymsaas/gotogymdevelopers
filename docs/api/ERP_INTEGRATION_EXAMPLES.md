@@ -6,6 +6,8 @@ Hoy los ERP (SAP, Odoo, Oracle, sistemas de nómina) se integran por **API REST*
 En Developers > Mis Aplicaciones se crea la aplicación (Client ID y secreto) con los scopes `profile.read`, `wellbeing.read` y `analytics.read` que necesite. Cada persona u organización debe consentir; puede revocar en Consentimientos.
 
 ## 2. Obtener un token (Authorization Code con PKCE)
+Si tu cliente es un asistente de IA que soporta registro dinámico (RFC 7591), basta con apuntar a `/.well-known/oauth-authorization-server`: se registra solo y la persona autoriza en una pantalla de consentimiento. Para un ERP, registra la aplicación manualmente.
+
 1. Redirige al usuario a `/oauth/authorize` con `code_challenge` (S256) y `state`.
 2. Canjea el código en `POST /oauth/token` con `code_verifier`.
 3. Usa `Authorization: Bearer <access_token>` en las llamadas.

@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import * as OAuthService from '../services/oauth.service';
 import type { ApiResponse } from '../types/api-response';
+import { RegistrationError, registerPublicClient } from '../services/dynamic-client.service';
 
 const requireActor = (req: Request) => {
   if (!req.authUser) {
@@ -125,4 +126,32 @@ export async function rotateKey(_req: Request, res: Response, next: NextFunction
   } catch (err) {
     next(err);
   }
+}
+
+export async function registerClient(req: Request, res: Response) {
+  try {
+    const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+    res.status(201).set('Cache-Control', 'no-store').json(await registerPublicClient(body, req.ip ?? 'unknown'));
+  } catch (err) {
+    if (err instanceof RegistrationError) {
+      res.status(err.status).json({ error: err.error, error_description: err.message });
+      return;
+    }
+    res.status(500).json({ error: 'server_error' });
+  }
+}
+
+/** A browser navigation has no Authorization header: send the user to the consent page of the frontend. */
+export function authorizeEntry(req: Request, res: Response, next: NextFunction) {
+  if (req.header('authorization')) {
+    next();
+    return;
+  }
+  const consentUrl = new URL(process.env.OAUTH_CONSENT_URL ?? 'https://developers.gotogym.store/authorize');
+  consentUrl.search = new URL(req.originalUrl, 'http://localhost').search;
+  res.set('Cache-Control', 'no-store').redirect(consentUrl.toString());
+}
+
+export function getAuthorizationServerMetadata(_req: Request, res: Response) {
+  res.json(OAuthService.getOpenIdConfiguration());
 }

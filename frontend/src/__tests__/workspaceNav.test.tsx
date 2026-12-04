@@ -39,3 +39,11 @@ describe('estado de los servicios', () => {
     expect(screen.getAllByText('Pendiente').length).toBeGreaterThan(0);
   });
 });
+
+describe('encabezado', () => {
+  it('muestra las iniciales del usuario real', () => {
+    const { AppHeader } = jest.requireActual('../../components/layout/AppHeader') as typeof import('../../components/layout/AppHeader');
+    render(<AppHeader section="dashboard" integrations={[]} onNavigateToIntegration={jest.fn()} onToggleSidebar={jest.fn()} sidebarCollapsed={false} showSidebarToggle onLogout={jest.fn()} userName="ana@empresa.co" />);
+    expect(screen.getByTitle('ana@empresa.co')).toHaveTextContent('AN');
+  });
+});
