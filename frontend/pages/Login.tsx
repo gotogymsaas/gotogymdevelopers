@@ -69,13 +69,8 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     setErrorMessage('');
     setIdentityStarting(true);
     try {
-      if (!await identityAvailable()) {
-        setIdentityEnabled(false);
-        setErrorMessage('El servicio de acceso universal no está disponible en este momento. Vuelve a intentarlo o utiliza tu acceso habitual.');
-        setIdentityStarting(false);
-        return;
-      }
-      setIdentityEnabled(true);
+      // Readiness is advisory in the UI. The start endpoint enforces the
+      // feature flag, provider configuration and persistent PKCE flow.
       await startIdentity();
     } catch {
       setErrorMessage('No se pudo iniciar el acceso con GoToGym. Inténtalo nuevamente o utiliza tu acceso habitual.');
@@ -182,7 +177,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             {identityStarting ? 'Conectando...' : 'Continuar con GoToGym'}
           </button>
           <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
-            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Pulsa Continuar con GoToGym para volver a comprobar el acceso universal. También puedes usar tu acceso habitual.'}
+            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Pulsa Continuar con GoToGym para intentar el acceso universal. También puedes usar tu acceso habitual.'}
           </p>
           <p style={{ textAlign: 'center', color: '#c7c7c7', marginBottom: '20px', fontSize: '0.9rem' }}>O inicia sesión con tu acceso habitual</p>
           <label htmlFor="email" style={{ display: 'block', marginBottom: '14px', color: '#d9d9d9', fontWeight: 700 }}>
