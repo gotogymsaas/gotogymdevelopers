@@ -1,0 +1,38 @@
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+
+export interface SectionTab { to: string; label: string; }
+
+/** Pestanas de una seccion: reemplazan entradas sueltas del menu para bajar la carga cognitiva. */
+export const SectionTabs: React.FC<{ tabs: SectionTab[]; label: string }> = ({ tabs, label }) => (
+  <nav className="gtg-tabs" aria-label={label}>
+    {tabs.map(tab => (
+      <NavLink key={tab.to} to={tab.to} className={({ isActive }) => `gtg-tabs__tab${isActive ? ' is-active' : ''}`} end>
+        {tab.label}
+      </NavLink>
+    ))}
+  </nav>
+);
+
+export const tabsForSection = (section: string, canSeeBusinessWellbeing: boolean): { label: string; tabs: SectionTab[] } | null => {
+  if (section === 'integrations' || section === 'applications' || section === 'consents') {
+    return {
+      label: 'Integraciones',
+      tabs: [
+        { to: '/integrations', label: 'Conexiones' },
+        { to: '/applications', label: 'Aplicaciones' },
+        { to: '/consents', label: 'Permisos' },
+      ],
+    };
+  }
+  if (canSeeBusinessWellbeing && (section === 'business-members' || section === 'business-wellbeing')) {
+    return {
+      label: 'Mi organización',
+      tabs: [
+        { to: '/business-members', label: 'Equipo' },
+        { to: '/business-wellbeing', label: 'Bienestar' },
+      ],
+    };
+  }
+  return null;
+};

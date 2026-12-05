@@ -1,0 +1,115 @@
+/* Quantum Coach RRHH: misma experiencia que el Coach de la tienda (shop.gotogym.store),
+ * con los mismos tokens: fondo #0d0d0f, acento turquesa, dorado para IA y sugerencias. */
+.gtg-coach {
+  --coach-bg: #0d0d0f;
+  --coach-elevated: #141416;
+  --coach-card: #1b1b1e;
+  --coach-border: #2e2e32;
+  --coach-accent: #0fbfb0;
+  --coach-accent-soft: rgba(15, 191, 176, 0.16);
+  --coach-gold: #d4b46a;
+  --coach-zafiro: #17375c;
+  --coach-text: #ffffff;
+  --coach-text-2: #b8b8b8;
+  --coach-white: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--coach-bg);
+  color: var(--coach-text);
+  font-family: "TT Norms GoToGym", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Orbe: nucleo oscuro, halo turquesa, anillo punteado que gira y una particula. */
+.coach-orb { --orb: 28px; position: relative; display: inline-block; flex: none; width: var(--orb); height: var(--orb); border-radius: 50%;
+  background: radial-gradient(circle, var(--coach-bg, #0d0d0f) 0 24%, color-mix(in srgb, #17375c 80%, #0fbfb0) 52%, color-mix(in srgb, #0fbfb0 70%, transparent) 76%, transparent 100%);
+  box-shadow: 0 0 calc(var(--orb) * 0.55) color-mix(in srgb, #0fbfb0 50%, transparent); animation: coach-respira 6s ease-in-out infinite; }
+.coach-orb::before { content: ""; position: absolute; inset: 0; border: 1px dashed #0fbfb0; border-radius: 50%; opacity: .85; animation: coach-orbita 28s linear infinite; }
+.coach-orb::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: radial-gradient(circle at 50% 0, #f8f9fa 0 1.5px, transparent 2.6px); filter: drop-shadow(0 0 3px #0fbfb0); animation: coach-orbita 9s linear infinite; }
+.coach-orb--sm { --orb: 24px; }
+.coach-orb--busy, .coach-orb--busy::before, .coach-orb--busy::after { animation-duration: 2.4s; }
+@keyframes coach-orbita { to { transform: rotate(360deg); } }
+@keyframes coach-respira { 0%, 100% { box-shadow: 0 0 calc(var(--orb) * .4) color-mix(in srgb, #0fbfb0 40%, transparent); } 50% { box-shadow: 0 0 calc(var(--orb) * .85) color-mix(in srgb, #0fbfb0 62%, transparent); } }
+
+/* Boton de la barra: orbe, nombre en negrita y etiqueta dorada IA. */
+.gtg-coach-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 8px; border: 1px solid #2e2e32; border-radius: 999px; background: #0d0d0f; color: #f8f9fa; font: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; transition: color .2s ease; }
+.gtg-coach-toggle:hover, .gtg-coach-toggle[aria-expanded="true"] { color: #0fbfb0; }
+.gtg-coach-toggle__ai { padding: 1px 6px; border: 1px solid #d4b46a; border-radius: 999px; color: #d4b46a; font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+
+/* Panel lateral (un tercio de la pantalla, como en la tienda). */
+.gtg-coach-scrim { position: fixed; inset: 0; z-index: 79; background: rgba(0, 0, 0, .45); }
+.gtg-coach-drawer { position: fixed; z-index: 80; top: 0; right: 0; bottom: 0; width: clamp(380px, 33.333vw, 960px); max-width: 100vw; box-shadow: -24px 0 60px rgba(0, 0, 0, .5); border-left: 1px solid #2e2e32; }
+@media (max-width: 640px) { .gtg-coach-drawer { width: 100vw; } }
+
+.gtg-coach__head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--coach-border); background: var(--coach-elevated); }
+.gtg-coach__mark { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #0d0d0f; border: 1px solid var(--coach-gold); color: var(--coach-gold); font-weight: 800; font-size: 13px; }
+.gtg-coach__title { flex: 1; margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.gtg-coach__title b { color: var(--coach-gold); }
+.gtg-coach__icon { width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--coach-border); border-radius: 12px; background: transparent; color: var(--coach-text-2); cursor: pointer; }
+.gtg-coach__icon:hover:not(:disabled) { color: var(--coach-accent); background: var(--coach-accent-soft); }
+.gtg-coach__icon svg { width: 18px; height: 18px; }
+
+.gtg-coach__notice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 16px; border-bottom: 1px solid var(--coach-border); background: var(--coach-bg); font-size: 12px; line-height: 1.45; }
+.gtg-coach__notice p { flex: 1 1 220px; margin: 0; }
+.gtg-coach__notice a { color: var(--coach-accent); text-decoration: underline; text-underline-offset: 2px; }
+.gtg-coach__quiet { min-height: 40px; padding: 0 12px; border: 1px solid var(--coach-border); border-radius: 12px; background: var(--coach-card); color: var(--coach-text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+.gtg-coach__log { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 16px; overflow-y: auto; }
+.gtg-coach__welcome { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 16px; width: 100%; margin-block: auto; padding-block: clamp(16px, 4dvh, 40px); text-align: center; overflow: hidden; }
+.gtg-coach__orbit { position: absolute; z-index: -1; top: 50%; left: 50%; width: min(96%, 560px); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-25deg); border: 1px solid var(--coach-gold); border-left-color: transparent; border-radius: 50%; opacity: .34; pointer-events: none; }
+.gtg-coach__orbit::before { content: ""; position: absolute; inset: 17% 7%; border: 1px solid var(--coach-gold); border-radius: 50%; background: radial-gradient(ellipse, var(--coach-accent-soft), transparent 70%); }
+.gtg-coach__orbit::after { content: ""; position: absolute; inset: auto 21% 7% auto; width: 7px; height: 7px; border-radius: 50%; background: var(--coach-gold); box-shadow: 0 0 16px 3px var(--coach-gold); }
+.gtg-coach__greeting { max-width: 100%; margin: 0; color: var(--coach-white); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.gtg-coach__intro { max-width: 38ch; margin: 0; color: var(--coach-text-2); line-height: 1.5; }
+.gtg-coach__chips { display: grid; gap: 8px; width: min(100%, 440px); }
+.gtg-coach__chip { --chip: var(--coach-border); min-height: 48px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--chip) 55%, var(--coach-border)); border-radius: 999px; background: linear-gradient(110deg, color-mix(in srgb, var(--chip) 16%, var(--coach-elevated)), var(--coach-elevated)); color: var(--coach-text); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.gtg-coach__chip:first-child { --chip: var(--coach-gold); }
+.gtg-coach__chip:nth-child(2) { --chip: var(--coach-accent); }
+.gtg-coach__chip:hover:not(:disabled) { border-color: var(--coach-accent); color: var(--coach-accent); }
+.gtg-coach__hint { max-width: 40ch; margin: 0; color: var(--coach-text-2); font-size: .8125rem; }
+
+.gtg-coach__row { display: flex; align-items: flex-start; gap: 8px; }
+.gtg-coach__row .coach-orb { margin-top: 4px; }
+.gtg-coach__msg { min-width: 0; max-width: 92%; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.gtg-coach__msg p { margin: 0; white-space: pre-wrap; }
+.gtg-coach__msg--bot { flex: 1; max-width: none; border: 1px solid var(--coach-border); border-left: 2px solid var(--coach-accent); border-radius: 2px 10px 10px 10px; background: var(--coach-card); }
+.gtg-coach__msg--user { align-self: flex-end; border: 1px solid color-mix(in srgb, var(--coach-accent) 45%, var(--coach-border)); border-radius: 10px 2px 10px 10px; background: linear-gradient(135deg, var(--coach-zafiro), color-mix(in srgb, var(--coach-zafiro) 55%, var(--coach-bg))); }
+.gtg-coach__label { display: block; margin-bottom: 4px; color: var(--coach-accent); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.gtg-coach__list { margin: 10px 0 0; padding-left: 18px; }
+.gtg-coach__list--risk { color: var(--coach-gold); }
+
+.gtg-coach__status { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 16px; color: var(--coach-text-2); font-size: 13px; }
+.gtg-coach__error { margin: 0 16px 8px; padding: 10px 12px; border: 1px solid #b42318; border-radius: 10px; background: rgba(180, 35, 24, .12); font-size: 13px; }
+.gtg-coach__error p { margin: 0 0 8px; }
+
+.gtg-coach__form { position: relative; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); background: var(--coach-elevated); }
+.gtg-coach__composer { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--coach-border); border-radius: 999px; background: var(--coach-bg); }
+.gtg-coach__composer:focus-within { border-color: var(--coach-accent); }
+.gtg-coach__composer textarea { flex: 1 1 auto; min-width: 0; width: 100%; min-height: 44px; max-height: 120px; padding: 10px 12px; border: 0; background: transparent; color: var(--coach-text); font: inherit; font-size: 16px; line-height: 1.4; resize: none; outline: none; }
+.gtg-coach__tool, .gtg-coach__send { flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 50%; padding: 0; cursor: pointer; }
+.gtg-coach__tool { background: transparent; color: var(--coach-text-2); }
+.gtg-coach__tool:hover:not(:disabled), .gtg-coach__tool[aria-expanded="true"] { color: var(--coach-accent); background: var(--coach-accent-soft); }
+.gtg-coach__send { background: var(--coach-accent); color: #04110f; }
+.gtg-coach__send:disabled, .gtg-coach__tool:disabled { opacity: .5; cursor: not-allowed; }
+.gtg-coach__tool svg, .gtg-coach__send svg { width: 20px; height: 20px; }
+.gtg-coach__menu { position: absolute; left: 12px; bottom: 64px; min-width: 240px; padding: 6px; border: 1px solid var(--coach-border); border-radius: 12px; background: var(--coach-card); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+.gtg-coach__menu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--coach-text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.gtg-coach__menu button:hover:not(:disabled) { background: var(--coach-accent-soft); color: var(--coach-accent); }
+
+/* Vista de pagina completa (Inicio del espacio empresarial). */
+.gtg-coach-page { height: calc(100vh - 150px); min-height: 520px; border: 1px solid var(--coach-border, #2e2e32); border-radius: 16px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .coach-orb, .coach-orb::before, .coach-orb::after { animation: none; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Pestanas de seccion */
+.gtg-tabs { display: flex; gap: 6px; margin: 0 0 18px; padding: 4px; width: fit-content; max-width: 100%; border: 1px solid #2e2e32; border-radius: 999px; background: #141416; overflow-x: auto; }
+.gtg-tabs__tab { min-height: 36px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; color: #b8b8b8; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.gtg-tabs__tab:hover { color: #0fbfb0; }
+.gtg-tabs__tab.is-active { background: rgba(15, 191, 176, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(15, 191, 176, .55); }
+
+/* Inicio del espacio empresarial: el coach ocupa todo el area, sobre el mismo fondo oscuro. */
+.gtg-content--coach { padding: 0; background: #0d0d0f; }
+.gtg-content--coach .gtg-coach-page { height: calc(100vh - 64px); min-height: 480px; border: 0; border-radius: 0; }
