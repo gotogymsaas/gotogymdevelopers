@@ -46,6 +46,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showLegacy, setShowLegacy] = useState(false);
   const navigate = useNavigate();
   const [identityEnabled, setIdentityEnabled] = useState<boolean | null>(null);
   const [identityStarting, setIdentityStarting] = useState(false);
@@ -179,7 +180,17 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
             {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Pulsa Continuar con GoToGym para intentar el acceso universal. También puedes usar tu acceso habitual.'}
           </p>
-          <p style={{ textAlign: 'center', color: '#c7c7c7', marginBottom: '20px', fontSize: '0.9rem' }}>O inicia sesión con tu acceso habitual</p>
+          <button
+            type="button"
+            aria-expanded={showLegacy}
+            aria-controls="legacy-login"
+            onClick={() => setShowLegacy(open => !open)}
+            style={{ display: 'block', margin: '0 auto 20px', padding: '8px 14px', background: 'transparent', border: 0, color: '#c7c7c7', fontSize: '0.9rem', textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer' }}
+          >
+            {showLegacy ? 'Ocultar correo y contraseña' : 'Usar correo y contraseña'}
+          </button>
+          {showLegacy && (
+          <div id="legacy-login">
           <label htmlFor="email" style={{ display: 'block', marginBottom: '14px', color: '#d9d9d9', fontWeight: 700 }}>
             Correo electrónico
             <input
@@ -225,6 +236,8 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           >
             {isSubmitting ? 'Iniciando...' : 'Iniciar sesión'}
           </button>
+          </div>
+          )}
 
           {errorMessage && (
             <p style={{ color: '#ff6b6b', marginTop: '16px', fontSize: '0.88rem', textAlign: 'center' }}>
@@ -232,9 +245,6 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             </p>
           )}
 
-          <p style={{ marginTop: '18px', fontSize: '0.78rem', color: '#8b8b8b', lineHeight: 1.5, textAlign: 'center' }}>
-            Tu acceso habitual sigue disponible durante la transición al acceso universal.
-          </p>
         </div>
 
         <a
