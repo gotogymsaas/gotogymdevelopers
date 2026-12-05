@@ -20,8 +20,8 @@ export type Section =
 
 export type Workspace = 'personal' | 'business';
 
-const PERSONAL_SECTIONS: Section[] = ['dashboard', 'smartwatch', 'app-gotogym', 'integrations', 'applications', 'consents'];
-const BUSINESS_USER_SECTIONS: Section[] = ['dashboard', 'coach-rrhh', 'business-members', 'integrations', 'applications', 'consents'];
+const PERSONAL_IDS = ['dashboard', 'app-gotogym', 'smartwatch', 'integrations', 'docs'];
+const BUSINESS_IDS = ['dashboard', 'business-members', 'integrations', 'docs'];
 
 interface AppSidebarProps {
   active: Section;
@@ -149,28 +149,22 @@ const IcoSettings = () => (
   </svg>
 );
 
-interface NavItem { id: Section | string; label: string; icon: React.ReactNode; section?: Section; }
+interface NavItem { id: Section | string; label: string; icon: React.ReactNode; section?: Section; href?: string; group?: Section[]; }
 
+/** Cinco entradas como maximo: lo demas vive como pestanas dentro de cada seccion. */
 const mainNav: NavItem[] = [
-  { id: 'dashboard',      label: 'Dashboard',       icon: <IcoGrid />,    section: 'dashboard' },
-  { id: 'business-wellbeing', label: 'Empresa',      icon: <IcoPulse />,   section: 'business-wellbeing' },
-  { id: 'business-members', label: 'Equipo Empresa', icon: <IcoTeam />,    section: 'business-members' },
-  { id: 'coach-rrhh',     label: 'Coach RRHH',      icon: <IcoPulse />,   section: 'coach-rrhh' },
-  { id: 'smartwatch',     label: 'Smartwatch',      icon: <IcoWatch />,   section: 'smartwatch' },
-  { id: 'app-gotogym',    label: 'APP GOTO GYM',    icon: <IcoGym />,     section: 'app-gotogym' },
-  { id: 'cards',          label: 'Cards',            icon: <IcoCard />,    section: 'cards' },
-  { id: 'integrations',   label: 'Integraciones',    icon: <IcoLink />,    section: 'integrations' },
-  { id: 'applications',   label: 'Mis Aplicaciones', icon: <IcoKey />,     section: 'applications' },
-  { id: 'consents',       label: 'Consentimientos',  icon: <IcoConsent />, section: 'consents' },
-  { id: 'actions',        label: 'Acciones',         icon: <IcoZap />,     section: 'actions' },
-  { id: 'results',        label: 'Resultados',       icon: <IcoMonitor />, section: 'results' },
-  { id: 'notifications',  label: 'Notificaciones',   icon: <IcoBell />,    section: 'notifications' },
+  { id: 'dashboard',        label: 'Inicio',          icon: <IcoGrid />,  section: 'dashboard', group: ['coach-rrhh'] },
+  { id: 'business-members', label: 'Mi organización', icon: <IcoTeam />,  section: 'business-members', group: ['business-wellbeing'] },
+  { id: 'app-gotogym',      label: 'Mi bienestar',    icon: <IcoGym />,   section: 'app-gotogym' },
+  { id: 'smartwatch',       label: 'Smartwatch',      icon: <IcoWatch />, section: 'smartwatch', group: ['cards'] },
+  { id: 'integrations',     label: 'Integraciones',   icon: <IcoLink />,  section: 'integrations', group: ['applications', 'consents'] },
+  { id: 'docs',             label: 'Documentación',   icon: <IcoBook />,  href: '/docs' },
 ];
 
-const resourceNav = [
-  { id: 'docs',      label: 'Documentación', icon: <IcoBook />,   disabled: false, href: '/docs' },
-  { id: 'apikeys',   label: 'API Keys',       icon: <IcoKey />,    disabled: true, href: undefined },
-  { id: 'security',  label: 'Seguridad',      icon: <IcoShield />, disabled: true, href: undefined },
+const adminToolsNav: NavItem[] = [
+  { id: 'actions',       label: 'Acciones',       icon: <IcoZap />,     section: 'actions' },
+  { id: 'results',       label: 'Resultados',     icon: <IcoMonitor />, section: 'results' },
+  { id: 'notifications', label: 'Notificaciones', icon: <IcoBell />,    section: 'notifications' },
 ];
 
 const adminModuleIcons: Record<AdminModule, React.ReactNode> = {
@@ -197,18 +191,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   const isGym = role === 'gym';
   const isAdmin = role === 'admin';
 
-  const visibleMainNav = isUser
-    ? mainNav.filter(item => item.section && (hasBusinessAccess && workspace === 'business' ? BUSINESS_USER_SECTIONS : PERSONAL_SECTIONS).includes(item.section))
-    : isGym
-      ? mainNav.filter(item =>
-        item.section === 'dashboard'
-        || item.section === 'business-wellbeing'
-        || item.section === 'business-members'
-        || item.section === 'coach-rrhh'
-        || item.section === 'integrations'
-        || item.section === 'applications'
-        || item.section === 'consents')
-      : mainNav;
+  const businessNav = isGym || isAdmin || (isUser && hasBusinessAccess && workspace === 'business');
+  const allowedIds = businessNav ? BUSINESS_IDS : PERSONAL_IDS;
+  const visibleMainNav = mainNav.filter(item => allowedIds.includes(item.id));
+  const visibleAdminTools = isAdmin ? adminToolsNav : [];
 
   return (
     <aside className={`gtg-sidebar${isCollapsed ? ' is-collapsed' : ''}`}>
@@ -246,11 +232,11 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       <nav className="gtg-sidebar-nav">
         <span className="gtg-nav-section-label">Principal</span>
 
-        {visibleMainNav.map(item => (
+        {[...visibleMainNav, ...visibleAdminTools].map(item => (
           <button
             key={item.id}
-            className={`gtg-nav-item${active === item.id ? ' active' : ''}`}
-            onClick={() => item.section && onNavigate(item.section)}
+            className={`gtg-nav-item${active === item.id || item.group?.includes(active) ? ' active' : ''}`}
+            onClick={() => (item.href ? window.location.assign(item.href) : item.section && onNavigate(item.section))}
             data-label={item.label}
             title={isCollapsed ? item.label : undefined}
             aria-label={item.label}
@@ -281,27 +267,6 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           </>
         )}
 
-        {isAdmin && (
-          <>
-            <span className="gtg-nav-section-label" style={{ marginTop: 8 }}>Recursos</span>
-
-            {resourceNav.map(item => (
-              <button
-                key={item.id}
-                className="gtg-nav-item"
-                disabled={item.disabled}
-                onClick={item.href ? () => window.location.assign(item.href as string) : undefined}
-                data-label={item.label}
-                title={isCollapsed ? item.label : undefined}
-                aria-label={item.label}
-                style={item.disabled ? { opacity: .45, cursor: 'not-allowed' } : undefined}
-              >
-                <span className="gtg-nav-icon">{item.icon}</span>
-                <span className="gtg-nav-label">{item.label}</span>
-              </button>
-            ))}
-          </>
-        )}
       </nav>
 
       {/* ── Footer ── */}

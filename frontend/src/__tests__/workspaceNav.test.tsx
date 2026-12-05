@@ -9,19 +9,21 @@ describe('navegación por espacio de trabajo', () => {
   it('sin empresa solo muestra el espacio personal y no ofrece selector', () => {
     render(<AppSidebar {...baseProps} />);
     expect(screen.queryByRole('group', { name: 'Espacio de trabajo' })).toBeNull();
-    expect(screen.queryByText('Coach RRHH')).toBeNull();
+    expect(screen.queryByText('Mi organización')).toBeNull();
     expect(screen.getByText('Integraciones')).toBeInTheDocument();
+    expect(screen.getByText('Documentación')).toBeInTheDocument();
   });
 
   it('con empresa permite cambiar y muestra el coach en el espacio empresarial', () => {
     const onWorkspaceChange = jest.fn();
     const { rerender } = render(<AppSidebar {...baseProps} hasBusinessAccess workspace="personal" onWorkspaceChange={onWorkspaceChange} />);
-    expect(screen.queryByText('Coach RRHH')).toBeNull();
+    expect(screen.queryByText('Mi organización')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
     expect(onWorkspaceChange).toHaveBeenCalledWith('business');
     rerender(<AppSidebar {...baseProps} hasBusinessAccess workspace="business" onWorkspaceChange={onWorkspaceChange} />);
-    expect(screen.getByText('Coach RRHH')).toBeInTheDocument();
+    expect(screen.getByText('Mi organización')).toBeInTheDocument();
     expect(screen.queryByText('Smartwatch')).toBeNull();
+    expect(screen.queryByText('Coach RRHH')).toBeNull();
   });
 
   it('el nombre del usuario reemplaza al texto fijo', () => {
