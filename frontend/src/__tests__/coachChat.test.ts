@@ -16,20 +16,34 @@ describe('coachChatService', () => {
     expect(reply).toEqual({ text: 'Resumen', sessionId: 7, recommendations: ['Aumentar pausas', 'Medir adopción'], riskFlags: ['Muestra pequeña'] });
   });
 
-  it('envía mensaje y reutiliza la sesión', async () => {
-    post.mockResolvedValue({ data: { output: 'ok', session_id: 3 } });
-    await sendCoachMessage('  hola  ', 3);
-    expect(post).toHaveBeenCalledWith('/api/agents/business/message/', { message: 'hola', page: 'developers-coach-rrhh', session_id: 3 });
+  it('el Coach de RR. HH. usa el chat central con rol business, organización y conversación', async () => {
+    post.mockResolvedValue({ data: { output: 'ok' } });
+    await sendCoachMessage('  hola  ', { conversationId: 'c1', organizationId: 7 }, 'business');
+    expect(post).toHaveBeenCalledWith('/api/chat/', {
+      message: 'hola', conversation_id: 'c1', ai_role: 'business', organization_id: 7,
+      business_context: { workspace: { organization_id: 7 } },
+    });
+  });
+
+  it('el Coach personal usa el chat central con rol personal y su conversación', async () => {
+    post.mockResolvedValue({ data: { output: 'ok' } });
+    await sendCoachMessage('hola', { conversationId: 'c2' }, 'personal');
+    expect(post).toHaveBeenCalledWith('/api/chat/', { message: 'hola', conversation_id: 'c2', ai_role: 'personal' });
+  });
+
+  it('sin organización el Coach de RR. HH. no llama al servicio', async () => {
+    await expect(sendCoachMessage('hola', { conversationId: 'c3', organizationId: null }, 'business')).rejects.toMatchObject({ kind: 'forbidden' });
+    expect(post).not.toHaveBeenCalled();
   });
 
   it('rechaza mensajes vacíos sin llamar al servicio', async () => {
-    await expect(sendCoachMessage('   ')).rejects.toMatchObject({ kind: 'empty' });
+    await expect(sendCoachMessage('   ', { conversationId: 'c' })).rejects.toMatchObject({ kind: 'empty' });
     expect(post).not.toHaveBeenCalled();
   });
 
   it.each([[401, 'unauthorized'], [403, 'forbidden'], [500, 'unavailable']])('mapea %s', async (status, kind) => {
     post.mockRejectedValue({ response: { status } });
-    const err = await sendCoachMessage('hola').catch(e => e);
+    const err = await sendCoachMessage('hola', { conversationId: 'c', organizationId: 7 }).catch(e => e);
     expect(err).toBeInstanceOf(CoachChatError);
     expect(err.kind).toBe(kind);
   });

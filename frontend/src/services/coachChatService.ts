@@ -1,7 +1,9 @@
 import { api } from './api';
 
-export const BUSINESS_COACH_PATH = '/api/agents/business/message/';
-export const PERSONAL_COACH_PATH = '/api/chat/';
+// Both coaches answer through the same central chat (with the person's memory); the role decides which one.
+export const COACH_CHAT_PATH = '/api/chat/';
+export const PERSONAL_COACH_PATH = COACH_CHAT_PATH;
+export const BUSINESS_COACH_PATH = COACH_CHAT_PATH;
 
 /** Which Quantum Coach answers: the organization's HR coach or the person's own coach. */
 export type CoachScope = 'business' | 'personal';
@@ -52,23 +54,35 @@ export const parseCoachReply = (payload: unknown): CoachReply => {
   };
 };
 
+export interface CoachSendOptions {
+  /** Stable id of the conversation so the central coach keeps the thread and the person's memory. */
+  conversationId: string;
+  /** Required for the HR coach: the organization whose aggregated data it may use. */
+  organizationId?: number | null;
+}
+
 export const sendCoachMessage = async (
   message: string,
-  sessionId?: number | null,
+  options: CoachSendOptions,
   scope: CoachScope = 'business',
 ): Promise<CoachReply> => {
   const trimmed = message.trim();
   if (!trimmed) {
     throw new CoachChatError('empty', 'Escribe una consulta para el Quantum Coach.');
   }
+  if (scope === 'business' && !options.organizationId) {
+    throw new CoachChatError('forbidden', 'No encontramos una organización asociada a tu cuenta.');
+  }
 
   try {
-    const response = scope === 'personal'
-      ? await api.post(PERSONAL_COACH_PATH, { message: trimmed })
-      : await api.post(BUSINESS_COACH_PATH, {
+    const response = await api.post(COACH_CHAT_PATH, scope === 'personal'
+      ? { message: trimmed, conversation_id: options.conversationId, ai_role: 'personal' }
+      : {
         message: trimmed,
-        page: 'developers-coach-rrhh',
-        ...(sessionId ? { session_id: sessionId } : {}),
+        conversation_id: options.conversationId,
+        ai_role: 'business',
+        organization_id: options.organizationId,
+        business_context: { workspace: { organization_id: options.organizationId } },
       });
     return parseCoachReply(response.data);
   } catch (error) {
