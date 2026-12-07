@@ -87,7 +87,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_coach_context',
     title: 'Contexto autorizado del Quantum Coach',
-    description: 'Contexto de bienestar permitido por los consentimientos del usuario. Requiere sesión GoToGym.',
+    description: 'Contexto de bienestar por consentimiento (token OAuth). Aún no está conectado a datos reales: responde DATA_SOURCE_UNAVAILABLE. Para datos reales usa get_my_coach_context o get_corporate_wellbeing con tu sesión GoToGym.',
     requiredScope: 'wellbeing.read',
     inputSchema: {
       type: 'object',
@@ -105,7 +105,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_aggregate_metrics',
     title: 'Métricas agregadas de bienestar',
-    description: 'Métricas agregadas con protección de grupos pequeños. Requiere sesión GoToGym.',
+    description: 'Métricas agregadas (token OAuth). Aún no están conectadas a datos reales: responde DATA_SOURCE_UNAVAILABLE. Para datos reales usa get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics o get_active_breaks_report con tu sesión GoToGym.',
     requiredScope: 'analytics.read',
     inputSchema: {
       type: 'object',
@@ -139,6 +139,39 @@ export const MCP_TOOLS: McpTool[] = [
       return centralGetJson(context.bearer, `/api/business/wellbeing/corporate/?${search}`);
     },
   },
+  // Focused views over the same real endpoint. They project sections of the central answer and never compute or invent values.
+  ...([
+    {
+      name: 'get_happiness_aggregate',
+      title: 'Índice de felicidad agregado',
+      description: 'Bienestar global y variables del índice de felicidad (IF) de tu organización, solo agregados y con protección de grupos pequeños. Solo operadores de empresa.',
+      sections: ['global_wellbeing', 'if_variable_aggregate'],
+    },
+    {
+      name: 'get_adoption_metrics',
+      title: 'Indicadores de adopción',
+      description: 'Adopción y uso de GoToGym en tu organización (activación, recurrencia y experiencias más usadas). Solo operadores de empresa.',
+      sections: ['global_wellbeing', 'experience_intelligence'],
+    },
+    {
+      name: 'get_active_breaks_report',
+      title: 'Pausas activas',
+      description: 'Resultados agregados de pausas activas (SG-SST) de tu organización. Es información operativa, no una certificación de cumplimiento legal. Solo operadores de empresa.',
+      sections: ['active_breaks_corporate'],
+    },
+  ] as const).map(focused => ({
+    name: focused.name,
+    title: focused.title,
+    description: focused.description,
+    central: true as const,
+    inputSchema: { type: 'object' as const, properties: { days: { type: 'integer', minimum: 7, maximum: 180 }, org: { type: 'string' } }, additionalProperties: false },
+    run: async (context: McpContext, args: Record<string, unknown>) => {
+      const query = buildCorporateWellbeingQuery(args);
+      const search = new URLSearchParams({ days: String(query.days ?? 30), ...(query.org ? { org: query.org } : {}) });
+      const full = await centralGetJson(context.bearer, `/api/business/wellbeing/corporate/?${search}`) as Record<string, unknown>;
+      return pickSections(full, [...focused.sections]);
+    },
+  })),
   {
     name: 'query_quantum_coach_rrhh',
     title: 'Consultar al Quantum Coach RRHH',
@@ -184,6 +217,15 @@ export const MCP_TOOLS: McpTool[] = [
     run: context => centralGetJson(context.bearer, '/api/coach_context/?include_text=true'),
   },
 ];
+
+/** Keeps the sharing policy and context of the central answer plus only the requested sections. */
+export const pickSections = (full: Record<string, unknown>, sections: string[]): Record<string, unknown> => {
+  const result: Record<string, unknown> = {};
+  for (const key of ['contract', 'generated_at', 'requested_window_days', 'workspace', 'sharing_policy', ...sections]) {
+    if (key in full) result[key] = full[key];
+  }
+  return result;
+};
 
 export const scopesOf = (token: OAuthIntrospectionResponse): DeveloperScope[] => parseGrantedScopes(token.scope);
 

@@ -25,11 +25,11 @@ export const INTEGRATION_DOCS: Record<IntegrationDocTopic, string> = {
   mcp: [
     'Servidor MCP (Streamable HTTP, JSON-RPC 2.0) en POST /mcp. Requiere token OAuth en el encabezado Authorization.',
     'Descubrimiento de autorización: /.well-known/oauth-protected-resource.',
-    'Con token OAuth: get_integration_documentation, get_coach_capabilities, get_coach_context y get_aggregate_metrics (datos reales de la API central).',
-    'Con sesión GoToGym (MCP_ACCEPT_CENTRAL_TOKENS=true): get_corporate_wellbeing, query_quantum_coach_rrhh, generate_business_report, get_my_coach_context.',
+    'Con token OAuth: get_integration_documentation y get_coach_capabilities. get_coach_context y get_aggregate_metrics existen pero aún no están conectadas a datos reales.',
+    'Con sesión GoToGym (MCP_ACCEPT_CENTRAL_TOKENS=true): get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics, get_active_breaks_report, query_quantum_coach_rrhh, generate_business_report, get_my_coach_context.',
   ].join('\n'),
   data_status: [
-    'Estado de los datos: get_coach_context y get_aggregate_metrics entregan datos reales de la API central cuando la sesión es de GoToGym; no existen datos de ejemplo y, sin sesión central, responden DATA_SOURCE_UNAVAILABLE.',
+    'Estado de los datos: get_coach_context y get_aggregate_metrics (token OAuth) aún no están conectadas a datos reales y responden DATA_SOURCE_UNAVAILABLE; para datos reales usa tu sesión GoToGym. No existen datos de ejemplo en el producto.',
     'No deben usarse para decisiones sobre personas. El bienestar corporativo real se consulta desde la API central de GoToGym.',
   ].join('\n'),
 };

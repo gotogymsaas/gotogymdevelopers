@@ -10,7 +10,7 @@ const SERVICES: ServiceRow[] = [
   { name: 'Bienestar corporativo', state: 'available', detail: 'Datos reales y agregados de la API central, para operadores de empresa.' },
   { name: 'Quantum Coach RRHH', state: 'available', detail: 'Consultas e informes PDF con información autorizada de tu organización.' },
   { name: 'Servidor MCP', state: 'available', detail: 'Herramientas de documentación, bienestar corporativo, coach e informes.' },
-  { name: 'Contexto del coach y métricas agregadas', state: 'available', detail: 'Datos reales de la API central con tu sesión GoToGym; sin sesión central no se entregan datos.' },
+  { name: 'Coach y métricas agregadas con token OAuth', state: 'pending', detail: 'Aún no están conectados a datos reales y responden DATA_SOURCE_UNAVAILABLE. Los datos reales se consultan con tu sesión GoToGym (bienestar, felicidad, adopción, pausas activas y tu contexto).' },
   { name: 'Relojes y apps de salud', state: 'available', detail: 'Conexión real con los proveedores que la API central tenga habilitados (Google Health, WHOOP; Garmin cuando se configure). Apple Health requiere la app de iOS.' },
   { name: 'Conectores ERP certificados (SAP, Odoo, otros)', state: 'pending', detail: 'Hoy se integran por API REST o MCP; los conectores nativos están pendientes.' },
 ];
