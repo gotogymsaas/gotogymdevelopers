@@ -25,6 +25,10 @@ router.post('/exchange', async (req, res) => {
   try {
     if (req.get('origin') !== identity.frontendOrigin()) { res.status(403).json({ error: 'identity_origin' }); return; }
     res.json({ success: true, data: await identity.exchange(String(req.body.ticket || ''), String(req.body.verifier || '')) });
-  } catch { res.status(400).json({ error: 'identity_exchange_failed' }); }
+  } catch (error) {
+    // Distinguish "valid identity, account not linked yet" so the UI can guide the person instead of showing a generic failure.
+    if (error instanceof Error && error.message === 'identity_central_not_linked') { res.status(409).json({ error: 'identity_not_linked' }); return; }
+    res.status(400).json({ error: 'identity_exchange_failed' });
+  }
 });
 export default router;

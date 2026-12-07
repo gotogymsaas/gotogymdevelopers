@@ -36,6 +36,13 @@ describe('intercambio de sesión central', () => {
     await expect(identity.centralSession(oid)).rejects.toThrow('identity_central_not_linked');
   });
 
+  it('un fallo del servidor central no se confunde con cuenta sin vincular', async () => {
+    for (const status of [401, 500, 503]) {
+      global.fetch = jest.fn(async () => ({ ok: false, status, json: async () => ({}) }) as any);
+      await expect(identity.centralSession(oid)).rejects.toThrow('identity_central_unavailable');
+    }
+  });
+
   it('rechaza respuestas sin tokens', async () => {
     global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ success: true }) }) as any);
     await expect(identity.centralSession(oid)).rejects.toThrow('identity_central_invalid');
