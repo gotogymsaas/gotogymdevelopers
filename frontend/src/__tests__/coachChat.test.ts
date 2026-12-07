@@ -13,7 +13,7 @@ describe('coachChatService', () => {
       recommendations: ['Aumentar pausas', { title: 'Medir adopción' }],
       risk_flags: [{ message: 'Muestra pequeña' }],
     });
-    expect(reply).toEqual({ text: 'Resumen', sessionId: 7, recommendations: ['Aumentar pausas', 'Medir adopción'], riskFlags: ['Muestra pequeña'] });
+    expect(reply).toEqual({ text: 'Resumen', sessionId: 7, recommendations: ['Aumentar pausas', 'Medir adopción'], riskFlags: ['Muestra pequeña'], partial: false, warnings: [] });
   });
 
   it('el Coach de RR. HH. usa el chat central con rol business, organización y conversación', async () => {

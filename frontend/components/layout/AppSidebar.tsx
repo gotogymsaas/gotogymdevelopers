@@ -157,7 +157,7 @@ const mainNav: NavItem[] = [
   { id: 'business-members', label: 'Mi organización', icon: <IcoTeam />,  section: 'business-members', group: ['business-wellbeing'] },
   { id: 'app-gotogym',      label: 'Mi bienestar',    icon: <IcoGym />,   section: 'app-gotogym' },
   { id: 'smartwatch',       label: 'Smartwatch',      icon: <IcoWatch />, section: 'smartwatch', group: ['cards'] },
-  { id: 'integrations',     label: 'Integraciones',   icon: <IcoLink />,  section: 'integrations', group: ['applications', 'consents'] },
+  { id: 'integrations',     label: 'Conexiones y permisos',   icon: <IcoLink />,  section: 'integrations', group: ['applications', 'consents'] },
   { id: 'docs',             label: 'Documentación',   icon: <IcoBook />,  href: '/docs' },
 ];
 

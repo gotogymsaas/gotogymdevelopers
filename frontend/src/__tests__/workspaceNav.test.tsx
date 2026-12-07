@@ -10,7 +10,7 @@ describe('navegación por espacio de trabajo', () => {
     render(<AppSidebar {...baseProps} />);
     expect(screen.queryByRole('group', { name: 'Espacio de trabajo' })).toBeNull();
     expect(screen.queryByText('Mi organización')).toBeNull();
-    expect(screen.getByText('Integraciones')).toBeInTheDocument();
+    expect(screen.getByText('Conexiones y permisos')).toBeInTheDocument();
     expect(screen.getByText('Documentación')).toBeInTheDocument();
   });
 

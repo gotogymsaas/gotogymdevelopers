@@ -105,6 +105,11 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scop
             <div className="gtg-coach__msg gtg-coach__msg--bot">
               <span className="gtg-coach__label">Quantum Coach</span>
               <p>{message.text}</p>
+              {(message.partial || (message.warnings && message.warnings.length > 0)) && (
+                <p className="gtg-coach__partial" role="note">
+                  {message.partial ? 'Respuesta parcial: falta información de alguna fuente.' : 'Ten en cuenta:'}{' '}{(message.warnings ?? []).join(' ')}
+                </p>
+              )}
               {message.riskFlags && message.riskFlags.length > 0 && (
                 <ul className="gtg-coach__list gtg-coach__list--risk">{message.riskFlags.map(flag => <li key={flag}>{flag}</li>)}</ul>
               )}
