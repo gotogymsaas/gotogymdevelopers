@@ -27,8 +27,21 @@ router.post('/exchange', async (req, res) => {
     res.json({ success: true, data: await identity.exchange(String(req.body.ticket || ''), String(req.body.verifier || '')) });
   } catch (error) {
     // Distinguish "valid identity, account not linked yet" so the UI can guide the person instead of showing a generic failure.
+    if (error instanceof identity.IdentityNotLinked) {
+      res.status(409).json({ error: 'identity_not_linked', ...(error.provisionTicket ? { provision: { ticket: error.provisionTicket, termsVersion: identity.termsVersion(), termsUrl: identity.termsUrl() } } : {}) });
+      return;
+    }
     if (error instanceof Error && error.message === 'identity_central_not_linked') { res.status(409).json({ error: 'identity_not_linked' }); return; }
     res.status(400).json({ error: 'identity_exchange_failed' });
+  }
+});
+router.post('/provision', async (req, res) => {
+  try {
+    if (req.get('origin') !== identity.frontendOrigin()) { res.status(403).json({ error: 'identity_origin' }); return; }
+    res.json({ success: true, data: await identity.provision(String(req.body.ticket || ''), String(req.body.verifier || ''), String(req.body.profile || ''), req.body.acceptTerms === true) });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'identity_account_exists') { res.status(409).json({ error: 'identity_account_exists' }); return; }
+    res.status(400).json({ error: 'identity_provision_failed' });
   }
 });
 export default router;

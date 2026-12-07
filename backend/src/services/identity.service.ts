@@ -132,6 +132,68 @@ export async function centralSession(subject: string) {
   if (!payload || payload.success !== true || typeof payload.access !== 'string' || typeof payload.refresh !== 'string') throw new Error('identity_central_invalid');
   return { access: payload.access as string, refresh: payload.refresh as string, user: payload.user ?? {} };
 }
+
+/**
+ * Account creation for a brand-new identity. Opt-in on both sides: this process needs
+ * CENTRAL_PROVISION_ENABLED=true and CENTRAL_TERMS_VERSION, and the central API needs
+ * DEVELOPERS_SESSION_PROVISION_ENABLED. The person must tick the terms in the browser first.
+ */
+export const provisionEnabled = () => centralEnabled() && process.env.CENTRAL_PROVISION_ENABLED === 'true' && Boolean(process.env.CENTRAL_TERMS_VERSION);
+export const termsVersion = () => process.env.CENTRAL_TERMS_VERSION || '';
+export const termsUrl = () => process.env.CENTRAL_TERMS_URL || 'https://app.gotogym.store/pages/auth/Terminos_y_Condiciones_2026-10-05.pdf';
+const provisionUrl = () => httpsUrl(process.env.CENTRAL_PROVISION_URL || new URL('provision/', httpsUrl(process.env.CENTRAL_SESSION_EXCHANGE_URL)).toString());
+
+export type IdentityProfile = { oid: string; email: string; verified: boolean | null; given?: string; family?: string; exp: number };
+const sealKey = () => createHmac('sha256', process.env.CENTRAL_SESSION_HMAC_KEY as string).update('developers-profile-seal').digest();
+const sign = (payload: string) => createHmac('sha256', sealKey()).update(payload).digest('base64url');
+/** Signed, short-lived profile carried by the browser so no database column is needed. Tampering or reuse for another oid fails closed. */
+export const sealProfile = (profile: IdentityProfile): string => {
+  const payload = Buffer.from(JSON.stringify(profile)).toString('base64url');
+  return payload + '.' + sign(payload);
+};
+export function openProfile(seal: string, expectedOid: string): IdentityProfile {
+  const [payload = '', signature = ''] = String(seal).split('.');
+  if (!payload || !signature || !equal(signature, sign(payload))) throw new Error('identity_profile');
+  const profile = JSON.parse(Buffer.from(payload, 'base64url').toString()) as IdentityProfile;
+  if (profile.oid !== expectedOid || typeof profile.email !== 'string' || !profile.email || profile.exp <= Date.now()) throw new Error('identity_profile');
+  return profile;
+}
+export const profileFromClaims = (claims: JwtPayload): IdentityProfile | null => {
+  const emails = Array.isArray(claims.emails) ? claims.emails : [];
+  const candidate = claims.email || emails[0] || (String(claims.preferred_username || '').includes('@') ? claims.preferred_username : '');
+  const email = typeof candidate === 'string' ? candidate.trim().toLowerCase() : '';
+  if (!email || !claims.oid) return null;
+  const clean = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim().slice(0, 100) : undefined);
+  const given = clean(claims.given_name); const family = clean(claims.family_name);
+  return {
+    oid: String(claims.oid), email, verified: typeof claims.email_verified === 'boolean' ? claims.email_verified : null,
+    ...(given ? { given } : {}), ...(family ? { family } : {}), exp: Date.now() + 15 * 60000,
+  };
+};
+
+export async function centralProvision(profile: IdentityProfile) {
+  const body = JSON.stringify({
+    issuer: config().issuer, oid: profile.oid, nonce: randomUUID(), email: profile.email,
+    ...(profile.verified === null ? {} : { email_verified: profile.verified }),
+    terms_version: termsVersion(),
+    ...(profile.given ? { given_name: profile.given } : {}), ...(profile.family ? { family_name: profile.family } : {}),
+  });
+  const stamp = String(Math.floor(Date.now() / 1000));
+  const signature = createHmac('sha256', process.env.CENTRAL_SESSION_HMAC_KEY as string).update(stamp + '.' + body).digest('hex');
+  const response = await fetch(provisionUrl(), {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+    headers: { 'Content-Type': 'application/json', 'X-GTG-Dev-Timestamp': stamp, 'X-GTG-Dev-Signature': signature }, body,
+  });
+  if (response.status === 409) {
+    const detail = await response.json().catch(() => ({})) as any;
+    throw new Error(detail?.error === 'account_exists' ? 'identity_account_exists' : 'identity_provision_rejected');
+  }
+  if (response.status === 403) throw new Error('identity_provision_rejected');
+  if (!response.ok) throw new Error('identity_central_unavailable');
+  const payload = await response.json() as any;
+  if (!payload || payload.success !== true || typeof payload.access !== 'string' || typeof payload.refresh !== 'string') throw new Error('identity_central_invalid');
+  return { access: payload.access as string, refresh: payload.refresh as string, user: payload.user ?? {} };
+}
 const PERSONAL_SCOPES = ['profile:read:self', 'coach_context:read:self', 'smartwatch:read:self', 'bodygraph:read:self'] as AuthUser['scopes'];
 export function personalUser(subject: string, email?: unknown): AuthUser {
   const id = `central-${subject}`;
@@ -167,17 +229,43 @@ export async function complete(state: string, code: string, browser: string) {
   if (!centralEnabled()) binding(claims.oid);
   const ticket = random();
   await saveTicket({ hash: digest(ticket), subject: claims.oid, challenge: f.challenge, expires: Date.now() + 60000 });
-  return c.frontend + '#sso_ticket=' + encodeURIComponent(ticket);
+  const profile = provisionEnabled() ? profileFromClaims(claims) : null;
+  return c.frontend + '#sso_ticket=' + encodeURIComponent(ticket) + (profile ? '&sso_profile=' + encodeURIComponent(sealProfile(profile)) : '');
+}
+/** Valid identity with no central account. When provisioning is enabled the browser gets one more single-use ticket. */
+export class IdentityNotLinked extends Error {
+  constructor(readonly provisionTicket?: string) { super('identity_central_not_linked'); }
+}
+async function finishCentral(subject: string, central: Awaited<ReturnType<typeof centralSession>>) {
+  // Explicit binding (organization roles) wins; otherwise a self-scoped personal session, never organization privileges.
+  let local: ReturnType<typeof issueIdentitySession>;
+  try { local = issueIdentitySession(binding(subject)); } catch { local = issueIdentitySession(personalUser(subject, central.user?.email)); }
+  return { ...local, central };
 }
 export async function exchange(ticket: string, verifier: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(ticket) || !/^[A-Za-z0-9_-]{43,128}$/.test(verifier)) throw new Error('identity_ticket');
   const subject = await consumeTicket(digest(ticket), digest(verifier));
   if (!centralEnabled()) return issueIdentitySession(binding(subject));
-  const central = await centralSession(subject);
-  // Explicit binding (organization roles) wins; otherwise a self-scoped personal session, never organization privileges.
-  let local: ReturnType<typeof issueIdentitySession>;
-  try { local = issueIdentitySession(binding(subject)); } catch { local = issueIdentitySession(personalUser(subject, central.user?.email)); }
-  return { ...local, central };
+  let central: Awaited<ReturnType<typeof centralSession>>;
+  try {
+    central = await centralSession(subject);
+  } catch (error) {
+    if (error instanceof Error && error.message === 'identity_central_not_linked' && provisionEnabled()) {
+      const next = random();
+      await saveTicket({ hash: digest(next), subject, challenge: digest(verifier), expires: Date.now() + 15 * 60000 });
+      throw new IdentityNotLinked(next);
+    }
+    throw error;
+  }
+  return finishCentral(subject, central);
+}
+/** Creates the central account after the person accepted the terms in the browser, then opens the same session as exchange. */
+export async function provision(ticket: string, verifier: string, seal: string, acceptTerms: boolean) {
+  if (!provisionEnabled() || acceptTerms !== true) throw new Error('identity_provision_not_allowed');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(ticket) || !/^[A-Za-z0-9_-]{43,128}$/.test(verifier)) throw new Error('identity_ticket');
+  const subject = await consumeTicket(digest(ticket), digest(verifier));
+  const profile = openProfile(seal, subject);
+  return finishCentral(subject, await centralProvision(profile));
 }
 export function frontendOrigin() { return new URL(config().frontend).origin; }
 

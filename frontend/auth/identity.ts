@@ -31,33 +31,71 @@ export async function startIdentity() {
   window.location.assign(endpoint + '/start?challenge=' + encodeURIComponent(challenge));
 }
 /** The identity is valid but has no GoToGym account linked yet (central API answered not_linked). */
+export interface ProvisionOffer { termsVersion: string; termsUrl: string }
 export class IdentityNotLinkedError extends Error {
-  constructor() { super('Tu acceso universal es válido, pero aún no está vinculado a tu cuenta de GoToGym.'); this.name = 'IdentityNotLinkedError'; }
+  constructor(readonly provision?: ProvisionOffer) { super('Tu acceso universal es válido, pero aún no está vinculado a tu cuenta de GoToGym.'); this.name = 'IdentityNotLinkedError'; }
 }
 export const LINK_ACCOUNT_URL = 'https://app.gotogym.store/pages/auth/indexInicioDeSesion.html';
-export async function finishIdentity(): Promise<boolean> {
-  const ticket = new URLSearchParams(window.location.hash.slice(1)).get('sso_ticket');
-  if (!ticket) return false;
-  history.replaceState(null, '', location.pathname + location.search);
-  const verifier = sessionStorage.getItem(verifierKey);
-  sessionStorage.removeItem(verifierKey);
-  if (!verifier) throw new Error('Inicia nuevamente el acceso con GoToGym en esta pestaña.');
-  const response = await fetch(base() + '/exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket, verifier }) });
-  if (response.status === 409) {
-    const body = await response.json().catch(() => ({})) as { error?: string };
-    if (body.error === 'identity_not_linked') throw new IdentityNotLinkedError();
-  }
-  if (!response.ok) throw new Error('No se pudo completar el acceso. Verifica que tu cuenta tenga acceso a Developers.');
-  const payload = await response.json(); const d = payload.data;
+const profileKey = 'gtg_identity_profile';
+const provisionKey = 'gtg_identity_provision_ticket';
+
+const roles: Record<string, UserRole> = { end_user: 'user', company_owner: 'gym', company_manager: 'gym', integrator: 'user', gotogym_admin: 'admin' };
+const mapping: Record<string, AppPermission> = { 'integrations:read:self': 'integrations:read', 'integrations:read:organization': 'integrations:read', 'integrations:sync:organization': 'integrations:sync', 'bodygraph:read:self': 'bodygraph:read', 'smartwatch:read:self': 'smartwatch:read', 'corporate_wellbeing:read:organization': 'business:wellbeing:read', 'admin_console:manage:platform': 'admin:modules:read' };
+
+function installSession(payload: { data?: any }): boolean {
+  const d = payload.data;
   // The central API is the authority for data and the coach: prefer its session when the backend obtained one.
   if (d?.central) {
     const central = buildCentralSession(d.central, typeof d.token === 'string' ? d.token : undefined);
     if (!central) throw new Error('Respuesta de identidad inválida.');
     setStoredSession(central); return true;
   }
-  const roles: Record<string, UserRole> = { end_user: 'user', company_owner: 'gym', company_manager: 'gym', integrator: 'user', gotogym_admin: 'admin' };
-  const mapping: Record<string, AppPermission> = { 'integrations:read:self': 'integrations:read', 'integrations:read:organization': 'integrations:read', 'integrations:sync:organization': 'integrations:sync', 'bodygraph:read:self': 'bodygraph:read', 'smartwatch:read:self': 'smartwatch:read', 'corporate_wellbeing:read:organization': 'business:wellbeing:read', 'admin_console:manage:platform': 'admin:modules:read' };
   if (!d?.token || !roles[d.role] || !Array.isArray(d.user?.scopes)) throw new Error('Respuesta de identidad inválida.');
-  const session: AuthSession = { token: d.token, role: roles[d.role], email: d.user.email, tenant: d.user.tenant, permissions: d.user.scopes.map((s: string) => mapping[s]).filter(Boolean) };
+  const session: AuthSession = { token: d.token, role: roles[d.role] as UserRole, email: d.user.email, tenant: d.user.tenant, permissions: d.user.scopes.map((s: string) => mapping[s]).filter(Boolean) };
   setStoredSession(session); return true;
+}
+
+export async function finishIdentity(): Promise<boolean> {
+  const fragment = new URLSearchParams(window.location.hash.slice(1));
+  const ticket = fragment.get('sso_ticket');
+  if (!ticket) return false;
+  const profile = fragment.get('sso_profile');
+  history.replaceState(null, '', location.pathname + location.search);
+  const verifier = sessionStorage.getItem(verifierKey);
+  if (profile) sessionStorage.setItem(profileKey, profile);
+  if (!verifier) throw new Error('Inicia nuevamente el acceso con GoToGym en esta pestaña.');
+  const response = await fetch(base() + '/exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket, verifier }) });
+  if (response.status === 409) {
+    const body = await response.json().catch(() => ({})) as { error?: string; provision?: { ticket?: string; termsVersion?: string; termsUrl?: string } };
+    if (body.error === 'identity_not_linked') {
+      const offer = body.provision;
+      // Keep the proof and the single-use ticket in this tab only, to finish if the person accepts the terms.
+      if (offer?.ticket && sessionStorage.getItem(profileKey)) {
+        sessionStorage.setItem(provisionKey, offer.ticket);
+        throw new IdentityNotLinkedError({ termsVersion: String(offer.termsVersion || ''), termsUrl: String(offer.termsUrl || '') });
+      }
+      sessionStorage.removeItem(verifierKey); sessionStorage.removeItem(profileKey);
+      throw new IdentityNotLinkedError();
+    }
+  }
+  sessionStorage.removeItem(verifierKey); sessionStorage.removeItem(profileKey);
+  if (!response.ok) throw new Error('No se pudo completar el acceso. Verifica que tu cuenta tenga acceso a Developers.');
+  return installSession(await response.json());
+}
+
+/** Creates the central account after the person accepted the terms, then signs them in. Never called without an explicit tick. */
+export async function provisionIdentity(acceptedTerms: boolean): Promise<boolean> {
+  const ticket = sessionStorage.getItem(provisionKey);
+  const verifier = sessionStorage.getItem(verifierKey);
+  const profile = sessionStorage.getItem(profileKey);
+  if (!acceptedTerms) throw new Error('Debes aceptar los términos y condiciones para crear tu cuenta.');
+  if (!ticket || !verifier || !profile) throw new Error('Inicia nuevamente el acceso con GoToGym en esta pestaña.');
+  const response = await fetch(base() + '/provision', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ticket, verifier, profile, acceptTerms: true }),
+  });
+  sessionStorage.removeItem(provisionKey); sessionStorage.removeItem(verifierKey); sessionStorage.removeItem(profileKey);
+  if (response.status === 409) throw new Error('Ya existe una cuenta GoToGym con este correo. Vincúlala con tu contraseña de siempre.');
+  if (!response.ok) throw new Error('No se pudo crear tu cuenta en este momento. Inténtalo de nuevo.');
+  return installSession(await response.json());
 }
