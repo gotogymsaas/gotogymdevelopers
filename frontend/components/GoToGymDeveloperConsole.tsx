@@ -10,6 +10,10 @@ import { DashboardWelcomeSection } from './sections/DashboardWelcomeSection';
 import { BusinessWellbeingSection } from './sections/BusinessWellbeingSection';
 import { BusinessMembersSection } from './sections/BusinessMembersSection';
 import { CoachRRHHSection } from './sections/CoachRRHHSection';
+import { CoachProvider, useCoach } from './coach/CoachContext';
+import { CoachDrawer } from './coach/CoachDrawer';
+import { firstNameOf } from './coach/CoachPanel';
+import { SectionTabs, tabsForSection } from './layout/SectionTabs';
 import { AppGoToGymSection, AppGoToGymWidgetsSection } from './sections/AppGoToGymSection';
 import { CardsSection } from './sections/CardsSection';
 import { IntegrationsMarketplaceSection } from './sections/IntegrationsMarketplaceSection';
@@ -37,7 +41,7 @@ interface GoToGymDeveloperConsoleProps {
   initialUserMetricId?: SmartwatchMetricId | null;
 }
 
-export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = ({
+const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   onLogout,
   role,
   initialSection = 'dashboard',
@@ -45,6 +49,7 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const coach = useCoach();
   const [activeSection, setActiveSection] = useState<Section>(initialSection);
   const [highlightedIntegrationId, setHighlightedIntegrationId] = useState<string | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -124,7 +129,15 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           : location.pathname === '/consents'
             ? 'consents'
         : activeSection;
-  const isBrandedSection = brandedSections.includes(currentSection);
+  useEffect(() => {
+    // Operadores de empresa entran directo a su espacio empresarial, salvo que ya hayan elegido otro.
+    if (isUser && hasBusinessWorkspace && window.sessionStorage.getItem('gtg_workspace') === null) {
+      setWorkspaceState('business');
+    }
+  }, [isUser, hasBusinessWorkspace]);
+  const isBusinessContext = isGym || isAdmin || (isUser && hasBusinessWorkspace && workspace === 'business');
+  const isCoachHome = isBusinessContext && (currentSection === 'dashboard' || currentSection === 'coach-rrhh');
+  const isBrandedSection = brandedSections.includes(currentSection) && !isCoachHome;
 
   const {
     metrics: smartwatchMetrics,
@@ -270,9 +283,13 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
     }
   };
 
-  const renderSection = () => {
+  const renderSectionBody = () => {
     switch (currentSection) {
       case 'dashboard':
+        if (isCoachHome) {
+          return <CoachRRHHSection />;
+        }
+
         if (isUser) {
           return (
             <>
@@ -417,6 +434,18 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
     }
   };
 
+  const renderSection = () => {
+    const body = renderSectionBody();
+    const tabs = tabsForSection(currentSection, isGym || isAdmin);
+    if (!tabs) return body;
+    return (
+      <>
+        <SectionTabs tabs={tabs.tabs} label={tabs.label} />
+        {body}
+      </>
+    );
+  };
+
   return (
     <div
       className={`gtg-app${showSidebar && sidebarCollapsed ? ' sidebar-collapsed' : ''}${!showSidebar ? ' no-sidebar' : ''}`}
@@ -446,11 +475,21 @@ export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = (
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          coachVisible={isBusinessContext && !isCoachHome}
+          coachOpen={coach.drawerOpen}
+          onToggleCoach={coach.drawerOpen ? coach.closeDrawer : coach.openDrawer}
         />
-        <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}`}>
+        <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}${isCoachHome ? ' gtg-content--coach' : ''}`}>
           {renderSection()}
         </main>
       </div>
+      {isBusinessContext && <CoachDrawer firstName={firstNameOf(getStoredSession()?.username ?? getStoredSession()?.email)} />}
     </div>
   );
 };
+
+export const GoToGymDeveloperConsole: React.FC<GoToGymDeveloperConsoleProps> = props => (
+  <CoachProvider>
+    <GoToGymDeveloperConsoleInner {...props} />
+  </CoachProvider>
+);

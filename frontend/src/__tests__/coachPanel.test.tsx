@@ -1,0 +1,112 @@
+import React from 'react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { CoachProvider } from '../../components/coach/CoachContext';
+import { CoachPanel, firstNameOf } from '../../components/coach/CoachPanel';
+import { CoachDrawer } from '../../components/coach/CoachDrawer';
+import { SectionTabs, tabsForSection } from '../../components/layout/SectionTabs';
+import * as chat from '../services/coachChatService';
+
+jest.mock('../services/api', () => ({ api: { post: jest.fn(), get: jest.fn() } }));
+jest.mock('../services/businessMembersService', () => ({ getBusinessMembers: jest.fn(async () => ({ organizationId: 7, members: [], counts: {} })) }));
+
+const wrap = (ui: React.ReactElement) => render(<MemoryRouter><CoachProvider>{ui}</CoachProvider></MemoryRouter>);
+beforeEach(() => { window.localStorage.clear(); jest.restoreAllMocks(); });
+
+describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
+  it('saluda por el nombre y ofrece tres sugerencias', () => {
+    wrap(<CoachPanel variant="page" firstName="Ana" />);
+    expect(screen.getByText('Estoy contigo, Ana.')).toBeInTheDocument();
+    expect(screen.getAllByRole('button').filter(b => b.className.includes('gtg-coach__chip'))).toHaveLength(3);
+    expect(screen.getByText(/Soy una IA y puedo equivocarme/)).toBeInTheDocument();
+  });
+
+  it('el aviso de IA se oculta con Entendido y no vuelve', () => {
+    wrap(<CoachPanel variant="page" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Entendido' }));
+    expect(screen.queryByText(/Soy una IA/)).toBeNull();
+    expect(window.localStorage.getItem('gtg_coach_notice_ok')).toBe('1');
+  });
+
+  it('envía una sugerencia, muestra el estado pensando y luego la respuesta con riesgos', async () => {
+    let resolve!: (v: chat.CoachReply) => void;
+    jest.spyOn(chat, 'sendCoachMessage').mockImplementation(() => new Promise(r => { resolve = r; }));
+    wrap(<CoachPanel variant="page" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Analiza el bienestar de mi empresa' }));
+    expect(await screen.findByText('Quantum Coach está pensando…')).toBeInTheDocument();
+    resolve({ text: 'El bienestar es 72/100.', sessionId: 5, recommendations: ['Más pausas'], riskFlags: ['Muestra pequeña'] });
+    expect(await screen.findByText('El bienestar es 72/100.')).toBeInTheDocument();
+    expect(screen.getByText('Muestra pequeña')).toBeInTheDocument();
+    expect(screen.getByText('Más pausas')).toBeInTheDocument();
+  });
+
+  it('con un error ofrece reintentar sin duplicar el mensaje', async () => {
+    const spy = jest.spyOn(chat, 'sendCoachMessage')
+      .mockRejectedValueOnce(new chat.CoachChatError('unavailable', 'El Quantum Coach no está disponible.'))
+      .mockResolvedValueOnce({ text: 'Listo', sessionId: 1, recommendations: [], riskFlags: [] });
+    wrap(<CoachPanel variant="page" />);
+    const input = screen.getByLabelText('Pregunta a Quantum Coach');
+    fireEvent.change(input, { target: { value: 'Hola' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('no está disponible');
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByText('Listo')).toBeInTheDocument();
+    expect(screen.getAllByText('Hola')).toHaveLength(1);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  it('la conversación nueva limpia el historial', async () => {
+    jest.spyOn(chat, 'sendCoachMessage').mockResolvedValue({ text: 'Respuesta', sessionId: 1, recommendations: [], riskFlags: [] });
+    wrap(<CoachPanel variant="page" firstName="Ana" />);
+    fireEvent.click(screen.getByRole('button', { name: '¿Cómo aumentamos la adopción?' }));
+    await screen.findByText('Respuesta');
+    fireEvent.click(screen.getByRole('button', { name: 'Empezar una conversación nueva' }));
+    expect(await screen.findByText('Estoy contigo, Ana.')).toBeInTheDocument();
+  });
+
+  it('el menú + ofrece descargar el informe y pide la organización', async () => {
+    const report = jest.spyOn(chat, 'requestBusinessReport').mockResolvedValue({ blob: new Blob(['%PDF']), filename: 'informe.pdf' });
+    (URL as unknown as { createObjectURL: () => string }).createObjectURL = () => 'blob:x';
+    (URL as unknown as { revokeObjectURL: () => void }).revokeObjectURL = () => undefined;
+    wrap(<CoachPanel variant="page" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Más herramientas' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /Descargar informe ejecutivo/ }));
+    await waitFor(() => expect(report).toHaveBeenCalledWith(7));
+  });
+});
+
+describe('CoachDrawer', () => {
+  it('no se muestra cerrado y se cierra con Escape', async () => {
+    const Opener: React.FC = () => {
+      const { useCoach } = jest.requireActual('../../components/coach/CoachContext') as typeof import('../../components/coach/CoachContext');
+      const coach = useCoach();
+      return <button onClick={coach.openDrawer}>abrir</button>;
+    };
+    wrap(<><Opener /><CoachDrawer /></>);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByText('abrir'));
+    expect(screen.getByRole('dialog', { name: 'Quantum Coach' })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+});
+
+describe('pestañas y utilidades', () => {
+  it('Integraciones agrupa conexiones, aplicaciones y permisos', () => {
+    const group = tabsForSection('consents', false)!;
+    expect(group.tabs.map(t => t.label)).toEqual(['Conexiones', 'Aplicaciones', 'Permisos']);
+    render(<MemoryRouter initialEntries={['/consents']}><SectionTabs tabs={group.tabs} label={group.label} /></MemoryRouter>);
+    expect(screen.getByRole('link', { name: 'Permisos' })).toHaveClass('is-active');
+  });
+
+  it('Mi organización solo muestra Bienestar a gerentes y administradores', () => {
+    expect(tabsForSection('business-members', false)).toBeNull();
+    expect(tabsForSection('business-members', true)!.tabs.map(t => t.label)).toEqual(['Equipo', 'Bienestar']);
+  });
+
+  it('firstNameOf usa el primer nombre y descarta correos', () => {
+    expect(firstNameOf('ana pérez')).toBe('Ana');
+    expect(firstNameOf('ana@empresa.co')).toBeUndefined();
+    expect(firstNameOf(undefined)).toBeUndefined();
+  });
+});

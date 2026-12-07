@@ -1,0 +1,140 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCoach } from './CoachContext';
+
+const SUGGESTIONS = [
+  'Analiza el bienestar de mi empresa',
+  '¿Cómo aumentamos la adopción?',
+  'Prepara un resumen para la Junta Directiva',
+];
+
+const Orb: React.FC<{ busy?: boolean }> = ({ busy }) => (
+  <span className={`coach-orb coach-orb--sm${busy ? ' coach-orb--busy' : ''}`} aria-hidden="true" />
+);
+
+const icon = {
+  plus: <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>,
+  close: <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>,
+  send: <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+};
+
+interface CoachPanelProps {
+  variant: 'drawer' | 'page';
+  firstName?: string | undefined;
+}
+
+export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) => {
+  const coach = useCoach();
+  const [draft, setDraft] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const logEnd = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => { logEnd.current?.scrollIntoView?.({ block: 'end' }); }, [coach.messages.length, coach.sending]);
+
+  const submit = (text: string) => {
+    const value = text.trim();
+    if (!value) return;
+    setDraft('');
+    void coach.send(value);
+  };
+
+  return (
+    <section className={`gtg-coach${variant === 'page' ? ' gtg-coach-page' : ''}`} aria-labelledby={`coach-title-${variant}`}>
+      <header className="gtg-coach__head">
+        <span className="gtg-coach__mark" aria-hidden="true">G</span>
+        <h2 id={`coach-title-${variant}`} className="gtg-coach__title"><b>GoToGym</b> · Quantum Coach</h2>
+        <button type="button" className="gtg-coach__icon" onClick={coach.reset} aria-label="Empezar una conversación nueva" title="Conversación nueva">{icon.plus}</button>
+        {variant === 'drawer' && (
+          <button type="button" className="gtg-coach__icon" onClick={coach.closeDrawer} aria-label="Cerrar Quantum Coach">{icon.close}</button>
+        )}
+      </header>
+
+      {!coach.noticeAccepted && (
+        <div className="gtg-coach__notice">
+          <p>Soy una IA y puedo equivocarme: contrasta las decisiones importantes. Solo uso información agregada y autorizada de tu empresa. <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
+          <button type="button" className="gtg-coach__quiet" onClick={coach.acceptNotice}>Entendido</button>
+        </div>
+      )}
+
+      <div className="gtg-coach__log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversación con Quantum Coach" tabIndex={0}>
+        {coach.messages.length === 0 && (
+          <div className="gtg-coach__welcome">
+            <span className="gtg-coach__orbit" aria-hidden="true" />
+            <h3 className="gtg-coach__greeting">{firstName ? `Estoy contigo, ${firstName}.` : 'Estoy contigo.'}</h3>
+            <p className="gtg-coach__intro">Veamos cómo está el bienestar de tu equipo. También puedo preparar un informe o explicarte cómo integrar GoToGym con tu ERP.</p>
+            <div className="gtg-coach__chips" role="group" aria-label="Sugerencias para empezar">
+              {SUGGESTIONS.map(suggestion => (
+                <button key={suggestion} type="button" className="gtg-coach__chip" disabled={coach.sending} onClick={() => submit(suggestion)}>{suggestion}</button>
+              ))}
+            </div>
+            <p className="gtg-coach__hint">Solo consulta: no ejecuto cambios en tu organización.</p>
+          </div>
+        )}
+
+        {coach.messages.map(message => message.role === 'user' ? (
+          <div key={message.id} className="gtg-coach__msg gtg-coach__msg--user"><span className="sr-only">Tú: </span><p>{message.text}</p></div>
+        ) : (
+          <div key={message.id} className="gtg-coach__row">
+            <Orb />
+            <div className="gtg-coach__msg gtg-coach__msg--bot">
+              <span className="gtg-coach__label">Quantum Coach</span>
+              <p>{message.text}</p>
+              {message.riskFlags && message.riskFlags.length > 0 && (
+                <ul className="gtg-coach__list gtg-coach__list--risk">{message.riskFlags.map(flag => <li key={flag}>{flag}</li>)}</ul>
+              )}
+              {message.recommendations && message.recommendations.length > 0 && (
+                <div>
+                  <span className="gtg-coach__label" style={{ marginTop: 10 }}>Recomendaciones</span>
+                  <ul className="gtg-coach__list">{message.recommendations.map(item => <li key={item}>{item}</li>)}</ul>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+        <div ref={logEnd} />
+      </div>
+
+      {coach.sending && (
+        <p className="gtg-coach__status" role="status"><Orb busy /><span>Quantum Coach está pensando…</span></p>
+      )}
+
+      {coach.error && (
+        <div className="gtg-coach__error" role="alert">
+          <p>{coach.error}</p>
+          <button type="button" className="gtg-coach__quiet" onClick={() => { void coach.retry(); }}>Reintentar</button>
+        </div>
+      )}
+
+      <form className="gtg-coach__form" onSubmit={event => { event.preventDefault(); submit(draft); }}>
+        {menuOpen && (
+          <div className="gtg-coach__menu" role="menu">
+            <button type="button" role="menuitem" disabled={coach.reporting} onClick={() => { setMenuOpen(false); void coach.downloadReport(); }}>
+              {coach.reporting ? 'Generando informe…' : 'Descargar informe ejecutivo (PDF)'}
+            </button>
+          </div>
+        )}
+        <div className="gtg-coach__composer">
+          <button type="button" className="gtg-coach__tool" aria-label="Más herramientas" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{icon.plus}</button>
+          <label htmlFor={`coach-draft-${variant}`} className="sr-only">Pregunta a Quantum Coach</label>
+          <textarea
+            id={`coach-draft-${variant}`}
+            rows={1}
+            value={draft}
+            placeholder="Escribe tu consulta"
+            disabled={coach.sending}
+            onChange={event => setDraft(event.target.value)}
+            onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); submit(draft); } }}
+          />
+          <button type="submit" className="gtg-coach__send" aria-label="Enviar" disabled={coach.sending || draft.trim().length === 0}>{icon.send}</button>
+        </div>
+      </form>
+    </section>
+  );
+};
+
+export const firstNameOf = (name: string | undefined | null): string | undefined => {
+  const value = (name ?? '').trim();
+  if (!value || value.includes('@')) return undefined;
+  const first = value.split(/\s+/)[0] ?? '';
+  return first ? first.charAt(0).toUpperCase() + first.slice(1) : undefined;
+};

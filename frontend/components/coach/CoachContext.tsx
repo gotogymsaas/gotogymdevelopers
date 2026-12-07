@@ -1,0 +1,125 @@
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { CoachChatError, requestBusinessReport, sendCoachMessage } from '../../src/services/coachChatService';
+import { getBusinessMembers } from '../../src/services/businessMembersService';
+
+export interface CoachMessage {
+  id: number;
+  role: 'user' | 'coach';
+  text: string;
+  recommendations?: string[];
+  riskFlags?: string[];
+}
+
+interface CoachState {
+  messages: CoachMessage[];
+  sending: boolean;
+  reporting: boolean;
+  error: string;
+  drawerOpen: boolean;
+  noticeAccepted: boolean;
+  send: (text: string) => Promise<void>;
+  retry: () => Promise<void>;
+  reset: () => void;
+  downloadReport: () => Promise<void>;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  acceptNotice: () => void;
+}
+
+const NOTICE_KEY = 'gtg_coach_notice_ok';
+const CoachContext = createContext<CoachState | null>(null);
+
+export const useCoach = (): CoachState => {
+  const value = useContext(CoachContext);
+  if (!value) throw new Error('useCoach requiere CoachProvider');
+  return value;
+};
+
+const friendly = (err: unknown, fallback: string) => (err instanceof CoachChatError ? err.message : fallback);
+
+export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [messages, setMessages] = useState<CoachMessage[]>([]);
+  const [sending, setSending] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  const [error, setError] = useState('');
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [noticeAccepted, setNoticeAccepted] = useState(() => {
+    try { return window.localStorage.getItem(NOTICE_KEY) === '1'; } catch { return false; }
+  });
+  const sessionId = useRef<number | null>(null);
+  const lastText = useRef('');
+  const nextId = useRef(1);
+
+  const send = useCallback(async (text: string) => {
+    const message = text.trim();
+    if (!message || sending) return;
+    lastText.current = message;
+    setError('');
+    setMessages(current => [...current, { id: nextId.current++, role: 'user', text: message }]);
+    setSending(true);
+    try {
+      const reply = await sendCoachMessage(message, sessionId.current);
+      if (reply.sessionId) sessionId.current = reply.sessionId;
+      setMessages(current => [...current, {
+        id: nextId.current++,
+        role: 'coach',
+        text: reply.text || 'No hay información suficiente para responder esta consulta.',
+        recommendations: reply.recommendations,
+        riskFlags: reply.riskFlags,
+      }]);
+    } catch (err) {
+      setError(friendly(err, 'No se pudo completar la consulta.'));
+    } finally {
+      setSending(false);
+    }
+  }, [sending]);
+
+  const retry = useCallback(async () => {
+    if (!lastText.current) return;
+    // La consulta ya está en el historial: se vuelve a enviar sin duplicar el mensaje de la persona.
+    setMessages(current => current.slice(0, -1));
+    await send(lastText.current);
+  }, [send]);
+
+  const reset = useCallback(() => {
+    setMessages([]);
+    setError('');
+    sessionId.current = null;
+    lastText.current = '';
+  }, []);
+
+  const downloadReport = useCallback(async () => {
+    if (reporting) return;
+    setError('');
+    setReporting(true);
+    try {
+      const { organizationId } = await getBusinessMembers();
+      if (!organizationId) throw new CoachChatError('forbidden', 'No encontramos una organización asociada a tu cuenta.');
+      const { blob, filename } = await requestBusinessReport(organizationId);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(friendly(err, 'No se pudo generar el informe.'));
+    } finally {
+      setReporting(false);
+    }
+  }, [reporting]);
+
+  const acceptNotice = useCallback(() => {
+    setNoticeAccepted(true);
+    try { window.localStorage.setItem(NOTICE_KEY, '1'); } catch { /* sin almacenamiento */ }
+  }, []);
+
+  const value = useMemo<CoachState>(() => ({
+    messages, sending, reporting, error, drawerOpen, noticeAccepted,
+    send, retry, reset, downloadReport, acceptNotice,
+    openDrawer: () => setDrawerOpen(true),
+    closeDrawer: () => setDrawerOpen(false),
+  }), [messages, sending, reporting, error, drawerOpen, noticeAccepted, send, retry, reset, downloadReport, acceptNotice]);
+
+  return <CoachContext.Provider value={value}>{children}</CoachContext.Provider>;
+};
