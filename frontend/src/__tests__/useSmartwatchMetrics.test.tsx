@@ -1,5 +1,4 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { smartwatchMetricsMock } from '../../mocks/smartwatchMetrics';
 import { useSmartwatchMetrics } from '../../hooks/useSmartwatchMetrics';
 
 describe('useSmartwatchMetrics', () => {
@@ -51,7 +50,7 @@ describe('useSmartwatchMetrics', () => {
     });
   });
 
-  test('usa fallback mock cuando falla la API', async () => {
+  test('no inventa datos cuando falla la API: muestra error y ninguna metrica', async () => {
     global.fetch = jest.fn().mockRejectedValue(new Error('Network error'));
 
     const { result } = renderHook(() => useSmartwatchMetrics());
@@ -60,8 +59,20 @@ describe('useSmartwatchMetrics', () => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(result.current.dataSource).toBe('mock');
-    expect(result.current.metrics).toEqual(smartwatchMetricsMock);
-    expect(result.current.error).toMatch(/Mostrando datos simulados/i);
+    expect(result.current.metrics).toEqual([]);
+    expect(result.current.error).toMatch(/No se pudieron cargar tus métricas/i);
+  });
+
+  test('una cuenta sin dispositivo conectado no tiene metricas', async () => {
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true, data: [] }) } as Response);
+
+    const { result } = renderHook(() => useSmartwatchMetrics());
+
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+
+    expect(result.current.metrics).toEqual([]);
+    expect(result.current.error).toBeNull();
   });
 });

@@ -1,3 +1,4 @@
+process.env.ALLOW_SIMULATED_COACH_DATA = 'true'; // contract tests only; the product never serves simulated data.
 import request from 'supertest';
 import app from '../src/app';
 import * as OAuthService from '../src/services/oauth.service';

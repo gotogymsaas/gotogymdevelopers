@@ -122,7 +122,8 @@ const signAccessToken = (user: AuthUser): string => {
 };
 
 export async function loginWithEmailPassword(email: string, password: string): Promise<LoginResult | null> {
-  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_LOGIN !== 'true') return null;
+  // Demo accounts exist only for local development and tests; production never accepts them.
+  if (process.env.NODE_ENV === 'production') return null;
   const normalizedEmail = email.trim().toLowerCase();
   const user = mockUsers.find(
     currentUser =>

@@ -23,9 +23,8 @@ export interface McpContext {
   bearer: string;
 }
 
-/** Simulated generators are never served in production unless explicitly allowed. */
-export const simulatedDataAllowed = (): boolean =>
-  process.env.NODE_ENV !== 'production' || process.env.ALLOW_SIMULATED_COACH_DATA === 'true';
+/** Simulated generators are never served unless explicitly enabled (tests only); real data comes from the central API. */
+export const simulatedDataAllowed = (): boolean => process.env.ALLOW_SIMULATED_COACH_DATA === 'true';
 
 const oauthToken = (context: McpContext): OAuthIntrospectionResponse => {
   if (!context.token) throw new Error('Esta herramienta requiere un token OAuth de Developers.');
@@ -88,7 +87,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_coach_context',
     title: 'Contexto autorizado del Quantum Coach',
-    description: 'Contexto de bienestar permitido por los consentimientos del usuario. Actualmente simulado.',
+    description: 'Contexto de bienestar permitido por los consentimientos del usuario. Requiere sesión GoToGym.',
     requiredScope: 'wellbeing.read',
     inputSchema: {
       type: 'object',
@@ -106,7 +105,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_aggregate_metrics',
     title: 'Métricas agregadas de bienestar',
-    description: 'Métricas agregadas con protección de grupos pequeños. Actualmente simuladas.',
+    description: 'Métricas agregadas con protección de grupos pequeños. Requiere sesión GoToGym.',
     requiredScope: 'analytics.read',
     inputSchema: {
       type: 'object',

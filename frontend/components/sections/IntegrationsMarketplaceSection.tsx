@@ -1,5 +1,4 @@
 import { ServiceStatusPanel } from './ServiceStatusPanel';
-import { DemoDataNotice } from '../ui/DemoDataNotice';
 import React, { useEffect, useRef } from 'react';
 import type { Integration } from '../../types/types';
 import { useIntegrationsMarketplace } from '../../hooks/useIntegrationsMarketplace';
@@ -62,7 +61,6 @@ export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSec
   return (
     <section className="gtg-integrations-marketplace">
       <ServiceStatusPanel />
-      <DemoDataNotice scope="El catálogo de integraciones y su sincronización son simulados." />
       <div className="gtg-section-header gtg-integrations-header">
         <div>
           <p className="gtg-section-kicker">Integraciones</p>

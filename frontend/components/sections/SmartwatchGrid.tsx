@@ -9,7 +9,7 @@ import { SmartwatchCard } from './SmartwatchCard';
 
 interface SmartwatchGridProps {
   metrics: SmartwatchMetric[];
-  detailsByMetric: SmartwatchMetricDetailsMap;
+  detailsByMetric: Partial<SmartwatchMetricDetailsMap>;
   preferredMetricId?: SmartwatchMetricId | null;
 }
 

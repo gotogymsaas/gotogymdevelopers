@@ -23,14 +23,8 @@ import { ActionsSection } from './sections/ActionsSection';
 import { ResultsPanel } from './sections/ResultsPanel';
 import { NotificationsSection } from './sections/NotificationsSection';
 import { SmartwatchSection } from './sections/SmartwatchSection';
-import { SmartwatchSummary } from './sections/SmartwatchSummary';
 import { useSmartwatchMetrics } from '../hooks/useSmartwatchMetrics';
 import { useCoachContext } from '../hooks/useCoachContext';
-import {
-  smartwatchActivitySummaryMock,
-  smartwatchHeartRateTrendMock,
-  smartwatchSleepPhasesMock,
-} from '../mocks/smartwatchData';
 import type { SmartwatchMetricId } from '../types/types';
 import '../styles/GoToGymDeveloperConsole.css';
 
@@ -143,7 +137,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     metrics: smartwatchMetrics,
     loading: smartwatchLoading,
     error: smartwatchError,
-    dataSource: smartwatchDataSource,
     reloadMetrics,
   } = useSmartwatchMetrics({ enabled: isUser });
 
@@ -294,10 +287,12 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           return (
             <>
               <DashboardWelcomeSection />
-              <SmartwatchSummary
-                heartRateTrend={smartwatchHeartRateTrendMock}
-                sleepPhases={smartwatchSleepPhasesMock}
-                activitySummary={smartwatchActivitySummaryMock}
+              <SmartwatchSection
+                metrics={smartwatchMetrics}
+                loading={smartwatchLoading}
+                error={smartwatchError}
+                onRetry={reloadMetrics}
+                preferredMetricId={initialUserMetricId}
               />
               <AppGoToGymWidgetsSection
                 data={coachContext}
@@ -342,7 +337,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             metrics={smartwatchMetrics}
             loading={smartwatchLoading}
             error={smartwatchError}
-            dataSource={smartwatchDataSource}
             onRetry={reloadMetrics}
             preferredMetricId={initialUserMetricId}
           />
@@ -369,7 +363,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
               metrics={smartwatchMetrics}
               loading={smartwatchLoading}
               error={smartwatchError}
-              dataSource={smartwatchDataSource}
               onRetry={reloadMetrics}
               preferredMetricId={initialUserMetricId}
             />

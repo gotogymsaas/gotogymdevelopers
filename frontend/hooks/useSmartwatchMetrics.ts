@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { smartwatchMetricsMock } from '../mocks/smartwatchMetrics';
 import type { SmartwatchMetric } from '../types/types';
 import { getAuthToken } from '../auth/rbac';
 
-type SmartwatchDataSource = 'api' | 'mock';
+type SmartwatchDataSource = 'api';
 
 interface ApiResponse<T> {
   success: boolean;
@@ -43,10 +42,10 @@ const parseApiResponse = (payload: unknown): SmartwatchMetric[] => {
 
 export function useSmartwatchMetrics(options: UseSmartwatchMetricsOptions = {}) {
   const { enabled = true } = options;
-  const [metrics, setMetrics] = useState<SmartwatchMetric[]>(smartwatchMetricsMock);
+  const [metrics, setMetrics] = useState<SmartwatchMetric[]>([]);
   const [loading, setLoading] = useState<boolean>(enabled);
   const [error, setError] = useState<string | null>(null);
-  const [dataSource, setDataSource] = useState<SmartwatchDataSource>('mock');
+  const [dataSource, setDataSource] = useState<SmartwatchDataSource>('api');
 
   const loadMetrics = useCallback(async () => {
     if (!enabled) {
@@ -73,10 +72,9 @@ export function useSmartwatchMetrics(options: UseSmartwatchMetricsOptions = {}) 
       setMetrics(apiMetrics);
       setDataSource('api');
     } catch {
-      // Fallback controlado para mantener la UI funcional cuando no existe backend real.
-      setMetrics(smartwatchMetricsMock);
-      setDataSource('mock');
-      setError('No se pudo obtener data real. Mostrando datos simulados.');
+      // Never substitute invented readings: an unreachable API shows an error and no metrics.
+      setMetrics([]);
+      setError('No se pudieron cargar tus métricas en este momento. Inténtalo de nuevo.');
     } finally {
       setLoading(false);
     }

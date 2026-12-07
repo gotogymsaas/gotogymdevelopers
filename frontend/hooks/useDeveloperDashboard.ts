@@ -14,10 +14,6 @@ export const NON_CONNECTED_STATUSES: IntegrationStatus[] = [
   'error',
 ];
 
-function randomNonConnectedStatus(): IntegrationStatus {
-  return NON_CONNECTED_STATUSES[Math.floor(Math.random() * NON_CONNECTED_STATUSES.length)] ?? 'disconnected';
-}
-
 type UIState = 'initial' | 'loading' | 'success' | 'error';
 
 type ApiResponse<T> = { success: boolean; data: T };
@@ -49,21 +45,13 @@ export function useDeveloperDashboard() {
 
   const handleSelectSource = (id: string) => setSelectedSource(id);
 
-  /** Sync simulado: cambia el estado de la integración a uno aleatorio no-connected */
+  /**
+   * Linking a provider needs a real connector. None is wired to this console yet, so say so
+   * instead of inventing a sync result.
+   */
   const syncIntegration = (id: string) => {
-    setSyncingId(id);
     setSelectedSource(id);
-    setTimeout(() => {
-      const newStatus = randomNonConnectedStatus();
-      setIntegrations(prev =>
-        prev.map(i =>
-          i.id === id
-            ? { ...i, status: newStatus, lastSync: new Date().toISOString() }
-            : i,
-        ),
-      );
-      setSyncingId(null);
-    }, 900);
+    setError('Esta fuente aún no puede conectarse desde la consola. Cuando el conector esté disponible, podrás vincularla aquí.');
   };
 
   const handleSync = async () => {

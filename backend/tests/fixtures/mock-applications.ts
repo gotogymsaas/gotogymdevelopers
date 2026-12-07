@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import type { DeveloperApplication } from '../models/application.model';
+import type { DeveloperApplication } from '../../src/models/application.model';
 
 const hashSecret = (secret: string) => createHash('sha256').update(secret).digest('hex');
 

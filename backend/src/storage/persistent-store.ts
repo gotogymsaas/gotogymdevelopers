@@ -1,7 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
-import { applications as seedApplications } from '../data/mock-applications';
-import { consentHistory as seedConsentHistory, consents as seedConsents } from '../data/mock-consents';
 import type { DeveloperApplication } from '../models/application.model';
 import type { ConsentHistoryEvent, IntegrationConsent } from '../models/consent.model';
 import type { OAuthAuthorizationCode, OAuthRefreshToken, OAuthSigningKey } from '../models/oauth.model';
@@ -23,9 +21,10 @@ interface PersistentState {
 }
 
 const createSeedState = (): PersistentState => ({
-  applications: seedApplications.map(application => ({ ...application })),
-  consents: seedConsents.map(consent => ({ ...consent })),
-  consentHistory: seedConsentHistory.map(event => ({ ...event })),
+  // No sample records: every application, consent and history entry is created by a real person.
+  applications: [],
+  consents: [],
+  consentHistory: [],
   oauth: {
     authorizationCodes: [],
     refreshTokens: [],

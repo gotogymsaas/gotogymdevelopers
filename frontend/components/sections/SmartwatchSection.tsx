@@ -1,13 +1,11 @@
 import React from 'react';
 import type { SmartwatchMetric, SmartwatchMetricId } from '../../types/types';
-import { smartwatchMetricDetailsMock } from '../../mocks/smartwatchMetrics';
 import { SmartwatchGrid } from './SmartwatchGrid';
 
 interface SmartwatchSectionProps {
   metrics: SmartwatchMetric[];
   loading?: boolean;
   error?: string | null;
-  dataSource?: 'api' | 'mock';
   onRetry?: () => void;
   preferredMetricId?: SmartwatchMetricId | null;
 }
@@ -16,7 +14,6 @@ export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
   metrics,
   loading = false,
   error = null,
-  dataSource = 'mock',
   onRetry,
   preferredMetricId = null,
 }) => {
@@ -32,11 +29,8 @@ export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
           </span>
           Smartwatch
         </h2>
-        <p className="gtg-section-desc">Resumen de salud y metricas diarias simuladas para el usuario final</p>
+        <p className="gtg-section-desc">Tus métricas de salud y actividad, tal como las reporta tu dispositivo conectado.</p>
         <div className="gtg-smartwatch-status-row">
-          <span className={`gtg-badge ${dataSource === 'api' ? 'connected' : 'pending_review'}`}>
-            Fuente: {dataSource === 'api' ? 'API' : 'Mock'}
-          </span>
           {loading && <span className="gtg-smartwatch-loading">Actualizando metricas...</span>}
           {!loading && onRetry && (
             <button type="button" className="gtg-table-action-btn" onClick={onRetry}>
@@ -47,11 +41,13 @@ export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
         {error && <p className="gtg-smartwatch-error">{error}</p>}
       </div>
 
-      <SmartwatchGrid
-        metrics={metrics}
-        detailsByMetric={smartwatchMetricDetailsMock}
-        preferredMetricId={preferredMetricId}
-      />
+      {!loading && !error && metrics.length === 0 ? (
+        <p className="gtg-smartwatch-empty" role="status">
+          Aún no hay un dispositivo conectado a tu cuenta. Cuando conectes uno desde Integraciones, tus métricas reales aparecerán aquí.
+        </p>
+      ) : (
+        <SmartwatchGrid metrics={metrics} detailsByMetric={{}} preferredMetricId={preferredMetricId} />
+      )}
     </section>
   );
 };

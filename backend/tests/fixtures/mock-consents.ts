@@ -1,4 +1,4 @@
-import type { ConsentHistoryEvent, IntegrationConsent } from '../models/consent.model';
+import type { ConsentHistoryEvent, IntegrationConsent } from '../../src/models/consent.model';
 
 export const consents: IntegrationConsent[] = [
   {

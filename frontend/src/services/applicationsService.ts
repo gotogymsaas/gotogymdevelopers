@@ -13,29 +13,7 @@ interface ApiEnvelope<T> {
 
 const APPLICATIONS_PATH = '/api/v1/applications';
 
-const mockApplications: DeveloperApplication[] = [
-  {
-    id: 'app-local-001',
-    name: 'Portal Bienestar Empresa',
-    description: 'Aplicacion interna para reportes agregados de bienestar corporativo.',
-    ownerOrganizationId: 'org-local',
-    clientId: 'gtg_org_local_portal',
-    redirectUris: ['https://client.example/callback'],
-    authorizedScopes: ['wellbeing.read', 'analytics.read'],
-    status: 'active',
-    createdAt: '2026-06-16T12:00:00.000Z',
-    updatedAt: '2026-06-16T12:00:00.000Z',
-    createdByUserId: 'local-user',
-  },
-];
-
-const createLocalSecret = () => `gtg_secret_local_${Math.random().toString(16).slice(2)}${Date.now()}`;
-
-const optionalDescription = (description: string): { description?: string } => {
-  const trimmed = description.trim();
-  return trimmed ? { description: trimmed } : {};
-};
-
+/** Every call goes to the real API. A failure is reported as an error, never replaced with local sample data. */
 const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   const baseUrl = getApiBaseUrl().replace(/\/$/, '');
   const token = getAuthToken();
@@ -58,129 +36,17 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     : payload as T;
 };
 
-export const listApplications = async (): Promise<DeveloperApplication[]> => {
-  try {
-    return await request<DeveloperApplication[]>(APPLICATIONS_PATH);
-  } catch {
-    return [...mockApplications];
-  }
-};
+export const listApplications = (): Promise<DeveloperApplication[]> =>
+  request<DeveloperApplication[]>(APPLICATIONS_PATH);
 
-export const createApplication = async (
-  input: ApplicationFormInput,
-): Promise<DeveloperApplicationWithSecret> => {
-  try {
-    return await request<DeveloperApplicationWithSecret>(APPLICATIONS_PATH, {
-      method: 'POST',
-      body: JSON.stringify(input),
-    });
-  } catch {
-    const now = new Date().toISOString();
-    const application: DeveloperApplicationWithSecret = {
-      id: `app-local-${Date.now()}`,
-      name: input.name.trim(),
-      ...optionalDescription(input.description),
-      ownerOrganizationId: 'org-local',
-      clientId: `gtg_local_${Date.now()}`,
-      clientSecret: createLocalSecret(),
-      redirectUris: [...input.redirectUris],
-      authorizedScopes: [...input.authorizedScopes],
-      status: 'active',
-      createdAt: now,
-      updatedAt: now,
-      createdByUserId: 'local-user',
-    };
+export const createApplication = (input: ApplicationFormInput): Promise<DeveloperApplicationWithSecret> =>
+  request<DeveloperApplicationWithSecret>(APPLICATIONS_PATH, { method: 'POST', body: JSON.stringify(input) });
 
-    mockApplications.unshift(application);
-    return application;
-  }
-};
+export const updateApplication = (id: string, input: ApplicationFormInput): Promise<DeveloperApplication> =>
+  request<DeveloperApplication>(`${APPLICATIONS_PATH}/${id}`, { method: 'PUT', body: JSON.stringify(input) });
 
-export const updateApplication = async (
-  id: string,
-  input: ApplicationFormInput,
-): Promise<DeveloperApplication> => {
-  try {
-    return await request<DeveloperApplication>(`${APPLICATIONS_PATH}/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(input),
-    });
-  } catch {
-    const index = mockApplications.findIndex(application => application.id === id);
-    if (index < 0) {
-      throw new Error('Application not found');
-    }
+export const disableApplication = (id: string): Promise<DeveloperApplication> =>
+  request<DeveloperApplication>(`${APPLICATIONS_PATH}/${id}/disable`, { method: 'POST' });
 
-    const current = mockApplications[index];
-    if (!current) {
-      throw new Error('Application not found');
-    }
-
-    const updated: DeveloperApplication = {
-      ...current,
-      name: input.name.trim(),
-      ...optionalDescription(input.description),
-      redirectUris: [...input.redirectUris],
-      authorizedScopes: [...input.authorizedScopes],
-      updatedAt: new Date().toISOString(),
-    };
-
-    mockApplications[index] = updated;
-    return updated;
-  }
-};
-
-export const disableApplication = async (id: string): Promise<DeveloperApplication> => {
-  try {
-    return await request<DeveloperApplication>(`${APPLICATIONS_PATH}/${id}/disable`, {
-      method: 'POST',
-    });
-  } catch {
-    const index = mockApplications.findIndex(application => application.id === id);
-    if (index < 0) {
-      throw new Error('Application not found');
-    }
-
-    const current = mockApplications[index];
-    if (!current) {
-      throw new Error('Application not found');
-    }
-
-    const updated: DeveloperApplication = {
-      ...current,
-      status: 'disabled',
-      disabledAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    mockApplications[index] = updated;
-    return updated;
-  }
-};
-
-export const regenerateClientSecret = async (
-  id: string,
-): Promise<DeveloperApplicationWithSecret> => {
-  try {
-    return await request<DeveloperApplicationWithSecret>(`${APPLICATIONS_PATH}/${id}/regenerate-secret`, {
-      method: 'POST',
-    });
-  } catch {
-    const index = mockApplications.findIndex(application => application.id === id);
-    if (index < 0) {
-      throw new Error('Application not found');
-    }
-
-    const current = mockApplications[index];
-    if (!current) {
-      throw new Error('Application not found');
-    }
-
-    const updated: DeveloperApplicationWithSecret = {
-      ...current,
-      clientSecret: createLocalSecret(),
-      updatedAt: new Date().toISOString(),
-    };
-    mockApplications[index] = updated;
-    return updated;
-  }
-};
+export const regenerateClientSecret = (id: string): Promise<DeveloperApplicationWithSecret> =>
+  request<DeveloperApplicationWithSecret>(`${APPLICATIONS_PATH}/${id}/regenerate-secret`, { method: 'POST' });
