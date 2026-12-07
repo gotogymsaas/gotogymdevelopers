@@ -5,7 +5,7 @@ type ServiceState = 'available' | 'pending';
 interface ServiceRow { name: string; state: ServiceState; detail: string; }
 
 const SERVICES: ServiceRow[] = [
-  { name: 'Acceso con cuenta GoToGym', state: 'available', detail: 'Se activa cuando el administrador completa la configuración de identidad.' },
+  { name: 'Acceso con cuenta GoToGym', state: 'available', detail: 'Entra con la misma cuenta de todo el ecosistema GoToGym.' },
   { name: 'OAuth 2.0 y consentimientos', state: 'available', detail: 'Authorization Code con PKCE; cada persona consiente y puede revocar.' },
   { name: 'Bienestar corporativo', state: 'available', detail: 'Datos reales y agregados de la API central, para operadores de empresa.' },
   { name: 'Quantum Coach RRHH', state: 'available', detail: 'Consultas e informes PDF con información autorizada de tu organización.' },
