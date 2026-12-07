@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import { useCoach } from './CoachContext';
 import type { CoachScope } from '../../src/services/coachChatService';
 
-const COPY: Record<CoachScope, { suggestions: string[]; intro: string; notice: string; hint: string }> = {
+type Suggestion = { label: string; prompt: string };
+const plain = (text: string): Suggestion => ({ label: text, prompt: text });
+
+const COPY: Record<CoachScope, { suggestions: Suggestion[]; intro: string; notice: string; hint: string }> = {
   business: {
+    // Los mismos cuatro accesos de GoToGym for Business en la app; cada uno envía una consulta real al Coach.
     suggestions: [
-      'Analiza el bienestar de mi empresa',
-      '¿Cómo aumentamos la adopción?',
-      'Prepara un resumen para la Junta Directiva',
+      { label: 'Mensaje del agente sabio', prompt: 'Dame el mensaje del agente sabio para mi equipo esta semana' },
+      { label: 'Reporte de Pausas activas', prompt: 'Muéstrame el reporte de pausas activas de mi empresa' },
+      { label: 'Reporte Bienestar empresarial', prompt: 'Muéstrame el reporte de bienestar empresarial' },
+      { label: 'Facturación', prompt: 'Muéstrame el estado de facturación de mi empresa' },
     ],
     intro: 'Veamos cómo está el bienestar de tu equipo. También puedo preparar un informe o explicarte cómo integrar GoToGym con tu ERP.',
     notice: 'Solo uso información agregada y autorizada de tu empresa.',
@@ -16,9 +21,9 @@ const COPY: Record<CoachScope, { suggestions: string[]; intro: string; notice: s
   },
   personal: {
     suggestions: [
-      '¿Cómo voy esta semana?',
-      '¿Qué debería priorizar hoy?',
-      'Ayúdame a ajustar mi plan',
+      plain('¿Cómo voy esta semana?'),
+      plain('¿Qué debería priorizar hoy?'),
+      plain('Ayúdame a ajustar mi plan'),
     ],
     intro: 'Hablemos de tu bienestar: tu progreso, tus hábitos y lo que sigue. Usaré solo la información de tu cuenta.',
     notice: 'Solo uso la información de tu propia cuenta.',
@@ -85,7 +90,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scop
             <p className="gtg-coach__intro">{copy.intro}</p>
             <div className="gtg-coach__chips" role="group" aria-label="Sugerencias para empezar">
               {copy.suggestions.map(suggestion => (
-                <button key={suggestion} type="button" className="gtg-coach__chip" disabled={coach.sending} onClick={() => submit(suggestion)}>{suggestion}</button>
+                <button key={suggestion.label} type="button" className="gtg-coach__chip" disabled={coach.sending} onClick={() => submit(suggestion.prompt)}>{suggestion.label}</button>
               ))}
             </div>
             <p className="gtg-coach__hint">{copy.hint}</p>

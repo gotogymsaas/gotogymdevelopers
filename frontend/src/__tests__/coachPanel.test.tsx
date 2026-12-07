@@ -15,10 +15,10 @@ const wrap = (ui: React.ReactElement) => render(<MemoryRouter><CoachProvider>{ui
 beforeEach(() => { window.localStorage.clear(); jest.restoreAllMocks(); });
 
 describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
-  it('saluda por el nombre y ofrece tres sugerencias', () => {
+  it('saluda por el nombre y ofrece cuatro accesos de empresa', () => {
     wrap(<CoachPanel variant="page" firstName="Ana" />);
     expect(screen.getByText('Estoy contigo, Ana.')).toBeInTheDocument();
-    expect(screen.getAllByRole('button').filter(b => b.className.includes('gtg-coach__chip'))).toHaveLength(3);
+    expect(screen.getAllByRole('button').filter(b => b.className.includes('gtg-coach__chip'))).toHaveLength(4);
     expect(screen.getByText(/Soy una IA y puedo equivocarme/)).toBeInTheDocument();
   });
 
@@ -33,7 +33,7 @@ describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
     let resolve!: (v: chat.CoachReply) => void;
     jest.spyOn(chat, 'sendCoachMessage').mockImplementation(() => new Promise(r => { resolve = r; }));
     wrap(<CoachPanel variant="page" />);
-    fireEvent.click(screen.getByRole('button', { name: 'Analiza el bienestar de mi empresa' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' }));
     expect(await screen.findByText('Quantum Coach está pensando…')).toBeInTheDocument();
     resolve({ text: 'El bienestar es 72/100.', sessionId: 5, recommendations: ['Más pausas'], riskFlags: ['Muestra pequeña'] });
     expect(await screen.findByText('El bienestar es 72/100.')).toBeInTheDocument();
@@ -59,7 +59,7 @@ describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
   it('la conversación nueva limpia el historial', async () => {
     jest.spyOn(chat, 'sendCoachMessage').mockResolvedValue({ text: 'Respuesta', sessionId: 1, recommendations: [], riskFlags: [] });
     wrap(<CoachPanel variant="page" firstName="Ana" />);
-    fireEvent.click(screen.getByRole('button', { name: '¿Cómo aumentamos la adopción?' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reporte de Pausas activas' }));
     await screen.findByText('Respuesta');
     fireEvent.click(screen.getByRole('button', { name: 'Empezar una conversación nueva' }));
     expect(await screen.findByText('Estoy contigo, Ana.')).toBeInTheDocument();
@@ -122,7 +122,7 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
   it('el coach personal tiene sus propias sugerencias y no ofrece el informe de empresa', () => {
     wrap(<CoachPanel variant="page" scope="personal" firstName="Santiago" />);
     expect(screen.getByRole('button', { name: '¿Cómo voy esta semana?' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Analiza el bienestar de mi empresa' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reporte Bienestar empresarial' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Más herramientas' })).toBeNull();
     expect(screen.queryByText(/Empresa Sabia/)).toBeNull();
   });
