@@ -34,10 +34,10 @@ describe('navegación por espacio de trabajo', () => {
 });
 
 describe('estado de los servicios', () => {
-  it('distingue disponible, simulado y pendiente', () => {
+  it('distingue disponible y pendiente, sin datos simulados', () => {
     render(<ServiceStatusPanel />);
     expect(screen.getAllByText('Disponible').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Simulado').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Simulado')).toBeNull();
     expect(screen.getAllByText('Pendiente').length).toBeGreaterThan(0);
   });
 });

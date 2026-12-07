@@ -1,5 +1,5 @@
 import { IntegrationRepository } from '../repositories/integration.repository';
-import { SyncResult } from '../models/syncresult.model';
+import type { SyncResult } from '../models/syncresult.model';
 
 const integrationRepo = new IntegrationRepository();
 
@@ -15,17 +15,9 @@ export async function simulateSync(id: string): Promise<SyncResult> {
     error.code = 'NOT_FOUND';
     throw error;
   }
-  // Simulación simple
-  integration.state = 'syncing';
-  setTimeout(() => {
-    integration.state = 'success';
-    integration.lastSync = new Date().toISOString();
-  }, 1000);
-
-  return {
-    integrationId: id,
-    status: 'syncing',
-    message: 'Sync started',
-    syncedAt: new Date().toISOString()
-  };
+  // No provider connector is wired to this API, so a sync can never be reported as started or successful.
+  const error: any = new Error('No hay un conector activo para esta fuente.');
+  error.status = 501;
+  error.code = 'CONNECTOR_UNAVAILABLE';
+  throw error;
 }

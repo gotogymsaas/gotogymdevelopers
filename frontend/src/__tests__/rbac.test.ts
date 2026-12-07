@@ -1,6 +1,5 @@
 import {
   ALL_ADMIN_MODULES,
-  authenticateWithMockUsers,
   clearStoredSession,
   getAdminModules,
   getRoleAccess,
@@ -17,30 +16,6 @@ describe('RBAC helpers', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
-  });
-
-  test('valida credenciales mock y retorna token con rol', () => {
-    const session = authenticateWithMockUsers('admin@test.com', '123456');
-
-    expect(session).toEqual({
-      token: 'fake-token',
-      role: 'admin',
-      email: 'admin@test.com',
-      permissions: [
-        'integrations:read',
-        'integrations:sync',
-        'bodygraph:read',
-        'smartwatch:read',
-        'business:wellbeing:read',
-        'admin:modules:read',
-      ],
-    });
-  });
-
-  test('retorna null con credenciales invalidas', () => {
-    const session = authenticateWithMockUsers('admin@test.com', 'bad-pass');
-
-    expect(session).toBeNull();
   });
 
   test('exhibe acceso de sidebar y modulos para admin', () => {

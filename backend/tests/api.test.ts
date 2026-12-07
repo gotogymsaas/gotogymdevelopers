@@ -1,6 +1,24 @@
 import request from 'supertest';
 import { createHash } from 'crypto';
 import app from '../src/app';
+import { updateStore } from '../src/storage/persistent-store';
+import { SmartwatchRepository } from '../src/repositories/smartwatch.repository';
+import { applications as fixtureApplications } from './fixtures/mock-applications';
+import { consentHistory as fixtureConsentHistory, consents as fixtureConsents } from './fixtures/mock-consents';
+import { defaultSmartwatchMetrics, smartwatchMetricsByUserId } from './fixtures/mock-smartwatch-metrics';
+
+process.env.ALLOW_SIMULATED_COACH_DATA = 'true'; // contract tests only; the product never serves simulated data.
+// The product ships with no sample records. These fixtures exist only to exercise the API contract in tests.
+beforeAll(() => {
+  updateStore(state => {
+    state.applications = fixtureApplications.map(item => ({ ...item }));
+    state.consents = fixtureConsents.map(item => ({ ...item }));
+    state.consentHistory = fixtureConsentHistory.map(item => ({ ...item }));
+  });
+  jest.spyOn(SmartwatchRepository.prototype, 'findAllByUser')
+    .mockImplementation(async (userId: string) => smartwatchMetricsByUserId[userId] ?? defaultSmartwatchMetrics);
+});
+afterAll(() => { jest.restoreAllMocks(); });
 
 const loginAs = async (email: string): Promise<string> => {
   const loginRes = await request(app)
@@ -85,16 +103,15 @@ describe('Integrations API', () => {
     expect(res.body.data[0]).toHaveProperty('name');
   });
 
-  it('POST /api/integrations/1/sync debe simular una sincronizacion y devolver response estandar', async () => {
+  it('POST /api/integrations/1/sync no inventa una sincronizacion: responde que no hay conector', async () => {
     const token = await loginAs('admin@test.com');
     const res = await request(app)
       .post('/api/integrations/1/sync')
       .set('Authorization', `Bearer ${token}`);
 
-    expect(res.status).toBe(200);
-    expect(res.body).toHaveProperty('success', true);
-    expect(res.body.data).toHaveProperty('integrationId', '1');
-    expect(res.body.data).toHaveProperty('status');
+    expect(res.status).toBe(501);
+    expect(res.body).toHaveProperty('success', false);
+    expect(res.body.error).toHaveProperty('code', 'CONNECTOR_UNAVAILABLE');
   });
 
   it('POST /api/integrations/999/sync debe devolver error NOT_FOUND', async () => {

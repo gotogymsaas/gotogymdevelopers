@@ -28,7 +28,7 @@ Variables (Configuración > Variables de entorno), aplicar todas juntas para un 
 | `OAUTH_CONSENT_URL` | `https://developers.gotogym.store/authorize` (página de consentimiento) |
 | `GTG_DATA_FILE` | `/home/data/gotogym-developers-store.json` para que aplicaciones, consentimientos y claves OAuth persistan entre reinicios |
 | `MCP_ACCEPT_CENTRAL_TOKENS` | `true` solo si se quiere que clientes MCP usen la sesión GoToGym (bienestar real, coach e informes); por defecto `false` |
-| `ALLOW_SIMULATED_COACH_DATA` | no definir en producción (los datos simulados quedan apagados) |
+| `ALLOW_SIMULATED_COACH_DATA` | no definir: los datos simulados no existen en el producto |
 | `CENTRAL_SESSION_EXCHANGE_URL` | `https://api.gotogym.store/api/identity/developers/session/` |
 | `CENTRAL_SESSION_HMAC_KEY` | clave compartida de 32+ caracteres, desde Key Vault |
 

@@ -34,12 +34,6 @@ interface RoleAccess {
   adminModules: AdminModule[];
 }
 
-interface MockUser {
-  email: string;
-  password: string;
-  role: UserRole;
-}
-
 interface ApiResponse<T> {
   success: boolean;
   data?: T;
@@ -77,11 +71,6 @@ interface AppDesplegadaLoginResponse {
   };
 }
 
-export const MOCK_USERS: MockUser[] = [
-  { email: 'user@test.com', password: '123456', role: 'user' },
-  { email: 'gym@test.com', password: '123456', role: 'gym' },
-  { email: 'admin@test.com', password: '123456', role: 'admin' },
-];
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   user: 'Usuario Final',
@@ -375,36 +364,6 @@ const isJwtExpired = (token: string): boolean => {
 
 export const canAccessAdminMenu = (role: UserRole | null): boolean =>
   getRoleAccess(role).canViewSidebar;
-
-export const authenticateWithMockUsers = (email: string, password: string): AuthSession | null => {
-  const normalizedEmail = email.trim().toLowerCase();
-  const user = MOCK_USERS.find(
-    mockUser =>
-      mockUser.email.toLowerCase() === normalizedEmail
-      && mockUser.password === password,
-  );
-
-  if (!user) {
-    return null;
-  }
-
-  return {
-    token: FAKE_TOKEN,
-    role: user.role,
-    email: user.email,
-    permissions: defaultPermissionsByRole(user.role),
-  };
-};
-
-export const loginWithMockUsers = (email: string, password: string): AuthSession | null => {
-  const session = authenticateWithMockUsers(email, password);
-  if (!session) {
-    return null;
-  }
-
-  setStoredSession(session);
-  return session;
-};
 
 /** Session for an account authenticated through the central API (traditional or universal login). */
 export const buildCentralSession = (

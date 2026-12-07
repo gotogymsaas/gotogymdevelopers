@@ -1,12 +1,12 @@
-import {
-  defaultSmartwatchMetrics,
-  smartwatchMetricsByUserId,
-} from '../data/mock-smartwatch-metrics';
 import { SmartwatchMetric } from '../models/smartwatch.model';
 
+/**
+ * Device readings have no real source connected yet (no provider sync is wired to this API),
+ * so an account has no metrics. Returning an empty list is the truthful answer; invented
+ * series are never served.
+ */
 export class SmartwatchRepository {
-  async findAllByUser(userId: string): Promise<SmartwatchMetric[]> {
-    // Futuro: resolver por userId desde base de datos real.
-    return smartwatchMetricsByUserId[userId] ?? defaultSmartwatchMetrics;
+  async findAllByUser(_userId: string): Promise<SmartwatchMetric[]> {
+    return [];
   }
 }

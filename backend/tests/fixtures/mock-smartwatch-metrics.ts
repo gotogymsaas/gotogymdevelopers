@@ -1,4 +1,4 @@
-import { SmartwatchMetric } from '../models/smartwatch.model';
+import { SmartwatchMetric } from '../../src/models/smartwatch.model';
 
 const userMetrics: SmartwatchMetric[] = [
   {

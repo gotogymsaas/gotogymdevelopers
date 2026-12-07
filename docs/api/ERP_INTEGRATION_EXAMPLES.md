@@ -30,7 +30,7 @@ print(r.json())
 Las métricas agregadas y el contexto del coach de terceros devuelven `dataSource: "simulated"` y están **apagados en producción** (503 `DATA_SOURCE_UNAVAILABLE`) hasta conectarse a datos reales. Para bienestar corporativo real use el MCP con sesión GoToGym o la API central.
 
 ## 4. MCP
-`POST /mcp` (JSON-RPC 2.0). Con token OAuth: `get_integration_documentation`, `get_coach_capabilities` y, según scopes, `get_coach_context` y `get_aggregate_metrics` (simulados). Con una sesión GoToGym (si el administrador activa `MCP_ACCEPT_CENTRAL_TOKENS=true`): `get_corporate_wellbeing`, `query_quantum_coach_rrhh`, `generate_business_report` y `get_my_coach_context`. La API central autoriza cada llamada según la membresía y el rol.
+`POST /mcp` (JSON-RPC 2.0). Con token OAuth: `get_integration_documentation`, `get_coach_capabilities` y, según scopes, `get_coach_context` y `get_aggregate_metrics` (datos reales de la API central). Con una sesión GoToGym (si el administrador activa `MCP_ACCEPT_CENTRAL_TOKENS=true`): `get_corporate_wellbeing`, `query_quantum_coach_rrhh`, `generate_business_report` y `get_my_coach_context`. La API central autoriza cada llamada según la membresía y el rol.
 
 ```bash
 curl -s -X POST $BASE/mcp -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \

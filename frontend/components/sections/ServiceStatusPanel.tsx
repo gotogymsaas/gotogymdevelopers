@@ -1,6 +1,6 @@
 import React from 'react';
 
-type ServiceState = 'available' | 'simulated' | 'pending';
+type ServiceState = 'available' | 'pending';
 
 interface ServiceRow { name: string; state: ServiceState; detail: string; }
 
@@ -10,21 +10,20 @@ const SERVICES: ServiceRow[] = [
   { name: 'Bienestar corporativo', state: 'available', detail: 'Datos reales y agregados de la API central, para operadores de empresa.' },
   { name: 'Quantum Coach RRHH', state: 'available', detail: 'Consultas e informes PDF con información autorizada de tu organización.' },
   { name: 'Servidor MCP', state: 'available', detail: 'Herramientas de documentación, bienestar corporativo, coach e informes.' },
-  { name: 'Catálogo y sincronización de integraciones', state: 'simulated', detail: 'Demostración: no sincroniza con sistemas reales.' },
-  { name: 'Contexto del coach para terceros y métricas agregadas', state: 'simulated', detail: 'Datos de demostración; apagados en producción hasta conectarse a datos reales.' },
+  { name: 'Contexto del coach y métricas agregadas', state: 'available', detail: 'Datos reales de la API central con tu sesión GoToGym; sin sesión central no se entregan datos.' },
+  { name: 'Sincronización con relojes y apps de salud', state: 'pending', detail: 'Aún no hay conector activo: no se muestran métricas hasta que un proveedor se vincule de verdad.' },
   { name: 'Conectores ERP certificados (SAP, Odoo, otros)', state: 'pending', detail: 'Hoy se integran por API REST o MCP; los conectores nativos están pendientes.' },
 ];
 
 const LABEL: Record<ServiceState, { text: string; color: string }> = {
   available: { text: 'Disponible', color: '#00d6cb' },
-  simulated: { text: 'Simulado', color: '#e3c269' },
   pending: { text: 'Pendiente', color: '#b8b8b8' },
 };
 
 export const ServiceStatusPanel: React.FC = () => (
   <section aria-labelledby="service-status-title" style={{ border: '1px solid rgba(0, 214, 203, 0.3)', borderRadius: '14px', padding: '16px', margin: '0 0 20px' }}>
     <h2 id="service-status-title" style={{ margin: '0 0 4px', fontSize: '1.05rem' }}>Estado de los servicios</h2>
-    <p style={{ margin: '0 0 12px', color: '#b8b8b8', fontSize: '0.88rem' }}>Qué está disponible, qué es demostración y qué sigue pendiente.</p>
+    <p style={{ margin: '0 0 12px', color: '#b8b8b8', fontSize: '0.88rem' }}>Qué está disponible, y qué sigue pendiente.</p>
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '8px' }}>
       {SERVICES.map(service => (
         <li key={service.name} style={{ display: 'grid', gridTemplateColumns: '96px 1fr', gap: '12px', alignItems: 'start' }}>

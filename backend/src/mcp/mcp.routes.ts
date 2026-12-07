@@ -82,7 +82,7 @@ mcpRouter.post('/mcp', async (req, res) => {
         protocolVersion: MCP_PROTOCOL_VERSION,
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: 'gotogym-developers', title: 'GoToGym Developers', version: '1.0.0' },
-        instructions: 'Herramientas del Quantum Coach. Los datos marcados como simulated no son reales.',
+        instructions: 'Herramientas del Quantum Coach. Los datos provienen de la API central; sin sesión central no se entregan datos.',
       }));
     case 'ping':
       return res.json(rpcResult(id, {}));
