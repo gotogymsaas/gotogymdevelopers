@@ -125,7 +125,9 @@ export async function centralSession(subject: string) {
     headers: { 'Content-Type': 'application/json', 'X-GTG-Dev-Timestamp': stamp, 'X-GTG-Dev-Signature': signature },
     body,
   });
-  if (!response.ok) throw new Error('identity_central_not_linked');
+  // 403 is the central API's explicit answer for an identity with no ExternalIdentityLink; anything else is an outage or a key mismatch.
+  if (response.status === 403) throw new Error('identity_central_not_linked');
+  if (!response.ok) throw new Error('identity_central_unavailable');
   const payload = await response.json() as any;
   if (!payload || payload.success !== true || typeof payload.access !== 'string' || typeof payload.refresh !== 'string') throw new Error('identity_central_invalid');
   return { access: payload.access as string, refresh: payload.refresh as string, user: payload.user ?? {} };

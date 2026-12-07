@@ -30,6 +30,11 @@ export async function startIdentity() {
   sessionStorage.setItem(verifierKey, verifier);
   window.location.assign(endpoint + '/start?challenge=' + encodeURIComponent(challenge));
 }
+/** The identity is valid but has no GoToGym account linked yet (central API answered not_linked). */
+export class IdentityNotLinkedError extends Error {
+  constructor() { super('Tu acceso universal es válido, pero aún no está vinculado a tu cuenta de GoToGym.'); this.name = 'IdentityNotLinkedError'; }
+}
+export const LINK_ACCOUNT_URL = 'https://app.gotogym.store/pages/auth/indexInicioDeSesion.html';
 export async function finishIdentity(): Promise<boolean> {
   const ticket = new URLSearchParams(window.location.hash.slice(1)).get('sso_ticket');
   if (!ticket) return false;
@@ -38,6 +43,10 @@ export async function finishIdentity(): Promise<boolean> {
   sessionStorage.removeItem(verifierKey);
   if (!verifier) throw new Error('Inicia nuevamente el acceso con GoToGym en esta pestaña.');
   const response = await fetch(base() + '/exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket, verifier }) });
+  if (response.status === 409) {
+    const body = await response.json().catch(() => ({})) as { error?: string };
+    if (body.error === 'identity_not_linked') throw new IdentityNotLinkedError();
+  }
   if (!response.ok) throw new Error('No se pudo completar el acceso. Verifica que tu cuenta tenga acceso a Developers.');
   const payload = await response.json(); const d = payload.data;
   // The central API is the authority for data and the coach: prefer its session when the backend obtained one.

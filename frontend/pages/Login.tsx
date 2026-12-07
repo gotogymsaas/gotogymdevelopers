@@ -1,4 +1,4 @@
-import { identityAvailable, startIdentity, finishIdentity } from '../auth/identity';
+import { identityAvailable, startIdentity, finishIdentity, IdentityNotLinkedError, LINK_ACCOUNT_URL } from '../auth/identity';
 import React, { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { loginWithApi } from '../auth/rbac';
@@ -45,6 +45,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [needsLinking, setNeedsLinking] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showLegacy, setShowLegacy] = useState(false);
   const navigate = useNavigate();
@@ -56,7 +57,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     void identityAvailable().then(enabled => { if (active) setIdentityEnabled(enabled); });
     if (!identityStarted.current) {
       identityStarted.current = true;
-      void finishIdentity().then(done => { if (done) { onLogin(); navigate('/dashboard', { replace: true }); } }).catch(e => setErrorMessage(e.message));
+      void finishIdentity().then(done => { if (done) { onLogin(); navigate('/dashboard', { replace: true }); } }).catch(e => { setNeedsLinking(e instanceof IdentityNotLinkedError); setErrorMessage(e.message); });
     }
     return () => { active = false; };
   }, [navigate, onLogin]);
@@ -242,6 +243,13 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
           {errorMessage && (
             <p style={{ color: '#ff6b6b', marginTop: '16px', fontSize: '0.88rem', textAlign: 'center' }}>
               {errorMessage}
+            </p>
+          )}
+
+          {needsLinking && (
+            <p style={{ marginTop: '8px', fontSize: '0.88rem', textAlign: 'center', color: '#c7c7c7' }}>
+              Entra una vez a la app de GoToGym con el mismo correo para vincularla y vuelve aquí.{' '}
+              <a id="link-account" href={LINK_ACCOUNT_URL} style={{ color: '#0fbfb0' }}>Vincular mi cuenta</a>
             </p>
           )}
 

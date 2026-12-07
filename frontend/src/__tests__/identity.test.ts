@@ -1,4 +1,4 @@
-import { finishIdentity, identityAvailable } from '../../auth/identity';
+import { finishIdentity, identityAvailable, IdentityNotLinkedError } from '../../auth/identity';
 import { getStoredSession } from '../../auth/rbac';
 beforeEach(()=> {
   sessionStorage.clear();
@@ -75,4 +75,15 @@ test('disabled or non-success status does not permit universal login', async () 
   expect(await identityAvailable()).toBe(false);
   global.fetch = jest.fn().mockResolvedValue({ok:false,status:503});
   expect(await identityAvailable()).toBe(false);
+});
+
+test('a valid identity without a central link raises a specific, actionable error',async()=>{
+  history.replaceState(null,'','/login#sso_ticket=abc');sessionStorage.setItem('gtg_identity_verifier','proof');
+  global.fetch=jest.fn().mockResolvedValue({ok:false,status:409,json:async()=>({error:'identity_not_linked'})});
+  await expect(finishIdentity()).rejects.toBeInstanceOf(IdentityNotLinkedError);expect(getStoredSession()).toBeNull();
+});
+test('a plain 409 without the not-linked code stays a generic failure',async()=>{
+  history.replaceState(null,'','/login#sso_ticket=abc');sessionStorage.setItem('gtg_identity_verifier','proof');
+  global.fetch=jest.fn().mockResolvedValue({ok:false,status:409,json:async()=>({error:'other'})});
+  await expect(finishIdentity()).rejects.not.toBeInstanceOf(IdentityNotLinkedError);
 });
