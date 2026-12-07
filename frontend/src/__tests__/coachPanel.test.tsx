@@ -8,7 +8,8 @@ import { SectionTabs, tabsForSection } from '../../components/layout/SectionTabs
 import * as chat from '../services/coachChatService';
 
 jest.mock('../services/api', () => ({ api: { post: jest.fn(), get: jest.fn() } }));
-jest.mock('../services/businessMembersService', () => ({ getBusinessMembers: jest.fn(async () => ({ organizationId: 7, members: [], counts: {} })) }));
+import { api as mockedApi } from '../services/api';
+jest.mock('../services/businessMembersService', () => ({ getBusinessMembers: jest.fn(async () => ({ organizationId: 7, organizationName: 'Empresa Sabia', members: [], counts: {} })) }));
 
 const wrap = (ui: React.ReactElement) => render(<MemoryRouter><CoachProvider>{ui}</CoachProvider></MemoryRouter>);
 beforeEach(() => { window.localStorage.clear(); jest.restoreAllMocks(); });
@@ -108,5 +109,29 @@ describe('pestañas y utilidades', () => {
     expect(firstNameOf('ana pérez')).toBe('Ana');
     expect(firstNameOf('ana@empresa.co')).toBeUndefined();
     expect(firstNameOf(undefined)).toBeUndefined();
+  });
+});
+
+
+describe('Quantum Coach personal y nombre de la empresa', () => {
+  it('el coach de empresa muestra el nombre de la organización en la cabecera', async () => {
+    wrap(<CoachPanel variant="page" scope="business" />);
+    expect(await screen.findByText(/Empresa Sabia/)).toBeInTheDocument();
+  });
+
+  it('el coach personal tiene sus propias sugerencias y no ofrece el informe de empresa', () => {
+    wrap(<CoachPanel variant="page" scope="personal" firstName="Santiago" />);
+    expect(screen.getByRole('button', { name: '¿Cómo voy esta semana?' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Analiza el bienestar de mi empresa' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Más herramientas' })).toBeNull();
+    expect(screen.queryByText(/Empresa Sabia/)).toBeNull();
+  });
+
+  it('el coach personal escribe a /api/chat/ solo con el mensaje y lee la respuesta', async () => {
+    (mockedApi.post as jest.Mock).mockResolvedValue({ data: { response: 'Vas bien esta semana.' } });
+    wrap(<CoachPanel variant="page" scope="personal" />);
+    fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
+    expect(await screen.findByText('Vas bien esta semana.')).toBeInTheDocument();
+    expect(mockedApi.post).toHaveBeenCalledWith('/api/chat/', { message: '¿Cómo voy esta semana?' });
   });
 });

@@ -15,6 +15,7 @@ export interface BusinessMember {
 
 export interface BusinessMembersResult {
   organizationId: number | null;
+  organizationName: string;
   members: BusinessMember[];
   counts: { active: number; invited: number; inactive: number; total: number };
 }
@@ -46,6 +47,7 @@ export const parseMembers = (payload: unknown): BusinessMembersResult => {
   const organizationId = Number(data.organization_id);
   return {
     organizationId: Number.isFinite(organizationId) && organizationId > 0 ? organizationId : null,
+    organizationName: text(data.organization_name).trim(),
     members,
     counts: {
       active: members.filter(member => member.status === 'active').length,
