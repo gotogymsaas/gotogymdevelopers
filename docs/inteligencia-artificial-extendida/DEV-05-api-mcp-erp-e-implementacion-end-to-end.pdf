@@ -1,0 +1,202 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3917 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-05) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (API, MCP y ERP: implementaci\363n end to end de) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (inteligencia extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (1. Resumen y arquitectura de interoperabilidad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (H1: un cat\341logo de capacidades y adaptadores REST/MCP sobre las mismas pol\355ticas de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (acceso reduce divergencia y permite extender el Coach sin replicar datos. M\351todo:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (inspecci\363n de rutas y servicios, revisi\363n de especificaciones oficiales, propuesta de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (arquitectura y pruebas de conformidad. No se encontr\363 servidor MCP operativo en el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (\341rbol Developers auditado; no se certifica ninguna integraci\363n externa.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 560 Tm (Developers expone rutas /api/v1/coach-integrations/capabilities, /context,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (/qaf/execute y /metrics/aggregate. El orquestador actual contiene valores sint\351ticos;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (la sincronizaci\363n del marketplace tambi\351n es simulada. Hay OAuth, consentimientos y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (persistencia JSON para partes del proveedor. El bienestar corporativo consulta) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (Appdesplegada mediante su endpoint real; la sesi\363n y autorizaci\363n productiva) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (requieren pruebas. Separar sandbox con credenciales y fuente distintas.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (Arquitectura objetivo: cliente ERP -> REST versionada; host IA -> cliente MCP ->) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (servidor MCP; usuario -> portal Developers. Las tres superficies utilizan un Policy) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Enforcement Point, cat\341logo de capacidades y broker a Appdesplegada. La fuente sigue) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (siendo autoridad sobre datos y permisos. PostgreSQL para grants, clientes, auditor\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (y tokens cuando corresponda; no confundir con las tablas ya existentes para tickets) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (OIDC.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (La revisi\363n MCP 2026-07-28 sirve de base objetivo: JSON-RPC 2.0, descubrimiento) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (server/discover, peticiones autocontenidas y Streamable HTTP. Mantener una matriz de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (compatibilidad expl\355cita con hosts que usen 2025-11-25 \(initialize, tools/list y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (tools/call\); no mezclar contratos de versiones. Usar SDK compatible y fijar versi\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (mediante pruebas de conformidad.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (1 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4264 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-05) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (API, MCP y ERP: implementaci\363n end to end de) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (inteligencia extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (2. Cat\341logo, OAuth y contratos) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Herramientas personales propuestas: personal_get_wellbeing,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (personal_get_training_summary, personal_get_nutrition_summary, personal_query_coach.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (Recursos: documentaci\363n p\372blica y gu\355as. Herramientas Business:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (business_get_wellbeing, business_get_adoption, business_get_active_breaks,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (business_query_coach, business_generate_report. Cada una registra schema de entrada y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (salida, scopes separados personal.* y business.*, fuente, sensibilidad, versi\363n y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (pol\355tica de cuota. Solo exponer capacidades verificadas.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (REST piloto: GET /v2/personal/wellbeing y GET /v2/business/wellbeing?days=30, POST) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (/v2/business/coach/turn. Rutas nuevas propuestas, no endpoints productivos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (organization_id se resuelve desde contexto autorizado, o se valida expl\355citamente si) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (se solicita. Respuestas contienen contract_version, source, as_of, sample_size cuando) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (aplica, data_status y trace_id. El esquema OpenAPI documenta 401, 403, 429, 503 y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (valores ausentes.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (MCP protegido: recurso remoto con OAuth 2.1 seg\372n revisi\363n seleccionada; publicar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (protected resource metadata RFC 9728 y discovery de servidor de autorizaci\363n;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (challenge 401 con resource_metadata y scopes; clientes p\372blicos PKCE S256, redirect) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (exacto y resource RFC 8707. Pre-registro inicial y compatibilidad con Client ID) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (Metadata Documents seg\372n especificaci\363n; no exigir secreto a clientes p\372blicos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (Validar issuer, audiencia, expiraci\363n, contexto y consentimiento. No pasar token MCP) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 355 Tm (a Django; emitir credencial interna separada.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (ERP: primera prueba con sistema simulado que lee agregados por periodo. Para conexi\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (desatendida, definir identidad de aplicaci\363n, contrato empresarial y autorizaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 304 Tm (espec\355fica; no usar credenciales personales persistentes. Un webhook o sincronizaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 290 Tm (futura requiere firma, idempotencia y pol\355tica de reintentos. No afirmar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 276 Tm (compatibilidad con SAP/Odoo antes de pruebas.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (2 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4142 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-05) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (API, MCP y ERP: implementaci\363n end to end de) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (inteligencia extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (3. Implementaci\363n, controles y operaciones) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Fase A: inventario de API, retirar mocks de producci\363n, unificar autorizaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (personal/Business, persistencia transaccional de grants y revocaciones. Fase B:) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (cat\341logo OpenAPI y una consulta personal/corporativa real. Fase C: adaptador MCP) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (remoto sobre el mismo registro, discovery, listado y llamada a herramientas,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (challenge OAuth y consentimiento. Fase D: piloto ERP y cliente MCP compatibles,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (m\351tricas y runbook. Fase E: reportes y conectores adicionales si la evidencia) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (comercial lo justifica.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (Cambios propuestos: backend/src/capabilities/registry.ts; policies/authorization.ts;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (adapters/appdesplegada.ts; api/routes/v2.ts; mcp/server.ts;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (oauth/resource-metadata.ts; storage/migrations; frontend/pages/ConnectionsPage.tsx y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (DocumentationPage.tsx. Reutilizar auth, oauth, consent y audit existentes, auditando) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (que scopes no se expandan cruzando dominios. Actualizar tests y CI. No crear) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (infraestructura adicional sin inventario de Azure y aprobaci\363n de costo.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Modelo: P = I * A * S * G * C * F, con cada factor booleano \(identidad, audiencia,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (scope, grant vigente, contexto y permiso en fuente\). Si cualquiera vale 0, P=0. En) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (Business a\361adir cohorte v\341lida para detalle sensible. Pruebas unitarias exhaustivas) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (sobre seis factores: 64 combinaciones, solo una permite el acceso. Es una propiedad) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (l\363gica del modelo, no evidencia de seguridad del servicio.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (Amenazas: token passthrough, confused deputy, registro malicioso, SSRF en metadata,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (prompt injection, enumeraci\363n por consultas repetidas, fuga por logs y cach\351. Aplicar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (allowlist/validaci\363n URL, l\355mites y saneamiento, separaci\363n por contexto, revocaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (y auditor\355a sin PII. Datos sensibles: m\355nimo necesario y consentimiento o base) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 304 Tm (aplicable revisada jur\355dicamente. MVP de solo lectura; acciones irreversibles) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 290 Tm (excluidas.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (3 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3870 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-05) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (API, MCP y ERP: implementaci\363n end to end de) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (inteligencia extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (4. Pruebas end to end y bibliograf\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Pipeline: lint y typecheck -> unitarios de pol\355ticas -> integraci\363n con DB real y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (fuentes sint\351ticas -> contratos OpenAPI/MCP -> pruebas de navegador -> staging con) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (dos identidades y dos empresas -> canario con datos autorizados -> revisi\363n y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (activaci\363n. Validar que el B2C sin empresa conecta, consulta y revoca; operador B2B) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (consulta agregado y genera reporte; ERP simulado realiza una lectura; host MCP) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (compatible descubre y llama; token incorrecto, scope ausente y org ajena fallan.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (Probar revocaci\363n durante sesi\363n y descarga protegida.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (Gates: ninguna respuesta sint\351tica en modo real; evidencia y fecha visibles; cero) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (cruces en pruebas; revocaci\363n efectiva en la siguiente consulta; l\355mites de cuota y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (timeout verificados; compatibilidad de versi\363n MCP documentada; rollback por flag y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (recuperaci\363n de datos. Publicar estado de cada capacidad: disponible, piloto,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (simulada o no disponible. Medir p95, tasa de errores, costo por operaci\363n y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (porcentaje de consultas verificables.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Referencias: MCP Specification 2026-07-28,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (modelcontextprotocol.io/specification/2026-07-28; Authorization,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (/basic/authorization; revisi\363n 2025-11-25 para compatibilidad. RFC 9700 \(2025\), RFC) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (8707, RFC 9728, rfc-editor.org. OpenAPI Specification, spec.openapis.org/oas/ \(fijar) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (versi\363n compatible\). NIST AI RMF 1.0 \(2023\). Ley 1581/2012, arts. 5-6 y 9. Developers) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 369 Tm (backend/src/coach-integrations/routes/coach-integrations.routes.ts y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 355 Tm (services/coach-context-orchestrator.service.ts;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 341 Tm (docs/INTEGRACIONES_ESCENARIO_REAL_2026-06-27.md. Limitaci\363n: no se ejecut\363) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 327 Tm (implementaci\363n, integraci\363n con ERP real ni auditor\355a de seguridad productiva.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (4 / 4) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000004437 00000 n 
+0000004573 00000 n 
+0000008888 00000 n 
+0000009025 00000 n 
+0000013219 00000 n 
+0000013357 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+17279
+%%EOF

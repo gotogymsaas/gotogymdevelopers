@@ -1,0 +1,192 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3625 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-01) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Management y gobernanza de la inteligencia) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (artificial extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (1. Resumen y pregunta de investigaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (GoToGym Developers debe ser la plataforma de gesti\363n e interoperabilidad tecnol\363gica) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (de todo el ecosistema GoToGym: personas, organizaciones e integradores. Su prop\363sito) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (no es replicar la App, sino extender la inteligencia existente a otras superficies) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (con autorizaci\363n verificable. Se propone una arquitectura de plataforma con recursos) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (de frontera: contratos, documentaci\363n, SDK, API y MCP. La hip\363tesis H1 sostiene que) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (una capa com\372n de capacidades reduce duplicaci\363n y tiempo de integraci\363n sin) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 555 Tm (deteriorar el aislamiento de datos. No se ha medido ese efecto en producci\363n.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (M\351todo: estudio de caso de dise\361o de sistemas, inspecci\363n de repositorios y contraste) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (con literatura de plataformas y gesti\363n de riesgos. El diagn\363stico de Santiago) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (Aguilar \(1 dic 2026\) se toma como l\355nea de partida: 126 horas, tres entregas,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (integraci\363n del Coach RRHH y una empresa piloto. Se ampl\355a el alcance estrat\351gico) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 476 Tm (B2C/B2B sin imponer todo el programa en ese plazo. No se publica el documento interno) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 462 Tm (ni datos de personas.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Hallazgos: Developers tiene frontend React, backend Node, OAuth, consentimientos y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (servicios de bienestar corporativo; Appdesplegada es la fuente de informaci\363n y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (razonamiento; Shop ya tiene un contrato de integraci\363n comercial versionado. Hay) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 397 Tm (datos simulados y activaci\363n OIDC no probada. Un cat\341logo de herramientas compartido) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 383 Tm (debe preceder a la expansi\363n de canales.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (Palabras clave: plataforma, boundary resources, interoperabilidad, gobernanza, QAF,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (gesti\363n de producto.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (1 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3796 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-01) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Management y gobernanza de la inteligencia) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (artificial extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (2. Modelo conceptual y decisi\363n de arquitectura) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (El sistema se organiza en cuatro planos. Experiencia: Developers, App, Shop y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (clientes externos. Control: identidad, contexto activo, permisos, consentimiento y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (auditor\355a. Capacidades: cat\341logo de herramientas personales y Business, reportes,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (documentaci\363n y adaptadores. Evidencia: datos de Appdesplegada y fuentes autorizadas.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (Developers es el gestor de conexiones, no el due\361o de un duplicado de la historia de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (bienestar.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (Ghazawneh y Henfridsson \(2013\) describen la tensi\363n entre contribuci\363n externa y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (control mediante recursos de frontera. Aplicaci\363n: habilitar API y MCP estables) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (mientras cada acceso se decide en el servidor. NIST AI RMF aporta el ciclo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (govern/map/measure/manage. La separaci\363n de planos no sustituye pruebas de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (autorizaci\363n.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (Decisi\363n de producto: un sujeto universal puede operar en contexto PERSONAL o) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (BUSINESS; ser integrador es una capacidad concedida y no una identidad distinta. Un) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (administrador de plataforma no debe heredar acceso a salud personal ni a todas las) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (empresas. Appdesplegada conserva la decisi\363n de acceso a datos y el runtime del) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 411 Tm (Coach; Developers publica contratos y orquesta.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (Modelo propuesto: U = 0.35V + 0.25R + 0.20A + 0.20E - 0.30C, con V valor percibido, R) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (reutilizaci\363n, A adopci\363n, E evidencia y C costo/riesgo residual, todos normalizados) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm ([0,1]. Los pesos son una hip\363tesis de management, no par\341metros aprendidos. Toda) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (opci\363n queda descartada si falla un control cr\355tico; la utilidad no compensa) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (exposici\363n de datos. Sensibilidad: variar cada peso \26120% y registrar si cambia la) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 318 Tm (decisi\363n.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (2 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3643 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-01) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Management y gobernanza de la inteligencia) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (artificial extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (3. Management, cartera y operaci\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Gobernanza propuesta: Product Owner define valor y alcance; responsable de App) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (custodia fuentes y runtime; responsable Developers administra contratos y UX;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (seguridad y privacidad revisan permisos y exposici\363n; QA independiente certifica) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (pruebas. Santiago puede liderar el portal piloto con un revisor t\351cnico y una empresa) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (de prueba. Las decisiones de activaci\363n, costos y acceso productivo requieren) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (aprobaci\363n expl\355cita.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (Backlog P0: identidad universal, mapeo del sujeto, remediaci\363n de hallazgos sensibles) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (reportados y validaci\363n de autorizaci\363n. P1: experiencia adaptativa, cat\341logo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (documentado, lectura corporativa y Coach RRHH de solo consulta. P2: conexi\363n personal) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (OAuth, API de integraci\363n real, MCP piloto. P3: reportes avanzados, conectores ERP) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (espec\355ficos, observabilidad y escalamiento.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (M\351tricas de cartera: tiempo hasta primera consulta real, tasa de activaci\363n de) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (conexiones, reutilizaci\363n de capacidades, costo por llamada exitosa, errores por) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (contexto, revocaciones efectivas y satisfacci\363n. Cada m\351trica tiene denominador,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (periodo y fuente; no se acepta 100% de madurez basado en n\372mero de archivos.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 402 Tm (Revisi\363n semanal: demo con evidencia, riesgos abiertos y decisi\363n) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (continuar/ajustar/detener. RACI por cambio: Product Owner aprueba alcance; equipo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (t\351cnico ejecuta; seguridad consulta y puede bloquear por riesgo cr\355tico; QA aporta) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (evidencia; comercial recibe estado verificable. No enviar datos sensibles a terceros) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (por defecto ni permitir decisiones laborales automatizadas a partir del bienestar.) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (3 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3783 >>
+stream
+0.05 0.12 0.13 rg 0 766 595 76 re f
+0.04 0.56 0.50 rg 46 761 503 3 re f
+BT /F2 11 Tf 0.85 0.72 0.43 rg 1 0 0 1 46 814 Tm (GOTOGYM  /  DEVELOPERS) Tj ET
+BT /F1 9 Tf 0.9 0.95 0.95 rg 1 0 0 1 46 793 Tm (PROGRAMA DE INTELIGENCIA ARTIFICIAL EXTENDIDA   |   DEV-01) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 735 Tm (Management y gobernanza de la inteligencia) Tj ET
+BT /F2 18 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 712 Tm (artificial extendida) Tj ET
+BT /F1 9.5 Tf 0.25 0.38 0.39 rg 1 0 0 1 46 688 Tm (Manuscrito t\351cnico-cient\355fico de dise\361o  |  03 diciembre 2026) Tj ET
+BT /F2 13 Tf 0.04 0.42 0.38 rg 1 0 0 1 46 662 Tm (4. Validaci\363n, entregas y bibliograf\355a) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 639 Tm (Dise\361o de evaluaci\363n: comparar una integraci\363n duplicada \(baseline\) y un adaptador) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 625 Tm (com\372n con el mismo caso sint\351tico. Medir horas de desarrollo, rutas duplicadas, p95) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 611 Tm (de respuesta y exactitud de permisos. Registrar al menos dos implementaciones) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 597 Tm (independientes antes de estimar beneficios. Criterios propuestos: ninguna fuga en el) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 583 Tm (conjunto de pruebas, reducci\363n de duplicaci\363n, trazabilidad de cada respuesta y) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 569 Tm (rollback probado. Cero fallos observados no demuestra ausencia de vulnerabilidades.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 546 Tm (Plan de diciembre: semana 1 diagn\363stico y preflight \(28 h\); semana 2 UX y cat\341logo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 532 Tm (\(32 h\); semana 3 Coach RRHH lectura \(40 h\); semana 4 pruebas y documentaci\363n \(26 h\).) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 518 Tm (Dependencias de Azure o seguridad escalan al responsable; no se fuerza el plazo) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 504 Tm (sacrificando controles. El servidor MCP completo se separa en un hito posterior con) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 490 Tm (estimaci\363n propia.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 467 Tm (Limitaciones: estudio documental y de c\363digo, sin entrevistas, pruebas autenticadas) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 453 Tm (ni m\351tricas de producci\363n. La utilidad y los umbrales son propuestas falsables.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 439 Tm (Conclusi\363n: se recomienda una plataforma de gesti\363n de capacidades y conexiones, no) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 425 Tm (una cuarta r\351plica de inteligencia.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 402 Tm (Referencias: Ghazawneh, A. y Henfridsson, O. \(2013\). Boundary resources model.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 388 Tm (doi:10.1111/j.1365-2575.2012.00406.x. NIST \(2023\). AI RMF 1.0.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 374 Tm (doi:10.6028/NIST.AI.100-1. Rochet, J.-C. y Tirole, J. \(2003\). Platform competition.) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 360 Tm (doi:10.1162/154247603322493212. Fuentes internas: Developers, rama main, d982e50;) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 346 Tm (docs/identity/DEPLOYMENT_IDENTITY.md; diagn\363stico de Santiago \(1 dic 2026, pp. 2,) Tj ET
+BT /F1 10.1 Tf 0.12 0.17 0.18 rg 1 0 0 1 46 332 Tm (7-11\); Prime COGNITIVE_COMMERCE_BRIDGE_RUNBOOK.md \(14 nov 2026\).) Tj ET
+0.75 0.82 0.82 RG 46 46 m 549 46 l S
+BT /F1 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 46 30 Tm (GoToGym Research  |  Propuesta no revisada por pares) Tj ET
+BT /F2 8.5 Tf 0.28 0.39 0.39 rg 1 0 0 1 500 30 Tm (4 / 4) Tj ET
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000004145 00000 n 
+0000004281 00000 n 
+0000008128 00000 n 
+0000008265 00000 n 
+0000011960 00000 n 
+0000012098 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+15933
+%%EOF
