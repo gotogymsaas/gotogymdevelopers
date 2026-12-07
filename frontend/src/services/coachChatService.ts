@@ -1,6 +1,10 @@
 import { api } from './api';
 
 export const BUSINESS_COACH_PATH = '/api/agents/business/message/';
+export const PERSONAL_COACH_PATH = '/api/chat/';
+
+/** Which Quantum Coach answers: the organization's HR coach or the person's own coach. */
+export type CoachScope = 'business' | 'personal';
 
 export interface CoachReply {
   text: string;
@@ -41,25 +45,31 @@ export const parseCoachReply = (payload: unknown): CoachReply => {
   const data = (payload && typeof payload === 'object' ? payload : {}) as Record<string, unknown>;
   const sessionId = Number(data.session_id);
   return {
-    text: asText(data.output),
+    text: asText(data.output) || asText(data.answer) || asText(data.response),
     sessionId: Number.isFinite(sessionId) && sessionId > 0 ? sessionId : null,
     recommendations: asTextList(data.recommendations),
     riskFlags: asTextList(data.risk_flags),
   };
 };
 
-export const sendCoachMessage = async (message: string, sessionId?: number | null): Promise<CoachReply> => {
+export const sendCoachMessage = async (
+  message: string,
+  sessionId?: number | null,
+  scope: CoachScope = 'business',
+): Promise<CoachReply> => {
   const trimmed = message.trim();
   if (!trimmed) {
     throw new CoachChatError('empty', 'Escribe una consulta para el Quantum Coach.');
   }
 
   try {
-    const response = await api.post(BUSINESS_COACH_PATH, {
-      message: trimmed,
-      page: 'developers-coach-rrhh',
-      ...(sessionId ? { session_id: sessionId } : {}),
-    });
+    const response = scope === 'personal'
+      ? await api.post(PERSONAL_COACH_PATH, { message: trimmed })
+      : await api.post(BUSINESS_COACH_PATH, {
+        message: trimmed,
+        page: 'developers-coach-rrhh',
+        ...(sessionId ? { session_id: sessionId } : {}),
+      });
     return parseCoachReply(response.data);
   } catch (error) {
     const status = (error as { response?: { status?: number } })?.response?.status;
@@ -69,7 +79,9 @@ export const sendCoachMessage = async (message: string, sessionId?: number | nul
     if (status === 403) {
       throw new CoachChatError(
         'forbidden',
-        'Tu cuenta no tiene permiso de operador en una empresa. Solicita acceso a tu administrador.',
+        scope === 'personal'
+          ? 'Tu cuenta no tiene permiso para usar el Quantum Coach personal.'
+          : 'Tu cuenta no tiene permiso de operador en una empresa. Solicita acceso a tu administrador.',
       );
     }
     throw new CoachChatError('unavailable', 'El Quantum Coach no está disponible en este momento. Inténtalo de nuevo.');

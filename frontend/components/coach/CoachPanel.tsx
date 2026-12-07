@@ -1,12 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCoach } from './CoachContext';
+import type { CoachScope } from '../../src/services/coachChatService';
 
-const SUGGESTIONS = [
-  'Analiza el bienestar de mi empresa',
-  '¿Cómo aumentamos la adopción?',
-  'Prepara un resumen para la Junta Directiva',
-];
+const COPY: Record<CoachScope, { suggestions: string[]; intro: string; notice: string; hint: string }> = {
+  business: {
+    suggestions: [
+      'Analiza el bienestar de mi empresa',
+      '¿Cómo aumentamos la adopción?',
+      'Prepara un resumen para la Junta Directiva',
+    ],
+    intro: 'Veamos cómo está el bienestar de tu equipo. También puedo preparar un informe o explicarte cómo integrar GoToGym con tu ERP.',
+    notice: 'Solo uso información agregada y autorizada de tu empresa.',
+    hint: 'Solo consulta: no ejecuto cambios en tu organización.',
+  },
+  personal: {
+    suggestions: [
+      '¿Cómo voy esta semana?',
+      '¿Qué debería priorizar hoy?',
+      'Ayúdame a ajustar mi plan',
+    ],
+    intro: 'Hablemos de tu bienestar: tu progreso, tus hábitos y lo que sigue. Usaré solo la información de tu cuenta.',
+    notice: 'Solo uso la información de tu propia cuenta.',
+    hint: 'No sustituyo a un profesional de la salud.',
+  },
+};
 
 const Orb: React.FC<{ busy?: boolean }> = ({ busy }) => (
   <span className={`coach-orb coach-orb--sm${busy ? ' coach-orb--busy' : ''}`} aria-hidden="true" />
@@ -21,28 +39,31 @@ const icon = {
 interface CoachPanelProps {
   variant: 'drawer' | 'page';
   firstName?: string | undefined;
+  scope?: CoachScope;
 }
 
-export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) => {
+export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope = 'business' }) => {
   const coach = useCoach();
+  const copy = COPY[scope];
   const [draft, setDraft] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const logEnd = useRef<HTMLDivElement | null>(null);
 
+  useEffect(() => { if (scope === 'business') coach.loadOrganization(); }, [scope, coach.loadOrganization]);
   useEffect(() => { logEnd.current?.scrollIntoView?.({ block: 'end' }); }, [coach.messages.length, coach.sending]);
 
   const submit = (text: string) => {
     const value = text.trim();
     if (!value) return;
     setDraft('');
-    void coach.send(value);
+    void coach.send(value, scope);
   };
 
   return (
     <section className={`gtg-coach${variant === 'page' ? ' gtg-coach-page' : ''}`} aria-labelledby={`coach-title-${variant}`}>
       <header className="gtg-coach__head">
         <span className="gtg-coach__mark" aria-hidden="true">G</span>
-        <h2 id={`coach-title-${variant}`} className="gtg-coach__title"><b>GoToGym</b> · Quantum Coach</h2>
+        <h2 id={`coach-title-${variant}`} className="gtg-coach__title"><b>GoToGym</b> · Quantum Coach{scope === 'business' && coach.organizationName ? <span className="gtg-coach__org"> · {coach.organizationName}</span> : null}</h2>
         <button type="button" className="gtg-coach__icon" onClick={coach.reset} aria-label="Empezar una conversación nueva" title="Conversación nueva">{icon.plus}</button>
         {variant === 'drawer' && (
           <button type="button" className="gtg-coach__icon" onClick={coach.closeDrawer} aria-label="Cerrar Quantum Coach">{icon.close}</button>
@@ -51,7 +72,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) =>
 
       {!coach.noticeAccepted && (
         <div className="gtg-coach__notice">
-          <p>Soy una IA y puedo equivocarme: contrasta las decisiones importantes. Solo uso información agregada y autorizada de tu empresa. <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
+          <p>Soy una IA y puedo equivocarme: contrasta las decisiones importantes. {copy.notice} <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
           <button type="button" className="gtg-coach__quiet" onClick={coach.acceptNotice}>Entendido</button>
         </div>
       )}
@@ -61,13 +82,13 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) =>
           <div className="gtg-coach__welcome">
             <span className="gtg-coach__orbit" aria-hidden="true" />
             <h3 className="gtg-coach__greeting">{firstName ? `Estoy contigo, ${firstName}.` : 'Estoy contigo.'}</h3>
-            <p className="gtg-coach__intro">Veamos cómo está el bienestar de tu equipo. También puedo preparar un informe o explicarte cómo integrar GoToGym con tu ERP.</p>
+            <p className="gtg-coach__intro">{copy.intro}</p>
             <div className="gtg-coach__chips" role="group" aria-label="Sugerencias para empezar">
-              {SUGGESTIONS.map(suggestion => (
+              {copy.suggestions.map(suggestion => (
                 <button key={suggestion} type="button" className="gtg-coach__chip" disabled={coach.sending} onClick={() => submit(suggestion)}>{suggestion}</button>
               ))}
             </div>
-            <p className="gtg-coach__hint">Solo consulta: no ejecuto cambios en tu organización.</p>
+            <p className="gtg-coach__hint">{copy.hint}</p>
           </div>
         )}
 
@@ -106,7 +127,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) =>
       )}
 
       <form className="gtg-coach__form" onSubmit={event => { event.preventDefault(); submit(draft); }}>
-        {menuOpen && (
+        {menuOpen && scope === 'business' && (
           <div className="gtg-coach__menu" role="menu">
             <button type="button" role="menuitem" disabled={coach.reporting} onClick={() => { setMenuOpen(false); void coach.downloadReport(); }}>
               {coach.reporting ? 'Generando informe…' : 'Descargar informe ejecutivo (PDF)'}
@@ -114,7 +135,9 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName }) =>
           </div>
         )}
         <div className="gtg-coach__composer">
-          <button type="button" className="gtg-coach__tool" aria-label="Más herramientas" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{icon.plus}</button>
+          {scope === 'business' && (
+            <button type="button" className="gtg-coach__tool" aria-label="Más herramientas" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{icon.plus}</button>
+          )}
           <label htmlFor={`coach-draft-${variant}`} className="sr-only">Pregunta a Quantum Coach</label>
           <textarea
             id={`coach-draft-${variant}`}

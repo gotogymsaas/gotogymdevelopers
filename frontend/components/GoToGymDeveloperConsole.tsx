@@ -12,7 +12,7 @@ import { BusinessMembersSection } from './sections/BusinessMembersSection';
 import { CoachRRHHSection } from './sections/CoachRRHHSection';
 import { CoachProvider, useCoach } from './coach/CoachContext';
 import { CoachDrawer } from './coach/CoachDrawer';
-import { firstNameOf } from './coach/CoachPanel';
+import { CoachPanel, firstNameOf } from './coach/CoachPanel';
 import { SectionTabs, tabsForSection } from './layout/SectionTabs';
 import { AppGoToGymSection, AppGoToGymWidgetsSection } from './sections/AppGoToGymSection';
 import { CardsSection } from './sections/CardsSection';
@@ -131,7 +131,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   }, [isUser, hasBusinessWorkspace]);
   const isBusinessContext = isGym || isAdmin || (isUser && hasBusinessWorkspace && workspace === 'business');
   const isCoachHome = isBusinessContext && (currentSection === 'dashboard' || currentSection === 'coach-rrhh');
-  const isBrandedSection = brandedSections.includes(currentSection) && !isCoachHome;
+  const isPersonalCoachHome = isUser && !isBusinessContext && currentSection === 'dashboard';
+  const isBrandedSection = brandedSections.includes(currentSection) && !isCoachHome && !isPersonalCoachHome;
 
   const {
     metrics: smartwatchMetrics,
@@ -281,6 +282,11 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       case 'dashboard':
         if (isCoachHome) {
           return <CoachRRHHSection />;
+        }
+
+        if (isPersonalCoachHome) {
+          const session = getStoredSession();
+          return <CoachPanel variant="page" scope="personal" firstName={firstNameOf(session?.username ?? session?.email)} />;
         }
 
         if (isUser) {
@@ -472,7 +478,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           coachOpen={coach.drawerOpen}
           onToggleCoach={coach.drawerOpen ? coach.closeDrawer : coach.openDrawer}
         />
-        <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}${isCoachHome ? ' gtg-content--coach' : ''}`}>
+        <main className={`gtg-content${isBrandedSection ? ' gtg-dashboard-home-content' : ''}${isCoachHome || isPersonalCoachHome ? ' gtg-content--coach' : ''}`}>
           {renderSection()}
         </main>
       </div>

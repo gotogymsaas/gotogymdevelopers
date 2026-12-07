@@ -113,3 +113,5 @@
 /* Inicio del espacio empresarial: el coach ocupa todo el area, sobre el mismo fondo oscuro. */
 .gtg-content--coach { padding: 0; background: #0d0d0f; }
 .gtg-content--coach .gtg-coach-page { height: calc(100vh - 64px); min-height: 480px; border: 0; border-radius: 0; }
+
+.gtg-coach__org { font-weight: 400; color: #b8b8b8; }

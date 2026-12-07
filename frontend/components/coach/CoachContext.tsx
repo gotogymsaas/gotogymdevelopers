@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
-import { CoachChatError, requestBusinessReport, sendCoachMessage } from '../../src/services/coachChatService';
+import { CoachChatError, requestBusinessReport, sendCoachMessage, type CoachScope } from '../../src/services/coachChatService';
 import { getBusinessMembers } from '../../src/services/businessMembersService';
 
 export interface CoachMessage {
@@ -17,7 +17,9 @@ interface CoachState {
   error: string;
   drawerOpen: boolean;
   noticeAccepted: boolean;
-  send: (text: string) => Promise<void>;
+  organizationName: string;
+  loadOrganization: () => void;
+  send: (text: string, scope?: CoachScope) => Promise<void>;
   retry: () => Promise<void>;
   reset: () => void;
   downloadReport: () => Promise<void>;
@@ -46,19 +48,34 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [noticeAccepted, setNoticeAccepted] = useState(() => {
     try { return window.localStorage.getItem(NOTICE_KEY) === '1'; } catch { return false; }
   });
+  const [organizationName, setOrganizationName] = useState('');
+  const organizationRequested = useRef(false);
+  const scopeRef = useRef<CoachScope>('business');
   const sessionId = useRef<number | null>(null);
   const lastText = useRef('');
   const nextId = useRef(1);
 
-  const send = useCallback(async (text: string) => {
+  const loadOrganization = useCallback(() => {
+    if (organizationRequested.current) return;
+    organizationRequested.current = true;
+    getBusinessMembers().then(result => setOrganizationName(result.organizationName)).catch(() => { organizationRequested.current = false; });
+  }, []);
+
+  const send = useCallback(async (text: string, scope: CoachScope = 'business') => {
     const message = text.trim();
     if (!message || sending) return;
+    if (scopeRef.current !== scope) {
+      // Each coach keeps its own conversation: never carry a business session into the personal chat.
+      scopeRef.current = scope;
+      sessionId.current = null;
+      setMessages([]);
+    }
     lastText.current = message;
     setError('');
     setMessages(current => [...current, { id: nextId.current++, role: 'user', text: message }]);
     setSending(true);
     try {
-      const reply = await sendCoachMessage(message, sessionId.current);
+      const reply = await sendCoachMessage(message, sessionId.current, scope);
       if (reply.sessionId) sessionId.current = reply.sessionId;
       setMessages(current => [...current, {
         id: nextId.current++,
@@ -78,7 +95,7 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!lastText.current) return;
     // La consulta ya está en el historial: se vuelve a enviar sin duplicar el mensaje de la persona.
     setMessages(current => current.slice(0, -1));
-    await send(lastText.current);
+    await send(lastText.current, scopeRef.current);
   }, [send]);
 
   const reset = useCallback(() => {
@@ -115,11 +132,11 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const value = useMemo<CoachState>(() => ({
-    messages, sending, reporting, error, drawerOpen, noticeAccepted,
+    messages, sending, reporting, error, drawerOpen, noticeAccepted, organizationName, loadOrganization,
     send, retry, reset, downloadReport, acceptNotice,
     openDrawer: () => setDrawerOpen(true),
     closeDrawer: () => setDrawerOpen(false),
-  }), [messages, sending, reporting, error, drawerOpen, noticeAccepted, send, retry, reset, downloadReport, acceptNotice]);
+  }), [messages, sending, reporting, error, drawerOpen, noticeAccepted, organizationName, loadOrganization, send, retry, reset, downloadReport, acceptNotice]);
 
   return <CoachContext.Provider value={value}>{children}</CoachContext.Provider>;
 };
