@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Integration, BodyGraphData, IntegrationStatus } from '../types/types';
+import { DeviceError, connectDevice, listDevices, syncDevice, toIntegrations, type DevicesState } from '../src/services/devicesService';
 
 const API_URL = import.meta.env.VITE_API_URL ?? '';
 
@@ -37,21 +38,36 @@ export function useDeveloperDashboard() {
   /** ID de la integración que está procesando su Sync local */
   const [syncingId, setSyncingId] = useState<string | null>(null);
 
-  useEffect(() => {
-    apiFetch<Integration[]>(`${API_URL}/api/integrations`)
-      .then(data => setIntegrations(data))
-      .catch(() => setError('Error al cargar integraciones.'));
-  }, []);
+  const [devices, setDevices] = useState<DevicesState | null>(null);
+
+  const loadDevices = () => listDevices()
+    .then(state => { setDevices(state); setIntegrations(toIntegrations(state)); })
+    .catch(e => setError(e instanceof DeviceError ? e.message : 'Error al cargar integraciones.'));
+
+  useEffect(() => { void loadDevices(); }, []);
 
   const handleSelectSource = (id: string) => setSelectedSource(id);
 
   /**
-   * Linking a provider needs a real connector. None is wired to this console yet, so say so
-   * instead of inventing a sync result.
+   * Connects the provider through its real OAuth flow, or syncs it when it is already connected.
+   * Providers the central API has not enabled explain why instead of failing silently.
    */
   const syncIntegration = (id: string) => {
     setSelectedSource(id);
-    setError('Esta fuente aún no puede conectarse desde la consola. Cuando el conector esté disponible, podrás vincularla aquí.');
+    setError(null);
+    const provider = devices?.providers.find(item => item.provider === id);
+    if (provider && !provider.enabled) {
+      setError(provider.disabledReason || 'Este proveedor aún no está disponible.');
+      return;
+    }
+    const connected = integrations.find(item => item.id === id)?.status === 'connected';
+    setSyncingId(id);
+    const run = connected
+      ? syncDevice(id).then(() => loadDevices())
+      : connectDevice(id).then(url => { window.location.assign(url); });
+    run
+      .catch(e => setError(e instanceof DeviceError ? e.message : 'No se pudo completar la acción.'))
+      .finally(() => setSyncingId(null));
   };
 
   const handleSync = async () => {

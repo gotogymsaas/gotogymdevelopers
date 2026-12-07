@@ -9,6 +9,7 @@ interface IntegrationsMarketplaceSectionProps {
   uiState: string;
   onSelect: (id: string) => void;
   onConnect: (id: string) => void;
+  notice?: string | null;
   syncingId?: string | null;
   highlightedId?: string | null;
 }
@@ -39,6 +40,7 @@ export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSec
   uiState,
   onSelect,
   onConnect,
+  notice = null,
   syncingId,
   highlightedId,
 }) => {
@@ -61,6 +63,7 @@ export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSec
   return (
     <section className="gtg-integrations-marketplace">
       <ServiceStatusPanel />
+      {notice && <p role="alert" className="gtg-smartwatch-error">{notice}</p>}
       <div className="gtg-section-header gtg-integrations-header">
         <div>
           <p className="gtg-section-kicker">Integraciones</p>

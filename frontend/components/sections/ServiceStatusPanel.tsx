@@ -11,7 +11,7 @@ const SERVICES: ServiceRow[] = [
   { name: 'Quantum Coach RRHH', state: 'available', detail: 'Consultas e informes PDF con información autorizada de tu organización.' },
   { name: 'Servidor MCP', state: 'available', detail: 'Herramientas de documentación, bienestar corporativo, coach e informes.' },
   { name: 'Contexto del coach y métricas agregadas', state: 'available', detail: 'Datos reales de la API central con tu sesión GoToGym; sin sesión central no se entregan datos.' },
-  { name: 'Sincronización con relojes y apps de salud', state: 'pending', detail: 'Aún no hay conector activo: no se muestran métricas hasta que un proveedor se vincule de verdad.' },
+  { name: 'Relojes y apps de salud', state: 'available', detail: 'Conexión real con los proveedores que la API central tenga habilitados (Google Health, WHOOP; Garmin cuando se configure). Apple Health requiere la app de iOS.' },
   { name: 'Conectores ERP certificados (SAP, Odoo, otros)', state: 'pending', detail: 'Hoy se integran por API REST o MCP; los conectores nativos están pendientes.' },
 ];
 

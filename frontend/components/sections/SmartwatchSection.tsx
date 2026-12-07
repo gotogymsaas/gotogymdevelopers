@@ -43,7 +43,7 @@ export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
 
       {!loading && !error && metrics.length === 0 ? (
         <p className="gtg-smartwatch-empty" role="status">
-          Aún no hay un dispositivo conectado a tu cuenta. Cuando conectes uno desde Integraciones, tus métricas reales aparecerán aquí.
+          Aún no tienes un dispositivo conectado. Conéctalo desde Integraciones y, al volver, tus métricas reales aparecerán aquí.
         </p>
       ) : (
         <SmartwatchGrid metrics={metrics} detailsByMetric={{}} preferredMetricId={preferredMetricId} />
