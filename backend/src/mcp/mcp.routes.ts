@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 import * as OAuthService from '../services/oauth.service';
+import * as identity from '../services/identity.service';
 import { MCP_TOOLS, SUPPORTED_SCOPES, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
@@ -60,8 +61,11 @@ mcpRouter.post('/mcp', async (req, res) => {
     return challenge(req, res, 'invalid_token');
   }
   const context: McpContext = token.active ? { token, bearer } : { bearer };
+  // An OAuth token with wellbeing.read may also use the central tools: the person's own central session is derived
+  // server-side and the central API still authorizes every call (membership, role, organization).
+  const bridged = (tool: McpTool): boolean => Boolean(token.active && tool.oauthBridge && identity.centralEnabled() && scopesOf(token).includes('wellbeing.read'));
   const available = (tool: McpTool): boolean => token.active
-    ? Boolean(tool.requiredScope && scopesOf(token).includes(tool.requiredScope))
+    ? Boolean((tool.requiredScope && scopesOf(token).includes(tool.requiredScope)) || bridged(tool))
     : Boolean(tool.central || tool.requiredScope === 'profile.read');
 
   const body = req.body as { jsonrpc?: string; id?: unknown; method?: string; params?: Record<string, unknown> } | unknown[];
@@ -103,7 +107,13 @@ mcpRouter.post('/mcp', async (req, res) => {
       }
       try {
         const args = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<string, unknown>;
-        return res.json(rpcResult(id, toolText(await tool.run(context, args))));
+        let runContext = context;
+        if (token.active && tool.central) {
+          const subject = identity.subjectOfUserId(String(token.sub ?? ''));
+          if (!subject) throw new Error('No se pudo asociar este acceso con tu cuenta GoToGym.');
+          runContext = { token, bearer: (await identity.centralSession(subject)).access };
+        }
+        return res.json(rpcResult(id, toolText(await tool.run(runContext, args))));
       } catch (error) {
         const message = error instanceof Error ? error.message : 'La herramienta no pudo completarse.';
         return res.json(rpcResult(id, toolText({ error: message }, true)));

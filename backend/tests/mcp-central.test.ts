@@ -79,3 +79,58 @@ describe('MCP con sesión GoToGym', () => {
     }
   });
 });
+
+describe('MCP con token OAuth y puente a la sesión central', () => {
+  const oauthToken = { active: true, sub: 'central-oid-123', scope: 'profile.read wellbeing.read', client_id: 'gtg_dyn_x' };
+  const env = { ...process.env };
+  beforeEach(() => {
+    introspect.mockResolvedValue(oauthToken as never);
+    process.env.CENTRAL_SESSION_EXCHANGE_URL = 'https://api.example.test/api/identity/developers/session/';
+    process.env.CENTRAL_SESSION_HMAC_KEY = 'x'.repeat(40);
+    Object.assign(process.env, {
+      OIDC_ENABLED: 'true', OIDC_ISSUER: 'https://issuer.example.test/', OIDC_REDIRECT_URI: 'https://api.example.test/cb',
+      OIDC_FRONTEND_CALLBACK: 'https://app.example.test/cb', OIDC_CLIENT_ID: 'client', OIDC_CLIENT_SECRET: 'secret',
+    });
+  });
+  afterEach(() => { process.env = { ...env }; });
+
+  it('lista las herramientas de empresa para wellbeing.read cuando el puente está configurado', async () => {
+    const res = await rpc({ id: 1, method: 'tools/list' }, 'opaque-oauth-token');
+    const names = res.body.result.tools.map((t: { name: string }) => t.name);
+    expect(names).toEqual(expect.arrayContaining(['get_corporate_wellbeing', 'get_happiness_aggregate', 'get_adoption_metrics', 'get_active_breaks_report', 'query_quantum_coach_rrhh']));
+    expect(names).not.toContain('generate_business_report');
+  });
+
+  it('sin el puente configurado solo ofrece las herramientas OAuth', async () => {
+    delete process.env.CENTRAL_SESSION_EXCHANGE_URL;
+    const names = (await rpc({ id: 1, method: 'tools/list' }, 'opaque-oauth-token')).body.result.tools.map((t: { name: string }) => t.name);
+    expect(names).not.toContain('get_corporate_wellbeing');
+  });
+
+  it('no ofrece las herramientas de empresa a un token sin wellbeing.read', async () => {
+    introspect.mockResolvedValue({ ...oauthToken, scope: 'profile.read' } as never);
+    const names = (await rpc({ id: 1, method: 'tools/list' }, 'opaque-oauth-token')).body.result.tools.map((t: { name: string }) => t.name);
+    expect(names).not.toContain('get_corporate_wellbeing');
+  });
+
+  it('llama a la API central con la sesión de la persona, no con el token OAuth', async () => {
+    const fetchMock = jest.fn()
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ success: true, access: 'central-access', refresh: 'r', user: {} }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ contract: 'c', global_wellbeing: { samples: 1 } }) });
+    global.fetch = fetchMock as any;
+    const res = await rpc({ id: 2, method: 'tools/call', params: { name: 'get_happiness_aggregate', arguments: { days: 30 } } }, 'opaque-oauth-token');
+    expect(res.body.result.isError).toBe(false);
+    const [exchangeUrl, exchangeInit] = fetchMock.mock.calls[0] as unknown as [string, any];
+    expect(exchangeUrl).toMatch(/identity\/developers\/session\/$/);
+    expect(JSON.parse(exchangeInit.body).oid).toBe('oid-123');
+    const [, dataInit] = fetchMock.mock.calls[1] as unknown as [string, any];
+    expect(dataInit.headers.Authorization).toBe('Bearer central-access');
+  });
+
+  it('si la cuenta no está vinculada devuelve un error claro y no datos', async () => {
+    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({}) }) as any;
+    const res = await rpc({ id: 3, method: 'tools/call', params: { name: 'get_corporate_wellbeing', arguments: {} } }, 'opaque-oauth-token');
+    expect(res.body.result.isError).toBe(true);
+    expect(res.body.result.content[0].text).toContain('identity_central_not_linked');
+  });
+});

@@ -3,7 +3,7 @@ import { getNodeToken } from '../../auth/rbac';
 
 export const SCOPE_LABELS: Record<string, string> = {
   'profile.read': 'Ver tu perfil básico de GoToGym',
-  'wellbeing.read': 'Consultar tu información de bienestar autorizada',
+  'wellbeing.read': 'Consultar tu información de bienestar autorizada y, si eres operador de una empresa, los indicadores agregados de tu organización',
   'analytics.read': 'Consultar métricas agregadas',
   'metrics.read': 'Consultar tus métricas',
   'devices.read': 'Ver tus dispositivos conectados',
