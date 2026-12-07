@@ -8,6 +8,8 @@ export interface CoachMessage {
   text: string;
   recommendations?: string[];
   riskFlags?: string[];
+  partial?: boolean;
+  warnings?: string[];
 }
 
 interface CoachState {
@@ -86,6 +88,8 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         text: reply.text || 'No hay información suficiente para responder esta consulta.',
         recommendations: reply.recommendations,
         riskFlags: reply.riskFlags,
+        partial: reply.partial,
+        warnings: reply.warnings,
       }]);
     } catch (err) {
       setError(friendly(err, 'No se pudo completar la consulta.'));

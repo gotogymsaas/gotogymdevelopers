@@ -134,4 +134,11 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
     expect(await screen.findByText('Vas bien esta semana.')).toBeInTheDocument();
     expect(mockedApi.post).toHaveBeenCalledWith('/api/chat/', expect.objectContaining({ message: '¿Cómo voy esta semana?', ai_role: 'personal', conversation_id: expect.stringMatching(/^developers-personal-/) }));
   });
+
+  it('muestra que la respuesta es parcial y los avisos de la fuente', async () => {
+    (mockedApi.post as jest.Mock).mockResolvedValue({ data: { output: 'Datos de pausas.', partial: true, warnings: ['Sin datos de facturación.'] } });
+    wrap(<CoachPanel variant="page" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reporte de Pausas activas' }));
+    expect(await screen.findByText(/Respuesta parcial/)).toHaveTextContent('Sin datos de facturación.');
+  });
 });

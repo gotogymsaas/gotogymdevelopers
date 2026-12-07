@@ -13,6 +13,9 @@ export interface CoachReply {
   sessionId: number | null;
   recommendations: string[];
   riskFlags: string[];
+  /** True when part of the evidence was unavailable: the answer must say so instead of filling the gap. */
+  partial: boolean;
+  warnings: string[];
 }
 
 export class CoachChatError extends Error {
@@ -51,6 +54,8 @@ export const parseCoachReply = (payload: unknown): CoachReply => {
     sessionId: Number.isFinite(sessionId) && sessionId > 0 ? sessionId : null,
     recommendations: asTextList(data.recommendations),
     riskFlags: asTextList(data.risk_flags),
+    partial: data.partial === true,
+    warnings: asTextList(data.warnings),
   };
 };
 
