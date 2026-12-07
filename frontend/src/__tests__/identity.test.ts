@@ -1,4 +1,4 @@
-import { finishIdentity, identityAvailable, IdentityNotLinkedError } from '../../auth/identity';
+import { finishIdentity, identityAvailable, IdentityNotLinkedError, provisionIdentity } from '../../auth/identity';
 import { getStoredSession } from '../../auth/rbac';
 beforeEach(()=> {
   sessionStorage.clear();
@@ -86,4 +86,61 @@ test('a plain 409 without the not-linked code stays a generic failure',async()=>
   history.replaceState(null,'','/login#sso_ticket=abc');sessionStorage.setItem('gtg_identity_verifier','proof');
   global.fetch=jest.fn().mockResolvedValue({ok:false,status:409,json:async()=>({error:'other'})});
   await expect(finishIdentity()).rejects.not.toBeInstanceOf(IdentityNotLinkedError);
+});
+
+describe('alta con términos aceptados', () => {
+  const offer = { ok: false, status: 409, json: async () => ({ error: 'identity_not_linked', provision: { ticket: 't'.repeat(43), termsVersion: '2026-11-14', termsUrl: 'https://terms.example/t.pdf' } }) };
+  const arrive = () => {
+    history.replaceState(null, '', '/login#sso_ticket=abc&sso_profile=payload.sig');
+    sessionStorage.setItem('gtg_identity_verifier', 'proof');
+  };
+
+  test('una identidad nueva con perfil firmado recibe la oferta de crear cuenta y conserva la prueba solo en la pestaña', async () => {
+    arrive();
+    global.fetch = jest.fn().mockResolvedValue(offer);
+    const error = await finishIdentity().catch(e => e);
+    expect(error).toBeInstanceOf(IdentityNotLinkedError);
+    expect(error.provision).toEqual({ termsVersion: '2026-11-14', termsUrl: 'https://terms.example/t.pdf' });
+    expect(location.hash).toBe('');
+    expect(sessionStorage.getItem('gtg_identity_profile')).toBe('payload.sig');
+  });
+
+  test('sin perfil firmado no hay oferta: solo la guía para vincular', async () => {
+    history.replaceState(null, '', '/login#sso_ticket=abc');
+    sessionStorage.setItem('gtg_identity_verifier', 'proof');
+    global.fetch = jest.fn().mockResolvedValue(offer);
+    const error = await finishIdentity().catch(e => e);
+    expect(error).toBeInstanceOf(IdentityNotLinkedError);
+    expect(error.provision).toBeUndefined();
+  });
+
+  test('aceptar los términos crea la cuenta, envía la prueba y abre la sesión', async () => {
+    arrive();
+    global.fetch = jest.fn().mockResolvedValueOnce(offer);
+    await finishIdentity().catch(() => null);
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ data: { token: 'local-jwt', role: 'end_user', user: { email: 'nuevo@example.com', tenant: { tenantId: 'personal' }, scopes: [] } } }) });
+    expect(await provisionIdentity(true)).toBe(true);
+    const [url, init] = (global.fetch as jest.Mock).mock.calls[0];
+    expect(url).toBe('https://developers-api.example/api/v1/auth/identity/provision');
+    expect(JSON.parse(init.body)).toEqual({ ticket: 't'.repeat(43), verifier: 'proof', profile: 'payload.sig', acceptTerms: true });
+    expect(getStoredSession()?.email).toBe('nuevo@example.com');
+    expect(sessionStorage.getItem('gtg_identity_profile')).toBeNull();
+  });
+
+  test('sin marcar los términos no se llama al servidor', async () => {
+    arrive();
+    global.fetch = jest.fn().mockResolvedValueOnce(offer);
+    await finishIdentity().catch(() => null);
+    global.fetch = jest.fn();
+    await expect(provisionIdentity(false)).rejects.toThrow(/aceptar los términos/);
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  test('si ya existe una cuenta con ese correo explica que debe vincularla', async () => {
+    arrive();
+    global.fetch = jest.fn().mockResolvedValueOnce(offer);
+    await finishIdentity().catch(() => null);
+    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 409, json: async () => ({ error: 'identity_account_exists' }) });
+    await expect(provisionIdentity(true)).rejects.toThrow(/Ya existe una cuenta GoToGym/);
+  });
 });

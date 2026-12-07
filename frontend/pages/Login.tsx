@@ -1,4 +1,4 @@
-import { identityAvailable, startIdentity, finishIdentity, IdentityNotLinkedError, LINK_ACCOUNT_URL } from '../auth/identity';
+import { identityAvailable, startIdentity, finishIdentity, provisionIdentity, IdentityNotLinkedError, LINK_ACCOUNT_URL, type ProvisionOffer } from '../auth/identity';
 import React, { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { loginWithApi } from '../auth/rbac';
@@ -46,6 +46,9 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [needsLinking, setNeedsLinking] = useState(false);
+  const [provisionOffer, setProvisionOffer] = useState<ProvisionOffer | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [creatingAccount, setCreatingAccount] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showLegacy, setShowLegacy] = useState(false);
   const navigate = useNavigate();
@@ -57,7 +60,12 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     void identityAvailable().then(enabled => { if (active) setIdentityEnabled(enabled); });
     if (!identityStarted.current) {
       identityStarted.current = true;
-      void finishIdentity().then(done => { if (done) { onLogin(); navigate('/dashboard', { replace: true }); } }).catch(e => { setNeedsLinking(e instanceof IdentityNotLinkedError); setErrorMessage(e.message); });
+      void finishIdentity().then(done => { if (done) { onLogin(); navigate('/dashboard', { replace: true }); } }).catch(e => {
+        const notLinked = e instanceof IdentityNotLinkedError;
+        setNeedsLinking(notLinked);
+        setProvisionOffer(notLinked ? (e.provision ?? null) : null);
+        setErrorMessage(e.message);
+      });
     }
     return () => { active = false; };
   }, [navigate, onLogin]);
@@ -77,6 +85,21 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     } catch {
       setErrorMessage('No se pudo iniciar el acceso con GoToGym. Inténtalo nuevamente o utiliza tu acceso habitual.');
       setIdentityStarting(false);
+    }
+  };
+
+  const handleCreateAccount = async () => {
+    if (creatingAccount || !acceptedTerms) return;
+    setCreatingAccount(true);
+    try {
+      await provisionIdentity(acceptedTerms);
+      onLogin();
+      navigate('/dashboard', { replace: true });
+    } catch (e) {
+      setProvisionOffer(null);
+      setErrorMessage(e instanceof Error ? e.message : 'No se pudo crear tu cuenta.');
+    } finally {
+      setCreatingAccount(false);
     }
   };
 
@@ -244,6 +267,21 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             <p style={{ color: '#ff6b6b', marginTop: '16px', fontSize: '0.88rem', textAlign: 'center' }}>
               {errorMessage}
             </p>
+          )}
+
+          {needsLinking && provisionOffer && (
+            <div id="create-account" style={{ marginTop: '12px', textAlign: 'center', color: '#c7c7c7', fontSize: '0.88rem' }}>
+              <p style={{ margin: '0 0 10px' }}>Si es tu primera vez en GoToGym, crea tu cuenta con este mismo acceso.</p>
+              <label style={{ display: 'inline-flex', gap: '8px', alignItems: 'flex-start', textAlign: 'left' }}>
+                <input type="checkbox" checked={acceptedTerms} onChange={event => setAcceptedTerms(event.target.checked)} />
+                <span>Acepto los <a href={provisionOffer.termsUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0fbfb0' }}>términos y condiciones</a> de GoToGym.</span>
+              </label>
+              <div>
+                <button type="button" disabled={!acceptedTerms || creatingAccount} onClick={() => { void handleCreateAccount(); }} className="gtg-btn gtg-btn-primary" style={{ marginTop: '12px' }}>
+                  {creatingAccount ? 'Creando tu cuenta…' : 'Crear mi cuenta GoToGym y entrar'}
+                </button>
+              </div>
+            </div>
           )}
 
           {needsLinking && (

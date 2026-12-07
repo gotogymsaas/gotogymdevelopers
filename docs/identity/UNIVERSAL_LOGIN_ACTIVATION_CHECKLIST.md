@@ -69,3 +69,16 @@ Con `contextType: "personal"` el backend crea el contexto `personal-<id>`. Empre
 - `GET /oauth/authorize` desde un navegador redirige a `OAUTH_CONSENT_URL`; la persona inicia sesión, ve los permisos y autoriza o cancela. Al volver, el cliente canjea el código en `/oauth/token`.
 - Limitación conocida: el almacén OAuth es un archivo JSON local (una sola instancia del App Service). Para varias instancias o alta disponibilidad hay que migrarlo a PostgreSQL.
 - Probado localmente de punta a punta: registro, consentimiento en el navegador, código, token y herramientas MCP.
+
+## Alta automática de cuentas nuevas (opcional, apagada por defecto)
+
+Permite que una identidad universal nueva cree su cuenta central desde Developers, después de aceptar los términos en pantalla. Requiere ambos lados:
+
+| Dónde | Variable | Valor |
+|---|---|---|
+| API de Developers | `CENTRAL_PROVISION_ENABLED` | `true` |
+| API de Developers | `CENTRAL_TERMS_VERSION` | igual a `OIDC_TERMS_VERSION` de la API central (hoy `2026-11-14`) |
+| API de Developers | `CENTRAL_TERMS_URL` (opcional) | PDF de términos vigente |
+| API central | `DEVELOPERS_SESSION_PROVISION_ENABLED` | `true` (PR appdesplegada#949) |
+
+Reglas: la versión de términos debe coincidir o no se crea nada; un correo que ya tiene cuenta nunca se adjunta (la persona usa "Vincular mi cuenta" con su contraseña de siempre); el perfil viaja firmado y de corta duración, y el ticket de alta es de un solo uso. Con las variables apagadas el comportamiento es el anterior (mensaje guiado para vincular).
