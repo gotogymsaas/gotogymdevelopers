@@ -14,6 +14,8 @@ export interface McpTool {
   /** OAuth tools need a scope of the Developers token; central tools use the user's own GoToGym session. */
   requiredScope?: DeveloperScope;
   central?: boolean;
+  /** Central tool that an OAuth token with wellbeing.read may also call: the person's own central session is derived server-side. */
+  oauthBridge?: boolean;
   inputSchema: Record<string, unknown>;
   run: (context: McpContext, args: Record<string, unknown>) => Promise<unknown> | unknown;
 }
@@ -132,6 +134,7 @@ export const MCP_TOOLS: McpTool[] = [
     title: 'Bienestar corporativo',
     description: 'Indicadores agregados de bienestar de tu organización (7 a 180 días). Solo operadores de empresa.',
     central: true,
+    oauthBridge: true,
     inputSchema: { type: 'object', properties: { days: { type: 'integer', minimum: 7, maximum: 180 }, org: { type: 'string' } }, additionalProperties: false },
     run: async (context, args) => {
       const query = buildCorporateWellbeingQuery(args);
@@ -164,6 +167,7 @@ export const MCP_TOOLS: McpTool[] = [
     title: focused.title,
     description: focused.description,
     central: true as const,
+    oauthBridge: true as const,
     inputSchema: { type: 'object' as const, properties: { days: { type: 'integer', minimum: 7, maximum: 180 }, org: { type: 'string' } }, additionalProperties: false },
     run: async (context: McpContext, args: Record<string, unknown>) => {
       const query = buildCorporateWellbeingQuery(args);
@@ -177,6 +181,7 @@ export const MCP_TOOLS: McpTool[] = [
     title: 'Consultar al Quantum Coach RRHH',
     description: 'Hace una consulta al Quantum Coach de Recursos Humanos (solo lectura, información agregada y autorizada).',
     central: true,
+    oauthBridge: true,
     inputSchema: {
       type: 'object',
       properties: { message: { type: 'string', minLength: 1, maxLength: 2000 }, session_id: { type: 'integer' } },
@@ -213,6 +218,7 @@ export const MCP_TOOLS: McpTool[] = [
     title: 'Mi contexto del Quantum Coach',
     description: 'Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa.',
     central: true,
+    oauthBridge: true,
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     run: context => centralGetJson(context.bearer, '/api/coach_context/?include_text=true'),
   },

@@ -113,6 +113,19 @@ export function binding(subject: string): AuthUser {
  * Central API session. The identity is validated here (PKCE, nonce, signed id_token);
  * the central API only trusts a signed (issuer, oid) pair and the ExternalIdentityLink it already has.
  */
+/**
+ * Identity (oid) behind a Developers user id: personal sessions are `central-<oid>`, operators come from an explicit binding.
+ * Used so an OAuth token granted by the person can reach their own central data, never anyone else's.
+ */
+export function subjectOfUserId(userId: string): string | null {
+  if (userId.startsWith('central-') && userId.length > 8) return userId.slice(8);
+  try {
+    const list = JSON.parse(process.env.OIDC_BINDINGS_JSON || '[]');
+    if (!Array.isArray(list)) return null;
+    const matches = list.filter(x => x?.active === true && x?.user?.id === userId && typeof x?.oid === 'string');
+    return matches.length === 1 ? matches[0].oid : null;
+  } catch { return null; }
+}
 export const centralEnabled = () => Boolean(process.env.CENTRAL_SESSION_EXCHANGE_URL && (process.env.CENTRAL_SESSION_HMAC_KEY || '').length >= 32);
 export async function centralSession(subject: string) {
   const issuer = config().issuer;

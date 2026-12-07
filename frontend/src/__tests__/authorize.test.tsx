@@ -36,7 +36,7 @@ describe('AuthorizePage', () => {
     renderPage();
     await waitFor(() => expect(screen.getByRole('button', { name: 'Autorizar' })).toBeInTheDocument());
     expect(screen.getByText('Ver tu perfil básico de GoToGym')).toBeInTheDocument();
-    expect(screen.getByText('Consultar tu información de bienestar autorizada')).toBeInTheDocument();
+    expect(screen.getByText(/Consultar tu información de bienestar autorizada/)).toBeInTheDocument();
   });
 
   it('muestra un error claro cuando la sesión expiró', async () => {
