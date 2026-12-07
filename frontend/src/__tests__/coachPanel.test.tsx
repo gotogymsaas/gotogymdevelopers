@@ -127,11 +127,11 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
     expect(screen.queryByText(/Empresa Sabia/)).toBeNull();
   });
 
-  it('el coach personal escribe a /api/chat/ solo con el mensaje y lee la respuesta', async () => {
+  it('el coach personal escribe a /api/chat/ con rol personal y conversación, y lee la respuesta', async () => {
     (mockedApi.post as jest.Mock).mockResolvedValue({ data: { response: 'Vas bien esta semana.' } });
     wrap(<CoachPanel variant="page" scope="personal" />);
     fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
     expect(await screen.findByText('Vas bien esta semana.')).toBeInTheDocument();
-    expect(mockedApi.post).toHaveBeenCalledWith('/api/chat/', { message: '¿Cómo voy esta semana?' });
+    expect(mockedApi.post).toHaveBeenCalledWith('/api/chat/', expect.objectContaining({ message: '¿Cómo voy esta semana?', ai_role: 'personal', conversation_id: expect.stringMatching(/^developers-personal-/) }));
   });
 });

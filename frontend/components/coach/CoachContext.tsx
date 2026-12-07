@@ -51,14 +51,16 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [organizationName, setOrganizationName] = useState('');
   const organizationRequested = useRef(false);
   const scopeRef = useRef<CoachScope>('business');
-  const sessionId = useRef<number | null>(null);
+  const conversationId = useRef('');
+  const organizationId = useRef<number | null>(null);
+  const newConversation = (scope: CoachScope) => { conversationId.current = `developers-${scope}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; };
   const lastText = useRef('');
   const nextId = useRef(1);
 
   const loadOrganization = useCallback(() => {
     if (organizationRequested.current) return;
     organizationRequested.current = true;
-    getBusinessMembers().then(result => setOrganizationName(result.organizationName)).catch(() => { organizationRequested.current = false; });
+    getBusinessMembers().then(result => { organizationId.current = result.organizationId; setOrganizationName(result.organizationName); }).catch(() => { organizationRequested.current = false; });
   }, []);
 
   const send = useCallback(async (text: string, scope: CoachScope = 'business') => {
@@ -67,7 +69,7 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (scopeRef.current !== scope) {
       // Each coach keeps its own conversation: never carry a business session into the personal chat.
       scopeRef.current = scope;
-      sessionId.current = null;
+      conversationId.current = '';
       setMessages([]);
     }
     lastText.current = message;
@@ -75,8 +77,9 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setMessages(current => [...current, { id: nextId.current++, role: 'user', text: message }]);
     setSending(true);
     try {
-      const reply = await sendCoachMessage(message, sessionId.current, scope);
-      if (reply.sessionId) sessionId.current = reply.sessionId;
+      if (!conversationId.current) newConversation(scope);
+      if (scope === 'business' && !organizationId.current) organizationId.current = (await getBusinessMembers()).organizationId;
+      const reply = await sendCoachMessage(message, { conversationId: conversationId.current, organizationId: organizationId.current }, scope);
       setMessages(current => [...current, {
         id: nextId.current++,
         role: 'coach',
@@ -101,7 +104,7 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const reset = useCallback(() => {
     setMessages([]);
     setError('');
-    sessionId.current = null;
+    conversationId.current = '';
     lastText.current = '';
   }, []);
 
