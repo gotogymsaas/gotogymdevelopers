@@ -18,7 +18,7 @@ describe('MCP con sesión GoToGym', () => {
     process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
     const res = await rpc({ id: 2, method: 'tools/list' });
     const names = res.body.result.tools.map((t: { name: string }) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['get_corporate_wellbeing', 'query_quantum_coach_rrhh', 'generate_business_report', 'get_my_coach_context', 'get_integration_documentation']));
+    expect(names).toEqual(expect.arrayContaining(['get_happiness_aggregate', 'get_adoption_metrics', 'get_active_breaks_report', 'get_corporate_wellbeing', 'query_quantum_coach_rrhh', 'generate_business_report', 'get_my_coach_context', 'get_integration_documentation']));
     expect(names).not.toContain('get_aggregate_metrics');
   });
 
@@ -30,6 +30,31 @@ describe('MCP con sesión GoToGym', () => {
     expect(res.body.result.isError).toBe(false);
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, any];
     expect(url).toMatch(/\/api\/agents\/business\/message\/$/);
+    expect(init.headers.Authorization).toBe(`Bearer ${jwtLike}`);
+  });
+
+  it('las vistas de felicidad, adopción y pausas activas proyectan solo su sección de la respuesta real', async () => {
+    process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
+    const full = {
+      contract: 'wellbeing_corporativo_business_v1', generated_at: '2026-12-06T10:00:00Z', requested_window_days: 30,
+      workspace: { organization_name: 'Empresa Sabia' }, sharing_policy: { aggregate_only: true, minimum_cohort_size: 5 },
+      global_wellbeing: { samples: 40 }, if_variable_aggregate: { dimensions: ['sueño'] },
+      experience_intelligence: { total_events: 10 }, active_breaks_corporate: { coverage: { members_total: 12 } },
+      risk_map: { secret: 'no debe salir' },
+    };
+    const fetchMock = jest.fn(async () => ({ ok: true, json: async () => full }) as any);
+    global.fetch = fetchMock as any;
+    const call = async (name: string) => (await rpc({ id: 7, method: 'tools/call', params: { name, arguments: { days: 30 } } })).body.result.structuredContent;
+    const happiness = await call('get_happiness_aggregate');
+    expect(Object.keys(happiness).sort()).toEqual(['contract', 'generated_at', 'global_wellbeing', 'if_variable_aggregate', 'requested_window_days', 'sharing_policy', 'workspace']);
+    const adoption = await call('get_adoption_metrics');
+    expect(adoption.experience_intelligence).toEqual({ total_events: 10 });
+    expect(adoption.active_breaks_corporate).toBeUndefined();
+    const breaks = await call('get_active_breaks_report');
+    expect(breaks.active_breaks_corporate).toEqual({ coverage: { members_total: 12 } });
+    for (const result of [happiness, adoption, breaks]) expect(result.risk_map).toBeUndefined();
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, any];
+    expect(url).toMatch(/\/api\/business\/wellbeing\/corporate\/\?days=30$/);
     expect(init.headers.Authorization).toBe(`Bearer ${jwtLike}`);
   });
 

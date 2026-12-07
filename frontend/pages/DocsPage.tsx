@@ -45,8 +45,8 @@ const BLOCKS: DocBlock[] = [
     lines: [
       'POST /mcp (Streamable HTTP, JSON-RPC 2.0) con token OAuth en Authorization.',
       'Descubrimiento: /.well-known/oauth-protected-resource.',
-      'Con token OAuth: get_integration_documentation, get_coach_capabilities, get_coach_context y get_aggregate_metrics.',
-      'Con tu sesión GoToGym (si está habilitado): get_corporate_wellbeing, query_quantum_coach_rrhh, generate_business_report y get_my_coach_context.',
+      'Con token OAuth: get_integration_documentation y get_coach_capabilities (get_coach_context y get_aggregate_metrics aún sin datos reales).',
+      'Con tu sesión GoToGym (si está habilitado): get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics, get_active_breaks_report, query_quantum_coach_rrhh, generate_business_report y get_my_coach_context.',
     ],
   },
   {
@@ -62,7 +62,7 @@ const BLOCKS: DocBlock[] = [
     id: 'data-status',
     title: 'Estado de los datos',
     lines: [
-      'get_coach_context y get_aggregate_metrics entregan datos reales de la API central con tu sesión GoToGym; sin ella responden DATA_SOURCE_UNAVAILABLE.',
+      'get_coach_context y get_aggregate_metrics (token OAuth) aún no están conectadas a datos reales y responden DATA_SOURCE_UNAVAILABLE; para datos reales usa tu sesión GoToGym.',
       'El bienestar corporativo se consulta con el Quantum Coach RRHH y la API central, siempre con tu autorización.',
     ],
   },

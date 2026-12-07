@@ -10,9 +10,9 @@ describe('documentación pública', () => {
     expect(screen.getAllByText('Servidor MCP').length).toBeGreaterThan(0);
   });
 
-  it('documenta que los datos del coach son reales y no hay datos de ejemplo', () => {
+  it('documenta qué herramientas aún no tienen datos reales y que no hay datos de ejemplo', () => {
     render(<MemoryRouter><DocsPage /></MemoryRouter>);
-    expect(screen.getAllByText(/datos reales de la API central/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/aún no están conectadas a datos reales/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/simulados/)).toBeNull();
   });
 });
