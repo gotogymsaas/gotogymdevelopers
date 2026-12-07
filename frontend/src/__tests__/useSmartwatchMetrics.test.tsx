@@ -1,78 +1,51 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useSmartwatchMetrics } from '../../hooks/useSmartwatchMetrics';
+import * as devices from '../services/devicesService';
 
-describe('useSmartwatchMetrics', () => {
-  const originalFetch = global.fetch;
+jest.mock('../services/api', () => ({ api: { post: jest.fn(), get: jest.fn() }, getApiBaseUrl: () => 'https://api.example' }));
 
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
-  });
+describe('useSmartwatchMetrics con conectores reales', () => {
+  afterEach(() => jest.restoreAllMocks());
 
-  afterEach(() => {
-    global.fetch = originalFetch;
-    jest.restoreAllMocks();
-  });
-
-  test('usa datos de API cuando la respuesta es correcta', async () => {
-    const apiData = [
-      {
-        id: 'heart_rate',
-        title: 'Ritmo cardiaco',
-        value: '72 bpm',
-        note: 'Lectura API',
-      },
-    ];
-
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ success: true, data: apiData }),
-    } as Response);
-
-    window.sessionStorage.setItem('gotogym_session', JSON.stringify({
-      token: 'valid-jwt',
-      role: 'user',
-    }));
+  test('sincroniza el dispositivo conectado y muestra sus métricas', async () => {
+    const metrics = [{ id: 'sleep' as const, title: 'Sueño', value: '7 h 30 min', note: 'Total de la última noche' }];
+    jest.spyOn(devices, 'listDevices').mockResolvedValue({
+      providers: [],
+      connected: [{ provider: 'google_health', status: 'connected', lastSyncAt: null }],
+    });
+    const sync = jest.spyOn(devices, 'syncDevice').mockResolvedValue(metrics);
 
     const { result } = renderHook(() => useSmartwatchMetrics());
+    await waitFor(() => expect(result.current.loading).toBe(false));
 
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-
-    expect(result.current.dataSource).toBe('api');
-    expect(result.current.metrics).toEqual(apiData);
+    expect(sync).toHaveBeenCalledWith('google_health');
+    expect(result.current.metrics).toEqual(metrics);
     expect(result.current.error).toBeNull();
-    expect(global.fetch).toHaveBeenCalledWith('/api/v1/smartwatch/metrics', {
-      headers: {
-        Authorization: 'Bearer valid-jwt',
-      },
-    });
   });
 
-  test('no inventa datos cuando falla la API: muestra error y ninguna metrica', async () => {
-    global.fetch = jest.fn().mockRejectedValue(new Error('Network error'));
+  test('sin dispositivo conectado no hay métricas ni error ni sincronización', async () => {
+    jest.spyOn(devices, 'listDevices').mockResolvedValue({ providers: [], connected: [] });
+    const sync = jest.spyOn(devices, 'syncDevice');
 
     const { result } = renderHook(() => useSmartwatchMetrics());
+    await waitFor(() => expect(result.current.loading).toBe(false));
 
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-
-    expect(result.current.metrics).toEqual([]);
-    expect(result.current.error).toMatch(/No se pudieron cargar tus métricas/i);
-  });
-
-  test('una cuenta sin dispositivo conectado no tiene metricas', async () => {
-    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true, data: [] }) } as Response);
-
-    const { result } = renderHook(() => useSmartwatchMetrics());
-
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-
+    expect(sync).not.toHaveBeenCalled();
     expect(result.current.metrics).toEqual([]);
     expect(result.current.error).toBeNull();
+  });
+
+  test('si la API falla muestra el motivo y ninguna métrica inventada', async () => {
+    jest.spyOn(devices, 'listDevices').mockResolvedValue({
+      providers: [],
+      connected: [{ provider: 'whoop', status: 'connected', lastSyncAt: null }],
+    });
+    jest.spyOn(devices, 'syncDevice').mockRejectedValue(new devices.DeviceError('Requiere Premium para sincronizar'));
+
+    const { result } = renderHook(() => useSmartwatchMetrics());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.metrics).toEqual([]);
+    expect(result.current.error).toBe('Requiere Premium para sincronizar');
   });
 });

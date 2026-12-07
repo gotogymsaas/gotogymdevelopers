@@ -168,7 +168,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       .filter((s): s is string => s !== null)
       .sort()
       .reverse()[0] ?? 'N/A';
-  const processedEvents = 1287;
 
   const handleSidebarNavigate = (section: Section) => {
     if (isUser) {
@@ -380,7 +379,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             activeIntegrations={activeIntegrations}
             connectedSources={connectedSources}
             lastSync={lastSync}
-            processedEvents={processedEvents}
           />
         );
 
@@ -392,6 +390,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             uiState={uiState}
             onSelect={setSelectedSource}
             onConnect={syncIntegration}
+            notice={error}
             syncingId={syncingId}
             highlightedId={highlightedIntegrationId}
           />

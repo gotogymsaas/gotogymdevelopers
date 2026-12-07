@@ -1,80 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { SmartwatchMetric } from '../types/types';
-import { getAuthToken } from '../auth/rbac';
-
-type SmartwatchDataSource = 'api';
-
-interface ApiResponse<T> {
-  success: boolean;
-  data: T;
-}
+import { DeviceError, listDevices, syncDevice } from '../src/services/devicesService';
 
 interface UseSmartwatchMetricsOptions {
   enabled?: boolean;
 }
 
-const getApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && window.__APP_ENV__?.VITE_API_URL) {
-    return window.__APP_ENV__.VITE_API_URL;
-  }
-
-  return (
-    (typeof process !== 'undefined' && process.env && process.env.VITE_API_URL)
-    || ''
-  );
-};
-
-const parseApiPayload = (payload: unknown): SmartwatchMetric[] => {
-  if (!Array.isArray(payload)) {
-    throw new Error('Payload invalido para smartwatch metrics.');
-  }
-
-  return payload as SmartwatchMetric[];
-};
-
-const parseApiResponse = (payload: unknown): SmartwatchMetric[] => {
-  if (payload && typeof payload === 'object' && 'data' in payload) {
-    return parseApiPayload((payload as ApiResponse<unknown>).data);
-  }
-
-  return parseApiPayload(payload);
-};
-
+/**
+ * Metrics come only from a provider the person has really connected: the hook lists their
+ * connected devices in the central API and syncs the first one. No connected device means
+ * no metrics (an empty list), never invented readings.
+ */
 export function useSmartwatchMetrics(options: UseSmartwatchMetricsOptions = {}) {
   const { enabled = true } = options;
   const [metrics, setMetrics] = useState<SmartwatchMetric[]>([]);
   const [loading, setLoading] = useState<boolean>(enabled);
   const [error, setError] = useState<string | null>(null);
-  const [dataSource, setDataSource] = useState<SmartwatchDataSource>('api');
+  const [connectedProvider, setConnectedProvider] = useState<string | null>(null);
 
   const loadMetrics = useCallback(async () => {
-    if (!enabled) {
-      return;
-    }
-
+    if (!enabled) return;
     setLoading(true);
     setError(null);
-
     try {
-      const authToken = getAuthToken();
-      const response = await fetch(`${getApiBaseUrl()}/api/v1/smartwatch/metrics`, {
-        headers: authToken
-          ? { Authorization: `Bearer ${authToken}` }
-          : undefined,
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const payload = await response.json();
-      const apiMetrics = parseApiResponse(payload);
-
-      setMetrics(apiMetrics);
-      setDataSource('api');
-    } catch {
-      // Never substitute invented readings: an unreachable API shows an error and no metrics.
+      const { connected } = await listDevices();
+      const active = connected.find(item => item.status === 'connected');
+      setConnectedProvider(active?.provider ?? null);
+      setMetrics(active ? await syncDevice(active.provider) : []);
+    } catch (e) {
       setMetrics([]);
-      setError('No se pudieron cargar tus métricas en este momento. Inténtalo de nuevo.');
+      setError(e instanceof DeviceError ? e.message : 'No se pudieron cargar tus métricas en este momento. Inténtalo de nuevo.');
     } finally {
       setLoading(false);
     }
@@ -85,15 +40,8 @@ export function useSmartwatchMetrics(options: UseSmartwatchMetricsOptions = {}) 
       setLoading(false);
       return;
     }
-
     void loadMetrics();
   }, [enabled, loadMetrics]);
 
-  return {
-    metrics,
-    loading,
-    error,
-    dataSource,
-    reloadMetrics: loadMetrics,
-  };
+  return { metrics, loading, error, connectedProvider, reloadMetrics: loadMetrics };
 }

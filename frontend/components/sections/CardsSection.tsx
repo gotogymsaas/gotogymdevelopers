@@ -4,7 +4,6 @@ interface CardsSectionProps {
   activeIntegrations: number;
   connectedSources: number;
   lastSync: string;
-  processedEvents: number;
 }
 
 const IcoLink = () => (
@@ -24,22 +23,11 @@ const IcoClock = () => (
     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
   </svg>
 );
-const IcoZap = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-  </svg>
-);
-const IcoTrendUp = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
-  </svg>
-);
 
 export const CardsSection: React.FC<CardsSectionProps> = ({
   activeIntegrations,
   connectedSources,
   lastSync,
-  processedEvents,
 }) => {
   const formattedSync =
     lastSync !== 'N/A'
@@ -53,7 +41,6 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
       title: 'Integraciones activas',
       value: String(activeIntegrations),
       desc: 'Fuentes con estado connected',
-      trend: '+0 esta semana',
     },
     {
       icon: <IcoWifi />,
@@ -61,7 +48,6 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
       title: 'Fuentes conectadas',
       value: String(connectedSources),
       desc: 'Excluye fuentes desconectadas',
-      trend: 'Estable',
     },
     {
       icon: <IcoClock />,
@@ -70,15 +56,6 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
       value: formattedSync,
       small: true,
       desc: 'Timestamp de la última actividad',
-      trend: 'Hace menos de 1h',
-    },
-    {
-      icon: <IcoZap />,
-      color: 'purple',
-      title: 'Eventos procesados',
-      value: processedEvents.toLocaleString(),
-      desc: 'Total de eventos este mes',
-      trend: '+142 hoy',
     },
   ];
 
@@ -104,7 +81,6 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
               <div className="gtg-stat-title">{card.title}</div>
               <div className={`gtg-stat-value${card.small ? ' gtg-metric-value--sm' : ''}`}>{card.value}</div>
               <div className="gtg-stat-desc">{card.desc}</div>
-              <div className="gtg-stat-trend"><IcoTrendUp />{card.trend}</div>
             </div>
           </div>
         ))}
