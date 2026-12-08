@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import * as OAuthService from '../services/oauth.service';
 import * as identity from '../services/identity.service';
+import { centralAccessFor } from './central-session-cache';
 import { MCP_TOOLS, SUPPORTED_SCOPES, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
@@ -111,7 +112,7 @@ mcpRouter.post('/mcp', async (req, res) => {
         if (token.active && tool.central) {
           const subject = identity.subjectOfUserId(String(token.sub ?? ''));
           if (!subject) throw new Error('No se pudo asociar este acceso con tu cuenta GoToGym.');
-          runContext = { token, bearer: (await identity.centralSession(subject)).access };
+          runContext = { token, bearer: await centralAccessFor(subject) };
         }
         return res.json(rpcResult(id, toolText(await tool.run(runContext, args))));
       } catch (error) {
