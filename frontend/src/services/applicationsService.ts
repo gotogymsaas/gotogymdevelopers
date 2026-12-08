@@ -1,5 +1,5 @@
-import { getApiBaseUrl } from './api';
-import { getAuthToken } from '../../auth/rbac';
+import { identityApiOrigin } from '../../auth/identity';
+import { getNodeToken } from '../../auth/rbac';
 import type {
   ApplicationFormInput,
   DeveloperApplication,
@@ -15,8 +15,9 @@ const APPLICATIONS_PATH = '/api/v1/applications';
 
 /** Every call goes to the real API. A failure is reported as an error, never replaced with local sample data. */
 const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
-  const baseUrl = getApiBaseUrl().replace(/\/$/, '');
-  const token = getAuthToken();
+  // These resources live in the Developers API, not in the central Coach API.
+  const baseUrl = identityApiOrigin().replace(/\/$/, '');
+  const token = getNodeToken();
   const response = await fetch(`${baseUrl}${path}`, {
     ...init,
     headers: {
