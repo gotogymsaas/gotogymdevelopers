@@ -242,6 +242,38 @@ describe('OAuth 2.1 / OpenID Connect API', () => {
     });
   });
 
+  it('revocar el consentimiento invalida el access token ya emitido y impide renovarlo', async () => {
+    const token = await loginAs('gym@test.com');
+    const verifier = 'verifier-1234567890-verifier-1234567890';
+    const redirectUri = 'https://client.example/callback';
+    const authorizeRes = await request(app).get('/oauth/authorize').query({
+      client_id: 'gtg_org_gym_001_portal', redirect_uri: redirectUri, response_type: 'code', scope: 'openid analytics.read',
+      code_challenge: pkceChallenge(verifier), code_challenge_method: 'S256', state: 's', nonce: 'n',
+    }).set('Authorization', `Bearer ${token}`);
+    const code = new URL(authorizeRes.body.data.redirectUrl).searchParams.get('code');
+    const tokenRes = await request(app).post('/oauth/token').send({
+      grant_type: 'authorization_code', client_id: 'gtg_org_gym_001_portal', redirect_uri: redirectUri, code, code_verifier: verifier,
+    });
+    const active = await request(app).post('/oauth/introspect').send({ token: tokenRes.body.access_token });
+    expect(active.body.active).toBe(true);
+
+    const consents = await request(app).get('/api/v1/consents').set('Authorization', `Bearer ${token}`);
+    const consent = consents.body.data.find((item: any) => item.clientId === 'gtg_org_gym_001_portal' && item.status === 'authorized');
+    expect(consent).toBeTruthy();
+    const revoked = await request(app).post(`/api/v1/consents/${consent.id}/revoke`).set('Authorization', `Bearer ${token}`);
+    expect(revoked.status).toBe(200);
+
+    const after = await request(app).post('/oauth/introspect').send({ token: tokenRes.body.access_token });
+    expect(after.body.active).toBe(false);
+    const refresh = await request(app).post('/oauth/token').send({
+      grant_type: 'refresh_token', client_id: 'gtg_org_gym_001_portal', refresh_token: tokenRes.body.refresh_token,
+    });
+    expect(refresh.status).toBe(400);
+
+    // The store is shared by the other tests: leave the consent as it was.
+    await request(app).post(`/api/v1/consents/${consent.id}/authorize`).set('Authorization', `Bearer ${token}`);
+  });
+
   it('POST /oauth/revoke debe desactivar access token en introspeccion', async () => {
     const token = await loginAs('gym@test.com');
     const verifier = 'verifier-abcdefghi-verifier-abcdefghi';
