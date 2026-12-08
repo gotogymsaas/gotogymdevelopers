@@ -117,3 +117,25 @@
 .gtg-coach__org { font-weight: 400; color: #b8b8b8; }
 
 .gtg-coach__partial{margin-top:8px;font-size:.85em;color:#f5c26b;border-left:2px solid #f5c26b;padding-left:8px}
+
+/* Texto enriquecido del Coach (Markdown ya interpretado) */
+.gtg-rich { display: flex; flex-direction: column; gap: 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.gtg-rich p { margin: 0; white-space: normal; }
+.gtg-rich .gtg-rich__heading { margin: 6px 0 0; font-weight: 600; color: var(--coach-accent); line-height: 1.3; }
+.gtg-rich h4 { font-size: 1.08em; }
+.gtg-rich h5 { font-size: 1em; }
+.gtg-rich h6 { font-size: .92em; text-transform: uppercase; letter-spacing: .04em; }
+.gtg-rich ul, .gtg-rich ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.gtg-rich li > ul, .gtg-rich li > ol { margin-top: 4px; }
+.gtg-rich a { color: var(--coach-accent); text-decoration: underline; text-underline-offset: 2px; }
+.gtg-rich strong { font-weight: 650; }
+.gtg-rich code { font-family: var(--font-mono, ui-monospace, monospace); font-size: .9em; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.08); }
+.gtg-rich pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,.35); overflow-x: auto; }
+.gtg-rich pre code { padding: 0; background: none; }
+.gtg-rich blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 2px solid var(--coach-accent); opacity: .9; }
+.gtg-rich hr { width: 100%; border: 0; border-top: 1px solid var(--coach-border); margin: 4px 0; }
+.gtg-rich__table { overflow-x: auto; border: 1px solid var(--coach-border); border-radius: 8px; }
+.gtg-rich table { border-collapse: collapse; width: 100%; font-size: .92em; }
+.gtg-rich th, .gtg-rich td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--coach-border); }
+.gtg-rich th { font-weight: 600; background: rgba(255,255,255,.05); }
+.gtg-rich tr:last-child td { border-bottom: 0; }
