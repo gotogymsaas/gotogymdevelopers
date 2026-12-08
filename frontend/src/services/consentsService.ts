@@ -1,6 +1,6 @@
-import { getAuthToken } from '../../auth/rbac';
+import { getNodeToken } from '../../auth/rbac';
 import type { ConsentWithHistory, IntegrationConsent } from '../../types/types';
-import { getApiBaseUrl } from './api';
+import { identityApiOrigin } from '../../auth/identity';
 
 interface ApiEnvelope<T> {
   success: boolean;
@@ -11,8 +11,9 @@ const CONSENTS_PATH = '/api/v1/consents';
 
 /** Every call goes to the real API. A failure is reported as an error, never replaced with local sample data. */
 const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
-  const baseUrl = getApiBaseUrl().replace(/\/$/, '');
-  const token = getAuthToken();
+  // These resources live in the Developers API, not in the central Coach API.
+  const baseUrl = identityApiOrigin().replace(/\/$/, '');
+  const token = getNodeToken();
   const response = await fetch(`${baseUrl}${path}`, {
     ...init,
     headers: {
