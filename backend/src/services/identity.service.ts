@@ -249,12 +249,52 @@ export async function complete(state: string, code: string, browser: string) {
 export class IdentityNotLinked extends Error {
   constructor(readonly provisionTicket?: string) { super('identity_central_not_linked'); }
 }
+const COMPANY_SCOPES = [
+  'organization:read:organization', 'organization:update:organization', 'organization_members:read:organization',
+  'organization_members:invite:organization', 'corporate_wellbeing:read:organization', 'integrations:read:organization',
+  'integrations:sync:organization', 'applications:manage:organization', 'api_credentials:manage:organization', 'billing:manage:organization',
+] as AuthUser['scopes'];
+/** Central roles that own the company workspace. Other operator roles keep a personal session here. */
+const COMPANY_OWNER_ROLES = new Set(['business_owner', 'business_admin']);
+/**
+ * Company role from the canonical membership in the central API (DEV-03: memberships, not a static list).
+ * It uses the person's own central session, accepts only an active owner/admin of an active organization and is
+ * fail-closed: any error, missing field or CENTRAL_COMPANY_ROLES=false leaves the personal session.
+ */
+async function companyUser(subject: string, central: { access: string; user?: { email?: unknown } }): Promise<AuthUser | null> {
+  if (process.env.CENTRAL_COMPANY_ROLES === 'false') return null;
+  try {
+    const base = (process.env.GOTOGYM_API_BASE_URL || 'https://api.gotogym.store').replace(/\/+$/, '');
+    const response = await fetch(`${base}/api/business/bootstrap/`, {
+      redirect: 'error', signal: AbortSignal.timeout(5000),
+      headers: { Accept: 'application/json', Authorization: `Bearer ${central.access}` },
+    });
+    if (!response.ok) return null;
+    const payload = await response.json() as { success?: boolean; workspace?: { organization_id?: unknown; organization_status?: unknown; role?: unknown } };
+    const w = payload?.workspace;
+    const orgId = Number(w?.organization_id);
+    if (payload?.success !== true || !Number.isInteger(orgId) || orgId <= 0) return null;
+    if (!COMPANY_OWNER_ROLES.has(String(w?.role)) || !['active', 'trial'].includes(String(w?.organization_status))) return null;
+    const id = `central-${subject}`;
+    const scopes = [...PERSONAL_SCOPES, ...COMPANY_SCOPES] as AuthUser['scopes'];
+    return {
+      id, email: typeof central.user?.email === 'string' ? central.user.email : '', role: 'company_owner',
+      scopes, permissions: [...scopes],
+      tenant: { tenantId: `org-${orgId}`, organizationId: `org-${orgId}`, workspaceId: `workspace-${orgId}`, membershipId: `membership-${subject}` },
+      tokenType: 'user',
+    };
+  } catch { return null; }
+}
 async function finishCentral(subject: string, central: Awaited<ReturnType<typeof centralSession>>) {
   // Explicit binding (organization roles) wins; otherwise a self-scoped personal session, never organization privileges.
   let local: ReturnType<typeof issueIdentitySession>;
-  try { local = issueIdentitySession(binding(subject)); } catch { local = issueIdentitySession(personalUser(subject, central.user?.email)); }
+  try { local = issueIdentitySession(binding(subject)); } catch {
+    local = issueIdentitySession(await companyUser(subject, central) ?? personalUser(subject, central.user?.email));
+  }
   return { ...local, central };
 }
+/** @internal Test hook for the central session finishing step. */
+export const __finishCentralForTest = (subject: string, central: Awaited<ReturnType<typeof centralSession>>) => finishCentral(subject, central);
 export async function exchange(ticket: string, verifier: string) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(ticket) || !/^[A-Za-z0-9_-]{43,128}$/.test(verifier)) throw new Error('identity_ticket');
   const subject = await consumeTicket(digest(ticket), digest(verifier));
