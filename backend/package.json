@@ -35,5 +35,8 @@
     "testMatch": [
       "**/tests/**/*.test.ts"
     ]
+  },
+  "overrides": {
+    "qs": "^6.16.2"
   }
 }

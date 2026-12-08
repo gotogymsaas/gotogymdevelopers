@@ -19,6 +19,18 @@ const allowedOrigins = (process.env.CORS_ORIGINS ?? 'https://developers.gotogym.
   .filter(Boolean);
 
 const app = express();
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  // The API only serves JSON: it must never be framed, sniffed or cached as a page.
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  });
+  next();
+});
 app.use(cors({ origin: allowedOrigins, optionsSuccessStatus: 200 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

@@ -1,6 +1,7 @@
 import request from 'supertest';
 import app from '../src/app';
 import * as OAuthService from '../src/services/oauth.service';
+import { clearCentralAccessCache } from '../src/mcp/central-session-cache';
 
 const introspect = jest.spyOn(OAuthService, 'introspectToken');
 const jwtLike = 'aaa.bbb.ccc';
@@ -84,6 +85,7 @@ describe('MCP con token OAuth y puente a la sesión central', () => {
   const oauthToken = { active: true, sub: 'central-oid-123', scope: 'profile.read wellbeing.read', client_id: 'gtg_dyn_x' };
   const env = { ...process.env };
   beforeEach(() => {
+    clearCentralAccessCache();
     introspect.mockResolvedValue(oauthToken as never);
     process.env.CENTRAL_SESSION_EXCHANGE_URL = 'https://api.example.test/api/identity/developers/session/';
     process.env.CENTRAL_SESSION_HMAC_KEY = 'x'.repeat(40);
@@ -132,5 +134,26 @@ describe('MCP con token OAuth y puente a la sesión central', () => {
     const res = await rpc({ id: 3, method: 'tools/call', params: { name: 'get_corporate_wellbeing', arguments: {} } }, 'opaque-oauth-token');
     expect(res.body.result.isError).toBe(true);
     expect(res.body.result.content[0].text).toContain('identity_central_not_linked');
+  });
+
+  it('reutiliza la sesión central durante unos segundos en vez de pedir una por llamada', async () => {
+    const fetchMock = jest.fn()
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ success: true, access: 'a1', refresh: 'r', user: {} }) })
+      .mockResolvedValue({ ok: true, status: 200, json: async () => ({ contract: 'c' }) });
+    global.fetch = fetchMock as any;
+    for (const id of [4, 5]) await rpc({ id, method: 'tools/call', params: { name: 'get_active_breaks_report', arguments: {} } }, 'opaque-oauth-token');
+    const exchanges = fetchMock.mock.calls.filter(call => /identity\/developers\/session/.test(String(call[0])));
+    expect(exchanges).toHaveLength(1);
+  });
+});
+
+describe('Cabeceras de seguridad de la API', () => {
+  it('no anuncia Express y envía las cabeceras defensivas', async () => {
+    const res = await request(app).get('/health');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
+    expect(res.headers['x-frame-options']).toBe('DENY');
+    expect(res.headers['strict-transport-security']).toContain('max-age=31536000');
+    expect(res.headers['content-security-policy']).toContain("default-src 'none'");
   });
 });
