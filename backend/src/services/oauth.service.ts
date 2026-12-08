@@ -489,6 +489,12 @@ export async function rotateRefreshToken(input: {
     throw badRequest('Refresh token expired');
   }
 
+  // Revoking the consent must end the access: no new tokens once the person withdrew it.
+  if (!await consentRepo.findAuthorizedForClient(storedRefreshToken.userId, storedRefreshToken.clientId)) {
+    await oauthRepo.revokeRefreshTokenFamily(storedRefreshToken.familyId);
+    throw badRequest('Consent is no longer authorized');
+  }
+
   const response = await issueTokenResponse({
     clientId: storedRefreshToken.clientId,
     userId: storedRefreshToken.userId,
@@ -524,6 +530,12 @@ export async function introspectToken(token: string): Promise<OAuthIntrospection
     }) as JwtPayload & OAuthJwtClaims;
 
     if (await oauthRepo.isAccessTokenRevoked(claims.jti)) {
+      return { active: false };
+    }
+
+    // An access token is only as valid as the consent behind it: revoking the consent takes effect immediately.
+    if (typeof claims.sub !== 'string' || typeof claims.client_id !== 'string'
+      || !await consentRepo.findAuthorizedForClient(claims.sub, claims.client_id)) {
       return { active: false };
     }
 
