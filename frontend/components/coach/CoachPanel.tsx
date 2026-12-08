@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCoach } from './CoachContext';
+import { RichText } from './RichText';
 import type { CoachScope } from '../../src/services/coachChatService';
 
 type Suggestion = { label: string; prompt: string };
@@ -104,7 +105,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scop
             <Orb />
             <div className="gtg-coach__msg gtg-coach__msg--bot">
               <span className="gtg-coach__label">Quantum Coach</span>
-              <p>{message.text}</p>
+              <RichText text={message.text} />
               {(message.partial || (message.warnings && message.warnings.length > 0)) && (
                 <p className="gtg-coach__partial" role="note">
                   {message.partial ? 'Respuesta parcial: falta información de alguna fuente.' : 'Ten en cuenta:'}{' '}{(message.warnings ?? []).join(' ')}
