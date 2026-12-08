@@ -1,12 +1,16 @@
 name: Deploy Backend to Azure App Service
 
-# Despliega el backend de Developers (Express/TS) a Azure App Service al fusionar cambios del backend en main.
-# Requiere un único secreto del repositorio: AZURE_WEBAPP_PUBLISH_PROFILE (perfil de publicación de api-gotogym-developers).
 on:
   push:
     branches: [main]
-    paths: ['backend/**', '.github/workflows/deploy-backend-azure.yml']
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-backend-azure.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
 
 concurrency:
   group: deploy-backend
@@ -15,30 +19,34 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      HAS_PROFILE: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE != '' }}
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
-      - name: Instalar, probar y compilar
+
+      - name: Instalar y verificar backend
         working-directory: backend
         run: |
           npm ci
-          npx jest --config jest.config.js
+          npm test -- --runInBand
           npm run build
           npm prune --omit=dev
-      - name: Aviso si falta el secreto
-        if: env.HAS_PROFILE != 'true'
-        run: |
-          echo "::warning::Falta el secreto AZURE_WEBAPP_PUBLISH_PROFILE, se probo y compilo pero no se desplego."
-      - name: Desplegar
-        if: env.HAS_PROFILE == 'true'
+          printf '%s\n' "$GITHUB_SHA" > deployment-commit.txt
+
+      - name: Autenticar Azure OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_DEVELOPERS_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_DEVELOPERS_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_DEVELOPERS_SUBSCRIPTION_ID }}
+
+      - name: Desplegar backend
         uses: azure/webapps-deploy@v3
         with:
           app-name: api-gotogym-developers
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: backend
