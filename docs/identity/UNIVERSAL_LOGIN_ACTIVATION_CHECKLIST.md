@@ -82,3 +82,7 @@ Permite que una identidad universal nueva cree su cuenta central desde Developer
 | API central | `DEVELOPERS_SESSION_PROVISION_ENABLED` | `true` (PR appdesplegada#949) |
 
 Reglas: la versión de términos debe coincidir o no se crea nada; un correo que ya tiene cuenta nunca se adjunta (la persona usa "Vincular mi cuenta" con su contraseña de siempre); el perfil viaja firmado y de corta duración, y el ticket de alta es de un solo uso. Con las variables apagadas el comportamiento es el anterior (mensaje guiado para vincular).
+
+## Rol de empresa desde la membresía central
+
+Al iniciar sesión, si la cuenta central es business_owner o business_admin de una organización activa (o en prueba), la sesión de Developers recibe el rol company_owner ligado a esa organización (consulta a /api/business/bootstrap/ con la propia sesión central de la persona). Cualquier error o dato faltante deja la sesión personal. Interruptor: CENTRAL_COMPANY_ROLES=false lo apaga. Los bindings explícitos (OIDC_BINDINGS_JSON) siguen ganando.
