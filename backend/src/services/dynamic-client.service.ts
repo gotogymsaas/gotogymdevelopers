@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import { ApplicationRepository } from '../repositories/application.repository';
-import type { DeveloperScope } from '../types/developer-scopes';
+import { isDeveloperScope, type DeveloperScope } from '../types/developer-scopes';
 
 /**
  * RFC 7591 dynamic registration for public clients (MCP hosts such as ChatGPT or Claude).
@@ -10,6 +10,7 @@ import type { DeveloperScope } from '../types/developer-scopes';
 const applications = new ApplicationRepository();
 const DYNAMIC_OWNER = 'dynamic-clients';
 const ALLOWED_SCOPES: DeveloperScope[] = ['profile.read', 'wellbeing.read'];
+export const DYNAMIC_CLIENT_SCOPES: readonly DeveloperScope[] = ALLOWED_SCOPES;
 const MAX_REDIRECTS = 5;
 const MAX_DYNAMIC_CLIENTS = 500;
 const WINDOW_MS = 60 * 60 * 1000;
@@ -58,10 +59,13 @@ export async function registerPublicClient(metadata: Record<string, unknown>, so
     throw new RegistrationError('invalid_client_metadata', 'grant_types no admitido.');
   }
   const requested = typeof metadata.scope === 'string' && metadata.scope.trim() ? metadata.scope.trim().split(/\s+/) : ['profile.read'];
-  const scopes = requested.filter(scope => scope !== 'openid') as DeveloperScope[];
-  if (!scopes.every(scope => ALLOWED_SCOPES.includes(scope))) {
-    throw new RegistrationError('invalid_client_metadata', `Scopes permitidos: ${ALLOWED_SCOPES.join(' ')}.`);
+  const named = requested.filter(scope => scope !== 'openid');
+  if (!named.every(scope => isDeveloperScope(scope))) {
+    throw new RegistrationError('invalid_client_metadata', `Scopes desconocidos. Permitidos: ${ALLOWED_SCOPES.join(' ')}.`);
   }
+  // RFC 7591 lets the server replace requested metadata: hosts such as Codex ask for every scope the server advertises,
+  // so known scopes a public client may not hold are dropped (never granted) instead of rejecting the registration.
+  const scopes = (named as DeveloperScope[]).filter(scope => ALLOWED_SCOPES.includes(scope));
   const name = typeof metadata.client_name === 'string' ? metadata.client_name.trim().slice(0, 100) : '';
   const existing = (await applications.findByOrganization(DYNAMIC_OWNER)).length;
   if (existing >= MAX_DYNAMIC_CLIENTS) throw new RegistrationError('unavailable', 'Registro no disponible por el momento.', 503);

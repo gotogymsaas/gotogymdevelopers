@@ -30,8 +30,23 @@ describe('registro dinámico (RFC 7591) y metadatos', () => {
     expect((await bad({ redirect_uris: ['http://evil.example/cb'] })).body.error).toBe('invalid_redirect_uri');
     expect((await bad({ redirect_uris: ['https://x.example/cb#frag'] })).status).toBe(400);
     expect((await bad({ token_endpoint_auth_method: 'client_secret_post' })).body.error).toBe('invalid_client_metadata');
-    expect((await bad({ scope: 'profile.read analytics.read' })).body.error).toBe('invalid_client_metadata');
+    expect((await bad({ scope: 'profile.read inventado.read' })).body.error).toBe('invalid_client_metadata');
     expect((await request(app).post('/oauth/register').send({})).status).toBe(400);
+  });
+
+  it('un host que pide todos los scopes anunciados (Codex) se registra con solo los que puede tener', async () => {
+    const res = await request(app).post('/oauth/register').send({ ...registration, scope: 'openid profile.read wellbeing.read metrics.read analytics.read organization.read devices.read documents.read' });
+    expect(res.status).toBe(201);
+    expect(res.body.scope).toBe('profile.read wellbeing.read');
+    const only = await request(app).post('/oauth/register').send({ ...registration, scope: 'analytics.read' });
+    expect(only.status).toBe(201);
+    expect(only.body.scope).toBe('profile.read');
+  });
+
+  it('el recurso protegido solo anuncia los scopes que un cliente dinámico puede obtener', async () => {
+    const res = await request(app).get('/.well-known/oauth-protected-resource');
+    expect(res.body.scopes_supported).toEqual(expect.arrayContaining(['profile.read', 'wellbeing.read']));
+    expect(res.body.scopes_supported).not.toContain('analytics.read');
   });
 
   it('acepta loopback para clientes locales y limita el ritmo de registros', async () => {

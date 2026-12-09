@@ -24,7 +24,7 @@ describe('MCP server', () => {
 
   it('publica metadatos de recurso protegido', async () => {
     const res = await request(app).get('/.well-known/oauth-protected-resource');
-    expect(res.body.scopes_supported).toEqual(expect.arrayContaining(['profile.read', 'wellbeing.read', 'analytics.read']));
+    expect(res.body.scopes_supported).toEqual(['profile.read', 'wellbeing.read']);
     expect(res.body.resource).toMatch(/\/mcp$/);
   });
 
