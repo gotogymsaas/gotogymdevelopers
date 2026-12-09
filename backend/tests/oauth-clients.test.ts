@@ -130,3 +130,32 @@ describe('flujo completo: registro, consentimiento, token y MCP', () => {
     expect(res.status).toBe(400);
   });
 });
+
+describe('host que pide todos los scopes anunciados (Codex)', () => {
+  it('se autoriza con los scopes que el cliente tiene y el token los refleja', async () => {
+    const verifier = 'w'.repeat(64);
+    const challenge = require('crypto').createHash('sha256').update(verifier).digest('base64url');
+    const redirect = 'http://127.0.0.1:50934/callback/abc';
+    const all = 'openid profile.read wellbeing.read metrics.read analytics.read organization.read devices.read documents.read';
+    const client = (await request(app).post('/oauth/register').send({ client_name: 'Codex', redirect_uris: [redirect], scope: all })).body;
+    expect(client.scope).toBe('profile.read wellbeing.read');
+    const session = issueIdentitySession(personalUser('22222222-3333-4444-8555-666666666666', 'ana@empresa.co'));
+    const bearer = { Authorization: `Bearer ${session.token}` };
+    const query = new URLSearchParams({ client_id: client.client_id, redirect_uri: redirect, scope: all, code_challenge: challenge, code_challenge_method: 'S256', state: 'st' });
+    const first = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+    expect(first.status).toBe(200);
+    expect(first.body.data.consentRequired).toBe(true);
+    await request(app).post(`/api/v1/consents/${first.body.data.consentId}/authorize`).set(bearer).send({});
+    const second = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+    const code = new URL(second.body.data.redirectUrl).searchParams.get('code');
+    const tokens = await request(app).post('/oauth/token').send({ grant_type: 'authorization_code', client_id: client.client_id, code, redirect_uri: redirect, code_verifier: verifier });
+    expect(tokens.status).toBe(200);
+    expect(tokens.body.scope).toBe('profile.read wellbeing.read');
+  });
+
+  it('una aplicación registrada que pide scopes de más sigue siendo rechazada', async () => {
+    const session = issueIdentitySession(personalUser('33333333-4444-4555-8666-777777777777', 'ana@empresa.co'));
+    const res = await request(app).get(`/oauth/authorize?${new URLSearchParams({ client_id: 'gtg_org_gym_001_portal', redirect_uri: 'https://client.example/callback', scope: 'documents.read', code_challenge: 'c'.repeat(43), code_challenge_method: 'S256' })}`).set('Authorization', `Bearer ${session.token}`);
+    expect(res.status).toBeGreaterThanOrEqual(400);
+  });
+});
