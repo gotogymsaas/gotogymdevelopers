@@ -77,6 +77,19 @@ const normalizeScopes = (scope: unknown, role = 'integrator' as AuthUser['role']
   return validation.normalizedScopes;
 };
 
+/**
+ * MCP hosts (Codex, ChatGPT) ask for every scope the server advertises. For a dynamically registered public client the
+ * request is narrowed to the scopes it holds, so the person consents to exactly those and the token carries them.
+ * Registered applications keep strict validation: asking for more than they hold is still an error.
+ */
+const clampForDynamicClient = async (clientId: string, scope: string): Promise<string> => {
+  const application = await applicationRepo.findByClientId(clientId);
+  if (!application || application.ownerOrganizationId !== 'dynamic-clients') return scope;
+  const allowed = expandDeveloperScopes(application.authorizedScopes);
+  const kept = scope.split(' ').filter(Boolean).filter(item => (allowed as string[]).includes(item));
+  return (kept.length > 0 ? kept : ['profile.read']).join(' ');
+};
+
 const assertClientScopes = async (clientId: string, scopes: DeveloperScope[]) => {
   const application = await applicationRepo.findByClientId(clientId);
   if (!application || application.status !== 'active') {
@@ -311,7 +324,7 @@ export async function createAuthorizationCode(input: {
     throw badRequest('Only S256 PKCE is supported');
   }
 
-  const requestedScopes = normalizeScopes(input.scope.replace(/\bopenid\b/g, '').trim(), input.actor.role);
+  const requestedScopes = normalizeScopes(await clampForDynamicClient(input.clientId, input.scope.replace(/\bopenid\b/g, '').trim()), input.actor.role);
   await assertClientScopes(input.clientId, requestedScopes);
   await assertRedirectUri(input.clientId, input.redirectUri);
   const consentDecision = await ensureAuthorizedConsent({
