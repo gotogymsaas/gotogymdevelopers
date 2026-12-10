@@ -251,7 +251,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
         {isAdmin && adminModules.length > 0 && (
           <>
-            <span className="gtg-nav-section-label" style={{ marginTop: 8 }}>Administracion</span>
+            <span className="gtg-nav-section-label" style={{ marginTop: 8 }}>Administración</span>
 
             {adminModules.map(module => (
               <button

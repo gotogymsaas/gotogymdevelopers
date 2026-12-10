@@ -1,0 +1,9 @@
+/* Páginas públicas (inicio y documentación): contraste y áreas táctiles (WCAG 2.2: 1.4.3 contraste, 2.5.8 tamaño de objetivo) */
+.gtg-home .gtg-home-primary-action { color: #04100f; }
+.gtg-home .gtg-home-secondary-action { color: #f3d986; }
+.gtg-docs-nav ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.gtg-docs-nav a, .gtg-docs-back { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 6px; margin-left: -6px; border-radius: 6px; text-underline-offset: 3px; }
+.gtg-docs-nav a { color: #e3c269; }
+.gtg-docs-back { color: #00d6cb; }
+.gtg-docs-nav a:hover, .gtg-docs-back:hover { background: rgba(255, 255, 255, .06); }
+.gtg-docs-nav a:focus-visible, .gtg-docs-back:focus-visible { outline: 2px solid #00d6cb; outline-offset: 2px; }

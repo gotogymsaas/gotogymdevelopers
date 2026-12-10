@@ -5,9 +5,9 @@ import { APPLICATION_SCOPE_OPTIONS, useApplications } from '../../hooks/useAppli
 const scopeLabels: Record<ApplicationScope, string> = {
   'profile.read': 'Perfil',
   'wellbeing.read': 'Bienestar',
-  'metrics.read': 'Metricas',
-  'analytics.read': 'Analitica',
-  'organization.read': 'Organizacion',
+  'metrics.read': 'Métricas',
+  'analytics.read': 'Analítica',
+  'organization.read': 'Organización',
   'devices.read': 'Dispositivos',
   'documents.read': 'Documentos',
 };
@@ -41,7 +41,7 @@ const ApplicationRow: React.FC<ApplicationRowProps> = ({
             {application.status === 'active' ? 'Activa' : 'Desactivada'}
           </span>
         </div>
-        <p>{application.description || 'Sin descripcion'}</p>
+        <p>{application.description || 'Sin descripción'}</p>
       </div>
       <div className="gtg-application-client">
         <span>Client ID</span>
@@ -103,7 +103,7 @@ export const ApplicationsSection: React.FC = () => {
     <section className="gtg-applications-section">
       <div className="gtg-section-header gtg-applications-header">
         <div>
-          <p className="gtg-section-kicker">Empresa y Administracion</p>
+          <p className="gtg-section-kicker">Empresa y Administración</p>
           <h2 className="gtg-section-title">Mis Aplicaciones</h2>
           <p className="gtg-section-desc">
             Administra credenciales OAuth, scopes autorizados y ciclo de vida de aplicaciones conectadas.
@@ -118,7 +118,7 @@ export const ApplicationsSection: React.FC = () => {
       <div className="gtg-applications-layout">
         <div className="gtg-application-form">
           <div className="gtg-application-form-head">
-            <h3>{editingId ? 'Editar aplicacion' : 'Crear aplicacion'}</h3>
+            <h3>{editingId ? 'Editar aplicación' : 'Crear aplicación'}</h3>
             {editingId && (
               <button className="gtg-table-action-btn" onClick={resetForm}>
                 Nueva
@@ -137,12 +137,12 @@ export const ApplicationsSection: React.FC = () => {
           </label>
 
           <label className="gtg-field">
-            <span>Descripcion</span>
+            <span>Descripción</span>
             <textarea
               value={form.description}
               maxLength={240}
               onChange={event => setForm(current => ({ ...current, description: event.target.value }))}
-              placeholder="Uso interno, integracion de partner o panel corporativo"
+              placeholder="Uso interno, integración de partner o panel corporativo"
             />
           </label>
 
@@ -183,7 +183,7 @@ export const ApplicationsSection: React.FC = () => {
             disabled={saving || form.name.trim().length < 3 || form.authorizedScopes.length === 0}
             onClick={save}
           >
-            {saving ? 'Guardando...' : editingId ? 'Guardar cambios' : 'Crear aplicacion'}
+            {saving ? 'Guardando...' : editingId ? 'Guardar cambios' : 'Crear aplicación'}
           </button>
         </div>
 

@@ -10,15 +10,15 @@ interface AppGoToGymCardsSectionProps {
 
 export const appGoToGymQuestions = [
   { id: 's_steps', label: 'Nivel de actividad fisica (Pasos)' },
-  { id: 's_sleep', label: 'Horas de sueno promedio' },
+  { id: 's_sleep', label: 'Horas de sueño promedio' },
   { id: 's_stress_inv', label: 'Manejo del estres (10 = Excelente, 1 = Pesimo)' },
   { id: 's_intensity', label: 'Intensidad de entrenamientos' },
   { id: 's_emotional', label: 'Estabilidad emocional' },
   { id: 's_social', label: 'Vida social y conexiones' },
-  { id: 's_hrv', label: 'Variabilidad cardiaca (Sensacion de recuperacion)' },
-  { id: 's_bio_age', label: 'Edad Biologica (Percepcion de vitalidad)' },
-  { id: 's_sleep_quality', label: 'Calidad del sueno' },
-  { id: 's_circadian', label: 'Sincronizacion ritmo circadiano (Rutina)' },
+  { id: 's_hrv', label: 'Variabilidad cardiaca (Sensación de recuperación)' },
+  { id: 's_bio_age', label: 'Edad Biológica (Percepción de vitalidad)' },
+  { id: 's_sleep_quality', label: 'Calidad del sueño' },
+  { id: 's_circadian', label: 'Sincronización ritmo circadiano (Rutina)' },
 ] as const;
 
 type AppGoToGymQuestionId = typeof appGoToGymQuestions[number]['id'];
@@ -140,7 +140,7 @@ export const extractAppGoToGymUpdatedAt = (data: CoachContextResponse | null): s
 
 const formatUpdatedAt = (value: string | null): string => {
   if (!value) {
-    return 'Actualizacion sin fecha';
+    return 'Actualización sin fecha';
   }
 
   const date = new Date(value);
@@ -171,7 +171,7 @@ export const AppGoToGymCardsSection: React.FC<AppGoToGymCardsSectionProps> = ({
       </div>
 
       {loading && (
-        <div className="gtg-app-gym-status">Cargando informacion de APP GOTO GYM...</div>
+        <div className="gtg-app-gym-status">Cargando información de APP GOTO GYM...</div>
       )}
 
       {!loading && forbidden && (

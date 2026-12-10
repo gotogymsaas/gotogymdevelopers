@@ -63,8 +63,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         <button
           className="gtg-header-toggle"
           onClick={onToggleSidebar}
-          title={sidebarCollapsed ? 'Expandir menu' : 'Colapsar menu'}
-          aria-label={sidebarCollapsed ? 'Expandir menu lateral' : 'Colapsar menu lateral'}
+          title={sidebarCollapsed ? 'Expandir menú' : 'Colapsar menú'}
+          aria-label={sidebarCollapsed ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
         >
           <MenuIcon collapsed={sidebarCollapsed} />
         </button>

@@ -38,7 +38,7 @@ export function useCoachContext(
         setForbidden(true);
         setError('Acceso prohibido. Revisa tu token o permisos.');
       } else if (err instanceof Error && err.message === 'Unauthorized') {
-        setError('Tu sesion no tiene un JWT valido. Cierra sesion e ingresa con credenciales reales de GoToGym.');
+        setError('Tu sesión no tiene un JWT valido. Cierra sesión e ingresa con credenciales reales de GoToGym.');
       } else {
         setError('No se pudo cargar el contexto de bienestar desde el backend.');
       }

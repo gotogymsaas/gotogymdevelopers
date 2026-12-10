@@ -125,13 +125,13 @@ export const BusinessWellbeingSection: React.FC = () => {
 
   const executiveMetrics = useMemo<ExecutiveMetric[]>(() => [
     {
-      label: 'Indice corporativo',
+      label: 'Índice corporativo',
       value: formatScore(globalWellbeing.wellbeing_index_0_100, '%'),
       detail: `${formatScore(globalWellbeing.samples)} muestras`,
       tone: 'teal',
     },
     {
-      label: 'Activacion',
+      label: 'Activación',
       value: formatPercent(globalWellbeing.activation_rate_pct ?? impact.activation_rate_pct),
       detail: `${toText(globalWellbeing.scope, 'programa activo')}`,
       tone: 'gold',
@@ -139,13 +139,13 @@ export const BusinessWellbeingSection: React.FC = () => {
     {
       label: 'Recurrencia',
       value: formatPercent(globalWellbeing.recurrent_rate_pct ?? impact.engagement_rate_pct),
-      detail: `${days} dias analizados`,
+      detail: `${days} días analizados`,
       tone: 'violet',
     },
     {
       label: 'Pausas completadas',
       value: formatScore(kpis.month_done_total),
-      detail: `${formatScore(kpis.completed_pauses_7d_total)} en 7 dias`,
+      detail: `${formatScore(kpis.completed_pauses_7d_total)} en 7 días`,
       tone: 'green',
     },
   ], [days, globalWellbeing, impact, kpis]);
@@ -163,16 +163,16 @@ export const BusinessWellbeingSection: React.FC = () => {
           <span className="gtg-business-kicker">Bienestar corporativo</span>
           <h1>{toText(workspace.organization_name, 'Panel empresarial GoToGym')}</h1>
           <p>
-            Lectura ejecutiva agregada para tomar decisiones de activacion, pausas activas,
+            Lectura ejecutiva agregada para tomar decisiones de activación, pausas activas,
             recurrencia y salud organizacional sin exponer datos personales de empleados.
           </p>
           <div className="gtg-business-controls">
             <label htmlFor="business-days">Ventana</label>
             <select id="business-days" value={days} onChange={handleDaysChange}>
-              <option value={7}>7 dias</option>
-              <option value={30}>30 dias</option>
-              <option value={90}>90 dias</option>
-              <option value={180}>180 dias</option>
+              <option value={7}>7 días</option>
+              <option value={30}>30 días</option>
+              <option value={90}>90 días</option>
+              <option value={180}>180 días</option>
             </select>
             <button type="button" onClick={() => reload()} disabled={loading}>
               {loading ? 'Actualizando...' : 'Actualizar'}
@@ -185,7 +185,7 @@ export const BusinessWellbeingSection: React.FC = () => {
           <strong>{toText(data?.contract, 'wellbeing_corporativo_business_v1')}</strong>
           <p>Generado: {formatDate(data?.generated_at)}</p>
           <div>
-            <small>Politica</small>
+            <small>Política</small>
             <b>{sharingPolicy.cohort_protected ? 'Cohorte protegida' : 'Detalle agregado habilitado'}</b>
           </div>
         </aside>
@@ -215,7 +215,7 @@ export const BusinessWellbeingSection: React.FC = () => {
             <article className="gtg-business-panel gtg-business-program">
               <div className="gtg-business-panel-head">
                 <span>Estado del programa</span>
-                <strong>{toText(analysis.status_program, 'En observacion')}</strong>
+                <strong>{toText(analysis.status_program, 'En observación')}</strong>
               </div>
               <p>{toText(analysis.analysis_summary, 'No hay resumen ejecutivo disponible.')}</p>
               <div className="gtg-business-impact-grid">
@@ -241,7 +241,7 @@ export const BusinessWellbeingSection: React.FC = () => {
                   <b>{formatPercent(kpis.avg_legal_event_completeness_pct)}</b>
                 </div>
                 <div>
-                  <span>Duracion en rango</span>
+                  <span>Duración en rango</span>
                   <b>{formatPercent(kpis.avg_month_duration_in_range_pct)}</b>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export const BusinessWellbeingSection: React.FC = () => {
                 <strong>{formatPercent(ifAggregate.coverage_pct)}</strong>
               </div>
               {ifAggregate.cohort_protected ? (
-                <p>{toText(ifAggregate.message, 'Detalle oculto por proteccion de cohorte minima.')}</p>
+                <p>{toText(ifAggregate.message, 'Detalle oculto por protección de cohorte mínima.')}</p>
               ) : (
                 <div className="gtg-business-dimension-grid">
                   {dimensions.map((dimension, index) => (

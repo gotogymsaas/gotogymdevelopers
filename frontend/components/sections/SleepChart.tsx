@@ -9,8 +9,8 @@ interface SleepChartProps {
 
 export const SleepChart: React.FC<SleepChartProps> = ({ data }) => {
   const legendItems = [
-    { color: '#60a5fa', label: 'Sueno ligero' },
-    { color: '#2563eb', label: 'Sueno profundo' },
+    { color: '#60a5fa', label: 'Sueño ligero' },
+    { color: '#2563eb', label: 'Sueño profundo' },
     { color: '#8b5cf6', label: 'REM' },
   ];
 
@@ -40,7 +40,7 @@ export const SleepChart: React.FC<SleepChartProps> = ({ data }) => {
                 fontSize: 12,
                 boxShadow: '0 6px 18px rgba(15, 23, 42, 0.12)',
               }}
-              formatter={(value: number) => [`${value.toFixed(1)} h`, 'Duracion']}
+              formatter={(value: number) => [`${value.toFixed(1)} h`, 'Duración']}
             />
           </PieChart>
         </ResponsiveContainer>

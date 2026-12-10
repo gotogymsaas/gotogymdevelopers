@@ -71,11 +71,11 @@ const BLOCKS: DocBlock[] = [
 const DocsPage: React.FC = () => (
   <div style={{ background: '#070d0d', minHeight: '100vh' }}>
   <main style={{ maxWidth: '860px', margin: '0 auto', padding: '40px 20px', color: '#f1f1f1' }}>
-    <p><Link to="/" style={{ color: '#00d6cb' }}>← GoToGym Developers</Link></p>
+    <p><Link to="/" className="gtg-docs-back">← GoToGym Developers</Link></p>
     <h1>Documentación</h1>
     <p style={{ color: '#b8b8b8' }}>Pública: no necesitas iniciar sesión para consultarla.</p>
-    <nav aria-label="Contenido">
-      <ul>{BLOCKS.map(block => <li key={block.id}><a href={`#${block.id}`} style={{ color: '#e3c269' }}>{block.title}</a></li>)}</ul>
+    <nav aria-label="Contenido" className="gtg-docs-nav">
+      <ul>{BLOCKS.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>
     </nav>
     {BLOCKS.map(block => (
       <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`}>

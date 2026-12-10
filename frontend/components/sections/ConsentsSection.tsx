@@ -19,16 +19,16 @@ const actionLabels: Record<ConsentAuditAction, string> = {
 const scopeLabels: Record<string, string> = {
   'profile.read': 'Perfil',
   'wellbeing.read': 'Bienestar',
-  'metrics.read': 'Metricas',
-  'analytics.read': 'Analitica',
-  'organization.read': 'Organizacion',
+  'metrics.read': 'Métricas',
+  'analytics.read': 'Analítica',
+  'organization.read': 'Organización',
   'devices.read': 'Dispositivos',
   'documents.read': 'Documentos',
 };
 
 const formatDate = (value?: string) => {
   if (!value) {
-    return 'Sin autorizacion';
+    return 'Sin autorización';
   }
 
   return new Date(value).toLocaleDateString('es-CO', {
@@ -125,7 +125,7 @@ export const ConsentsSection: React.FC = () => {
           <p className="gtg-section-kicker">Privacidad y terceros</p>
           <h2 className="gtg-section-title">Consentimientos</h2>
           <p className="gtg-section-desc">
-            Revisa que integraciones pueden acceder a tus datos y controla cada autorizacion.
+            Revisa que integraciones pueden acceder a tus datos y controla cada autorización.
           </p>
         </div>
         <div className="gtg-consent-summary">
@@ -157,7 +157,7 @@ export const ConsentsSection: React.FC = () => {
         <aside className="gtg-consent-history-panel">
           <div className="gtg-consent-history-head">
             <span>Historial</span>
-            <strong>{selectedHistory?.integrationName ?? 'Selecciona una integracion'}</strong>
+            <strong>{selectedHistory?.integrationName ?? 'Selecciona una integración'}</strong>
           </div>
 
           {!selectedHistory && (
