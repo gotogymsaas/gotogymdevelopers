@@ -93,3 +93,30 @@ describe('menú en teléfonos', () => {
     expect(screen.getByRole('button', { name: /menú lateral/i })).toHaveAttribute('aria-expanded', 'true');
   });
 });
+
+describe('una cuenta de empresa también tiene su espacio personal', () => {
+  const base = { active: 'dashboard' as const, onNavigate: jest.fn(), isCollapsed: false, onToggle: jest.fn(), adminModules: [], roleLabel: 'Cuenta de empresa' };
+
+  it('con rol de empresa ofrece el selector y abre en el espacio empresarial', () => {
+    const onChange = jest.fn();
+    render(<AppSidebar {...base} role="gym" hasBusinessAccess canSwitchSpaces workspace="business" onWorkspaceChange={onChange} />);
+    expect(screen.getByRole('group', { name: 'Espacio de trabajo' })).toBeInTheDocument();
+    expect(screen.getByText('Mi organización')).toBeInTheDocument();
+    screen.getByRole('button', { name: 'Personal' }).click();
+    expect(onChange).toHaveBeenCalledWith('personal');
+  });
+
+  it('en el espacio personal la misma cuenta ve el menú de una persona', () => {
+    // La consola entrega el rol efectivo "user" cuando una cuenta de empresa elige su espacio personal.
+    render(<AppSidebar {...base} role="user" hasBusinessAccess canSwitchSpaces workspace="personal" onWorkspaceChange={jest.fn()} />);
+    expect(screen.getByText('Mis dispositivos')).toBeInTheDocument();
+    expect(screen.queryByText('Mi organización')).toBeNull();
+    expect(screen.queryByText('Integraciones y API')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Personal' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('un administrador de plataforma no recibe el selector', () => {
+    render(<AppSidebar {...base} role="admin" />);
+    expect(screen.queryByRole('group', { name: 'Espacio de trabajo' })).toBeNull();
+  });
+});

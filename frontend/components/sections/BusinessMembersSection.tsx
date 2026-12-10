@@ -1,3 +1,4 @@
+import { RetryNotice } from '../RetryNotice';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useCorporateWellbeing } from '../../hooks/useCorporateWellbeing';
 import { getBusinessMembers, type BusinessMembersResult, type MemberStatus } from '../../src/services/businessMembersService';
@@ -26,14 +27,17 @@ export const BusinessMembersSection: React.FC = () => {
   const [membersError, setMembersError] = useState('');
   const { data, loading } = useCorporateWellbeing({ days: 30 });
 
+  const [membersReload, setMembersReload] = useState(0);
   useEffect(() => {
     let active = true;
+    setMembersLoading(true);
+    setMembersError('');
     getBusinessMembers()
       .then(value => { if (active) setResult(value); })
       .catch(() => { if (active) setMembersError('No se pudo consultar el equipo de tu empresa. Verifica que tu cuenta sea operadora de una organización.'); })
       .finally(() => { if (active) setMembersLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [membersReload]);
 
   const workspace = data?.workspace ?? {};
   const sharingPolicy = data?.sharing_policy ?? {};
@@ -80,7 +84,7 @@ export const BusinessMembersSection: React.FC = () => {
         </aside>
       </div>
 
-      {membersError && <div className="gtg-business-state is-error" role="alert">{membersError}</div>}
+      {membersError && <RetryNotice message={membersError} onRetry={() => setMembersReload(key => key + 1)} busy={membersLoading} className="gtg-business-state" />}
 
       <div className="gtg-business-members-metrics">
         <article className="gtg-business-metric teal">

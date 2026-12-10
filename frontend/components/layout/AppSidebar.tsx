@@ -34,6 +34,8 @@ interface AppSidebarProps {
   roleLabel: string;
   role: UserRole;
   hasBusinessAccess?: boolean;
+  /** Accounts with both spaces (a person with a company, or a company account) can switch between them. */
+  canSwitchSpaces?: boolean;
   userName?: string | undefined;
   workspace?: Workspace;
   onWorkspaceChange?: ((workspace: Workspace) => void) | undefined;
@@ -188,6 +190,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   roleLabel,
   role,
   hasBusinessAccess = false,
+  canSwitchSpaces,
   userName,
   workspace = 'personal',
   onWorkspaceChange,
@@ -216,7 +219,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         </div>
       </div>
 
-      {hasBusinessAccess && isUser && onWorkspaceChange && !isCollapsed && (
+      {(canSwitchSpaces ?? (hasBusinessAccess && isUser)) && onWorkspaceChange && !isCollapsed && (
         <div role="group" aria-label="Espacio de trabajo" className="gtg-workspace-switch">
           {(['personal', 'business'] as Workspace[]).map(option => (
             <button

@@ -1,3 +1,4 @@
+import { RetryNotice } from '../RetryNotice';
 import React from 'react';
 import type { ApplicationScope, DeveloperApplication } from '../../types/types';
 import { APPLICATION_SCOPE_OPTIONS, useApplications } from '../../hooks/useApplications';
@@ -86,6 +87,7 @@ export const ApplicationsSection: React.FC = () => {
     applications,
     editingId,
     error,
+    reload,
     form,
     latestSecret,
     loading,
@@ -176,7 +178,7 @@ export const ApplicationsSection: React.FC = () => {
             </div>
           )}
 
-          {error && <p className="gtg-form-error">{error}</p>}
+          {error && <RetryNotice message={error} onRetry={reload} busy={loading} />}
 
           <button
             className="gtg-btn gtg-btn-primary"

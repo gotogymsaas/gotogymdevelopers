@@ -80,6 +80,7 @@ export function useConsents() {
     historyLoadingId,
     loadHistory,
     loading,
+    reload: load,
     reject,
     revoke,
     savingId,
