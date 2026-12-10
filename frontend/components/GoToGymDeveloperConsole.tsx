@@ -72,6 +72,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     return role === 'gym' ? 'business' : 'personal';
   });
   const changeWorkspace = (next: Workspace) => {
+    setMobileNavOpen(false);
     setWorkspaceState(next);
     window.sessionStorage.setItem('gtg_workspace', next);
     navigate('/dashboard');
