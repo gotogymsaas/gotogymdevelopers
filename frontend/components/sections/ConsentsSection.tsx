@@ -1,5 +1,6 @@
 import React from 'react';
 import { useConsents } from '../../hooks/useConsents';
+import { RetryNotice } from '../RetryNotice';
 import type { ConsentAuditAction, ConsentStatus, IntegrationConsent } from '../../types/types';
 
 const statusLabels: Record<ConsentStatus, string> = {
@@ -109,6 +110,7 @@ export const ConsentsSection: React.FC = () => {
     consents,
     counts,
     error,
+    reload,
     historyLoadingId,
     loadHistory,
     loading,
@@ -135,7 +137,7 @@ export const ConsentsSection: React.FC = () => {
         </div>
       </div>
 
-      {error && <p className="gtg-form-error">{error}</p>}
+      {error && <RetryNotice message={error} onRetry={reload} busy={loading} />}
 
       <div className="gtg-consents-layout">
         <div className="gtg-consents-grid">

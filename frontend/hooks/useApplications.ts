@@ -38,9 +38,13 @@ export function useApplications() {
   const [error, setError] = useState<string | null>(null);
   const [latestSecret, setLatestSecret] = useState<string | null>(null);
 
+  const [reloadKey, setReloadKey] = useState(0);
+  const reload = () => setReloadKey(key => key + 1);
+
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    setError(null);
     listApplications()
       .then(data => {
         if (mounted) {
@@ -62,7 +66,7 @@ export function useApplications() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   const activeCount = useMemo(
     () => applications.filter(application => application.status === 'active').length,
@@ -140,6 +144,7 @@ export function useApplications() {
     applications,
     editingId,
     error,
+    reload,
     form,
     latestSecret,
     loading,

@@ -7,3 +7,10 @@
 .gtg-docs-back { color: #00d6cb; }
 .gtg-docs-nav a:hover, .gtg-docs-back:hover { background: rgba(255, 255, 255, .06); }
 .gtg-docs-nav a:focus-visible, .gtg-docs-back:focus-visible { outline: 2px solid #00d6cb; outline-offset: 2px; }
+
+/* Mensajes de error con acción para recuperarse */
+.gtg-retry { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(239, 68, 68, .35); background: rgba(239, 68, 68, .08); color: #b91c1c; font-size: .9rem; }
+.gtg-retry__button { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.gtg-retry__button:hover:not(:disabled) { background: rgba(185, 28, 28, .1); }
+.gtg-retry__button:disabled { opacity: .6; cursor: progress; }
+.gtg-retry__button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -64,8 +64,22 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileNavOpen]);
-  const isUser = role === 'user';
-  const isGym = role === 'gym';
+  // A company account (role gym) opens in its business space and can also open its personal one (DEV-06, hallazgo 12):
+  // in the personal space it behaves exactly like a person's account.
+  const [workspace, setWorkspaceState] = useState<Workspace>(() => {
+    const stored = typeof window !== 'undefined' ? window.sessionStorage.getItem('gtg_workspace') : null;
+    if (stored === 'business' || stored === 'personal') return stored;
+    return role === 'gym' ? 'business' : 'personal';
+  });
+  const changeWorkspace = (next: Workspace) => {
+    setMobileNavOpen(false);
+    setWorkspaceState(next);
+    window.sessionStorage.setItem('gtg_workspace', next);
+    navigate('/dashboard');
+  };
+  const personalSpace = role === 'gym' && workspace === 'personal';
+  const isUser = role === 'user' || personalSpace;
+  const isGym = role === 'gym' && !personalSpace;
   const roleAccess = getRoleAccess(role);
   const isAdmin = roleAccess.canViewSidebar;
   const showSidebar = isAdmin || isUser || isGym;
@@ -92,15 +106,6 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       )
     ),
   );
-  const [workspace, setWorkspaceState] = useState<Workspace>(() => {
-    const stored = typeof window !== 'undefined' ? window.sessionStorage.getItem('gtg_workspace') : null;
-    return stored === 'business' ? 'business' : 'personal';
-  });
-  const changeWorkspace = (next: Workspace) => {
-    setWorkspaceState(next);
-    window.sessionStorage.setItem('gtg_workspace', next);
-    navigate('/dashboard');
-  };
   const currentSection: Section = isUser
       ? location.pathname === '/smartwatch' || location.pathname === '/cards'
         ? 'smartwatch'
@@ -481,8 +486,9 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           onLogout={isPhone ? onLogout : undefined}
           adminModules={roleAccess.adminModules}
           roleLabel={showSidebar ? EXPERIENCE_COPY[experience].roleLabel : getRoleDisplayName(role)}
-          role={role}
-          hasBusinessAccess={hasBusinessWorkspace}
+          role={personalSpace ? 'user' : role}
+          canSwitchSpaces={role === 'gym' || (role === 'user' && hasBusinessWorkspace)}
+          hasBusinessAccess={hasBusinessWorkspace || role === 'gym'}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
           workspace={workspace}
           onWorkspaceChange={changeWorkspace}
