@@ -3,6 +3,7 @@ import type { Integration } from '../../types/types';
 import { useNotifications } from '../../hooks/useNotifications';
 import { NotificationBell } from '../notifications/NotificationBell';
 import type { Section } from './AppSidebar';
+import { EXPERIENCE_COPY, sectionMetaFor, type Experience } from './experience';
 
 interface AppHeaderProps {
   section: Section;
@@ -16,23 +17,9 @@ interface AppHeaderProps {
   coachVisible?: boolean;
   coachOpen?: boolean;
   onToggleCoach?: (() => void) | undefined;
+  experience?: Experience;
+  organizationName?: string | undefined;
 }
-
-const sectionMeta: Record<Section, { title: string; desc: string }> = {
-  dashboard: { title: 'Inicio', desc: 'Tu espacio de trabajo en GoToGym' },
-  'business-wellbeing': { title: 'Mi organización', desc: 'Panel ejecutivo agregado para empresarios y RRHH' },
-  'business-members': { title: 'Mi organización', desc: 'Tu equipo y el bienestar agregado de tu empresa' },
-  'coach-rrhh': { title: 'Inicio', desc: 'Consulta el bienestar de tu organización con Quantum Coach' },
-  smartwatch: { title: 'Smartwatch', desc: 'Tarjetas de datos de wearables y salud conectada' },
-  'app-gotogym': { title: 'APP GOTO GYM', desc: 'Informacion dinamica del servicio de bienestar del usuario' },
-  cards: { title: 'Cards', desc: 'Resumen de estadisticas clave de la plataforma' },
-  integrations: { title: 'Integraciones', desc: 'Conecta, revisa y configura tus fuentes y aplicaciones' },
-  applications: { title: 'Integraciones', desc: 'Gestiona credenciales, permisos y auditoría de tus aplicaciones' },
-  consents: { title: 'Integraciones', desc: 'Autoriza, rechaza o revoca el acceso de terceros a tu información' },
-  actions: { title: 'Acciones', desc: 'Ejecuta operaciones y gestiona conexiones manualmente' },
-  results: { title: 'Panel de Resultados', desc: 'Visualiza respuestas del sistema y datos sincronizados' },
-  notifications: { title: 'Notificaciones', desc: 'Alertas de integraciones desconectadas y eventos criticos' },
-};
 
 const MenuIcon = ({ collapsed }: { collapsed: boolean }) => (
   collapsed ? (
@@ -63,12 +50,15 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   coachVisible = false,
   coachOpen = false,
   onToggleCoach,
+  experience = 'business',
+  organizationName,
 }) => {
-  const { title, desc } = sectionMeta[section];
+  const { title, desc } = sectionMetaFor(experience, section);
+  const brand = experience === 'business' ? (organizationName || EXPERIENCE_COPY.business.consoleName) : EXPERIENCE_COPY.personal.consoleName;
   const { alerts, count, isOpen, toggle, close } = useNotifications(integrations);
 
   return (
-    <header className="gtg-header">
+    <header className="gtg-header" data-experience={experience}>
       {showSidebarToggle && (
         <button
           className="gtg-header-toggle"
@@ -82,7 +72,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 
       <div className="gtg-header-breadcrumb">
         <div>
-          <span className="gtg-header-brand">GoToGym Developer Console</span>
+          <span className="gtg-header-brand">{brand}</span>
           <span className="gtg-header-sep">/</span>
           <span className="gtg-header-page">{title}</span>
         </div>
@@ -103,8 +93,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             <span className="gtg-coach-toggle__ai" aria-hidden="true">IA</span>
           </button>
         )}
-        <button className="gtg-header-btn" onClick={onLogout} title="Cerrar sesion" aria-label="Cerrar sesion">
-          Cerrar sesion
+        <button className="gtg-header-btn" onClick={onLogout} title="Cerrar sesión" aria-label="Cerrar sesión">
+          Cerrar sesión
         </button>
         <NotificationBell
           count={count}

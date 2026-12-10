@@ -1,0 +1,44 @@
+/* ============================================================
+   Dos experiencias, una consola: Personal (Mi bienestar) y Business.
+   Cada una tiene identidad, vocabulario y navegación propios.
+   Criterios: docs/ux/HEURISTIC_EVALUATION_2026-12.md
+   ============================================================ */
+
+/* ---- Selector de espacio (solo si la cuenta tiene empresa) ---- */
+.gtg-workspace-switch { display: flex; gap: 4px; margin: 4px 14px 12px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.gtg-workspace-switch__option { flex: 1; min-height: 32px; border: 0; border-radius: 999px; background: transparent; color: #aab4c3; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+.gtg-workspace-switch__option:hover { color: #fff; }
+.gtg-workspace-switch__option[aria-pressed="true"] { background: var(--exp-accent-soft, rgba(59, 130, 246, .22)); color: #fff; box-shadow: inset 0 0 0 1px var(--exp-accent, #60a5fa); }
+.gtg-workspace-switch__option:focus-visible, .gtg-nav-item:focus-visible, .gtg-header-btn:focus-visible { outline: 2px solid var(--exp-accent, #60a5fa); outline-offset: 2px; }
+
+/* ---- Personal: oscuro, cálido y tranquilo (turquesa + dorado) ---- */
+.gtg-app[data-experience="personal"] { --exp-accent: #0fbfb0; --exp-accent-soft: rgba(15, 191, 176, .2); --primary: #0fbfb0; --primary-light: #3fe0d2; }
+.gtg-app[data-experience="personal"] .gtg-sidebar { background: linear-gradient(180deg, #071312 0%, #040808 100%); border-right-color: rgba(15, 191, 176, .12); }
+.gtg-app[data-experience="personal"] .gtg-brand-logo { background: linear-gradient(135deg, #0fbfb0 0%, #d4b46a 100%); color: #031312; box-shadow: 0 2px 10px rgba(15, 191, 176, .35); }
+.gtg-app[data-experience="personal"] .gtg-brand-tag { color: #3fe0d2; letter-spacing: .06em; }
+.gtg-app[data-experience="personal"] .gtg-nav-item.active { background: linear-gradient(90deg, rgba(15, 191, 176, .24) 0%, rgba(15, 191, 176, .05) 100%); color: #eafffd; }
+.gtg-app[data-experience="personal"] .gtg-nav-item.active::before { background: linear-gradient(180deg, #3fe0d2, #d4b46a); box-shadow: 0 0 8px rgba(15, 191, 176, .7); }
+.gtg-app[data-experience="personal"] .gtg-nav-item.active .gtg-nav-icon { color: #3fe0d2; }
+.gtg-app[data-experience="personal"] .gtg-sidebar-user-avatar, .gtg-app[data-experience="personal"] .gtg-header-avatar { background: linear-gradient(135deg, #0fbfb0, #d4b46a); color: #031312; }
+
+/* ---- Business: sobrio y profesional (azul marino + dorado) ---- */
+.gtg-app[data-experience="business"] { --exp-accent: #d4b46a; --exp-accent-soft: rgba(212, 180, 106, .18); }
+.gtg-app[data-experience="business"] .gtg-brand-tag { color: #d4b46a; letter-spacing: .08em; }
+.gtg-app[data-experience="business"] .gtg-brand-logo { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); box-shadow: 0 2px 8px rgba(37, 99, 235, .4); }
+.gtg-app[data-experience="business"] .gtg-nav-item.active { background: linear-gradient(90deg, rgba(212, 180, 106, .2) 0%, rgba(212, 180, 106, .04) 100%); color: #fff7e0; }
+.gtg-app[data-experience="business"] .gtg-nav-item.active::before { background: linear-gradient(180deg, #e6cf94, #d4b46a); box-shadow: 0 0 8px rgba(212, 180, 106, .6); }
+.gtg-app[data-experience="business"] .gtg-nav-item.active .gtg-nav-icon { color: #e6cf94; }
+.gtg-header[data-experience="business"] .gtg-header-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; }
+.gtg-header[data-experience="business"] .gtg-header-brand::before { content: 'Empresa'; padding: 2px 8px; border-radius: 999px; background: rgba(212, 180, 106, .18); color: #8a6d1f; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---- El Coach como inicio: encabezado oscuro, sin mezclar claro y oscuro (Nielsen: consistencia) ---- */
+.gtg-main-area:has(.gtg-content--coach) .gtg-header { background: rgba(7, 9, 9, .92); border-bottom-color: rgba(15, 191, 176, .2); box-shadow: none; }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header-brand, .gtg-main-area:has(.gtg-content--coach) .gtg-header-desc, .gtg-main-area:has(.gtg-content--coach) .gtg-header-sep { color: #9fb1ae; }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header-page { color: #f8fafc; }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header-toggle, .gtg-main-area:has(.gtg-content--coach) .gtg-header-btn { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); color: #d9e7e5; }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header[data-experience="business"] .gtg-header-brand { color: #f8fafc; }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header[data-experience="business"] .gtg-header-brand::before { color: #e6cf94; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gtg-workspace-switch__option, .gtg-nav-item { transition: none; }
+}

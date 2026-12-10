@@ -10,8 +10,12 @@ describe('navegación por espacio de trabajo', () => {
     render(<AppSidebar {...baseProps} />);
     expect(screen.queryByRole('group', { name: 'Espacio de trabajo' })).toBeNull();
     expect(screen.queryByText('Mi organización')).toBeNull();
-    expect(screen.getByText('Conexiones y permisos')).toBeInTheDocument();
-    expect(screen.getByText('Documentación')).toBeInTheDocument();
+    expect(screen.getByText('Mis conexiones')).toBeInTheDocument();
+    // Vocabulario de desarrollador fuera de la experiencia personal.
+    expect(screen.queryByText('Documentación')).toBeNull();
+    expect(screen.queryByText('Integraciones y API')).toBeNull();
+    expect(screen.queryByText('Developers')).toBeNull();
+    expect(screen.getByText('Mi bienestar')).toBeInTheDocument();
   });
 
   it('con empresa permite cambiar y muestra el coach en el espacio empresarial', () => {
@@ -22,7 +26,11 @@ describe('navegación por espacio de trabajo', () => {
     expect(onWorkspaceChange).toHaveBeenCalledWith('business');
     rerender(<AppSidebar {...baseProps} hasBusinessAccess workspace="business" onWorkspaceChange={onWorkspaceChange} />);
     expect(screen.getByText('Mi organización')).toBeInTheDocument();
+    expect(screen.getByText('Integraciones y API')).toBeInTheDocument();
+    expect(screen.getByText('Documentación')).toBeInTheDocument();
+    expect(screen.getByText('for Business')).toBeInTheDocument();
     expect(screen.queryByText('Smartwatch')).toBeNull();
+    expect(screen.queryByText('Mis dispositivos')).toBeNull();
     expect(screen.queryByText('Coach RRHH')).toBeNull();
   });
 

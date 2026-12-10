@@ -12,6 +12,8 @@ interface IntegrationsMarketplaceSectionProps {
   notice?: string | null;
   syncingId?: string | null;
   highlightedId?: string | null;
+  /** Personal: only the person's own devices, in plain words. Business: service status, API and integrations. */
+  experience?: 'personal' | 'business';
 }
 
 const providerInitial = (name: string): string =>
@@ -43,7 +45,9 @@ export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSec
   notice = null,
   syncingId,
   highlightedId,
+  experience = 'business',
 }) => {
+  const personal = experience === 'personal';
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const marketplace = useIntegrationsMarketplace({
     integrations,
@@ -62,14 +66,16 @@ export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSec
 
   return (
     <section className="gtg-integrations-marketplace">
-      <ServiceStatusPanel />
+      {!personal && <ServiceStatusPanel />}
       {notice && <p role="alert" className="gtg-smartwatch-error">{notice}</p>}
       <div className="gtg-section-header gtg-integrations-header">
         <div>
-          <p className="gtg-section-kicker">Integraciones</p>
-          <h2 className="gtg-section-title">Marketplace</h2>
+          <p className="gtg-section-kicker">{personal ? 'Mis dispositivos' : 'Integraciones'}</p>
+          <h2 className="gtg-section-title">{personal ? 'Conecta tus apps de salud' : 'Marketplace'}</h2>
           <p className="gtg-section-desc">
-            Catalogo operativo para conectar fuentes de salud, actividad y bienestar con GoToGym Developers.
+            {personal
+              ? 'Conecta tu reloj o tu app de salud para que tu Quantum Coach te conozca mejor. Puedes desconectarlos cuando quieras.'
+              : 'Catálogo operativo para conectar fuentes de salud, actividad y bienestar con GoToGym Developers.'}
           </p>
         </div>
         <div className="gtg-integrations-summary" aria-label="Resumen de integraciones">

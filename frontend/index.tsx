@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/GoToGymDeveloperConsole.css';
 import './styles/coach.css';
+import './styles/experiences.css';
 
 if (typeof window !== 'undefined') {
   window.__APP_ENV__ = import.meta.env as Record<string, string>;
