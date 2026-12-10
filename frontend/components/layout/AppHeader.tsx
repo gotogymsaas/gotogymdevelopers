@@ -19,6 +19,8 @@ interface AppHeaderProps {
   onToggleCoach?: (() => void) | undefined;
   experience?: Experience;
   organizationName?: string | undefined;
+  /** Reflects the phone drawer so the toggle announces its state. */
+  menuExpanded?: boolean | undefined;
 }
 
 const MenuIcon = ({ collapsed }: { collapsed: boolean }) => (
@@ -52,6 +54,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onToggleCoach,
   experience = 'business',
   organizationName,
+  menuExpanded,
 }) => {
   const { title, desc } = sectionMetaFor(experience, section);
   const brand = experience === 'business' ? (organizationName || EXPERIENCE_COPY.business.consoleName) : EXPERIENCE_COPY.personal.consoleName;
@@ -63,6 +66,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         <button
           className="gtg-header-toggle"
           onClick={onToggleSidebar}
+          aria-controls="gtg-sidebar"
+          aria-expanded={menuExpanded}
           title={sidebarCollapsed ? 'Expandir menú' : 'Colapsar menú'}
           aria-label={sidebarCollapsed ? 'Expandir menú lateral' : 'Colapsar menú lateral'}
         >

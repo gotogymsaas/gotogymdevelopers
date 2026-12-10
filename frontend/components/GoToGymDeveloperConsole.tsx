@@ -48,6 +48,22 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   const [activeSection, setActiveSection] = useState<Section>(initialSection);
   const [highlightedIntegrationId, setHighlightedIntegrationId] = useState<string | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Phones (768 px or less): the sidebar becomes a drawer instead of a 62 px rail that does not fit.
+  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 768px)').matches);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const query = window.matchMedia('(max-width: 768px)');
+    const onChange = () => { setIsPhone(query.matches); if (!query.matches) setMobileNavOpen(false); };
+    query.addEventListener?.('change', onChange);
+    return () => query.removeEventListener?.('change', onChange);
+  }, []);
+  useEffect(() => {
+    if (!mobileNavOpen) return undefined;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileNavOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileNavOpen]);
   const isUser = role === 'user';
   const isGym = role === 'gym';
   const roleAccess = getRoleAccess(role);
@@ -174,6 +190,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       .reverse()[0] ?? 'N/A';
 
   const handleSidebarNavigate = (section: Section) => {
+    setMobileNavOpen(false);
     if (isUser) {
       if (section === 'smartwatch') {
         navigate('/smartwatch');
@@ -451,15 +468,17 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
   return (
     <div
-      className={`gtg-app${showSidebar && sidebarCollapsed ? ' sidebar-collapsed' : ''}${!showSidebar ? ' no-sidebar' : ''}`}
+      className={`gtg-app${showSidebar && sidebarCollapsed && !isPhone ? ' sidebar-collapsed' : ''}${!showSidebar ? ' no-sidebar' : ''}${mobileNavOpen ? ' mobile-nav-open' : ''}`}
       data-experience={experience}
     >
       {showSidebar && (
         <AppSidebar
           active={currentSection}
           onNavigate={handleSidebarNavigate}
-          isCollapsed={sidebarCollapsed}
+          isCollapsed={sidebarCollapsed && !isPhone}
           onToggle={() => setSidebarCollapsed(c => !c)}
+          mobileOpen={mobileNavOpen}
+          onLogout={isPhone ? onLogout : undefined}
           adminModules={roleAccess.adminModules}
           roleLabel={showSidebar ? EXPERIENCE_COPY[experience].roleLabel : getRoleDisplayName(role)}
           role={role}
@@ -469,13 +488,15 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           onWorkspaceChange={changeWorkspace}
         />
       )}
+      {mobileNavOpen && <div className="gtg-nav-backdrop" role="presentation" onClick={() => setMobileNavOpen(false)} />}
       <div className={`gtg-main-area${isBrandedSection ? ' gtg-main-area-dashboard-home' : ''}`}>
         <AppHeader
           section={currentSection}
           integrations={integrations}
           onNavigateToIntegration={handleNavigateToIntegration}
-          onToggleSidebar={() => setSidebarCollapsed(c => !c)}
+          onToggleSidebar={() => (isPhone ? setMobileNavOpen(open => !open) : setSidebarCollapsed(c => !c))}
           sidebarCollapsed={sidebarCollapsed}
+          menuExpanded={isPhone ? mobileNavOpen : undefined}
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
