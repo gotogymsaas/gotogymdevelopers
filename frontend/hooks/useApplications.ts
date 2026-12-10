@@ -116,7 +116,7 @@ export function useApplications() {
       setLatestSecret(clientSecret);
       setEditingId(publicApplication.id);
     } catch {
-      setError('No se pudo guardar la aplicacion. Revisa nombre y scopes.');
+      setError('No se pudo guardar la aplicación. Revisa nombre y scopes.');
     } finally {
       setSaving(false);
     }

@@ -37,6 +37,9 @@ interface AppSidebarProps {
   userName?: string | undefined;
   workspace?: Workspace;
   onWorkspaceChange?: ((workspace: Workspace) => void) | undefined;
+  /** Phones: the sidebar is an off-canvas drawer opened from the header. */
+  mobileOpen?: boolean;
+  onLogout?: (() => void) | undefined;
 }
 
 /* ── Inline SVG icons ─────────────────────────────────────────── */
@@ -188,6 +191,8 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   userName,
   workspace = 'personal',
   onWorkspaceChange,
+  mobileOpen = false,
+  onLogout,
 }) => {
   const isUser = role === 'user';
   const isGym = role === 'gym';
@@ -201,7 +206,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   const visibleAdminTools = isAdmin ? adminToolsNav : [];
 
   return (
-    <aside className={`gtg-sidebar${isCollapsed ? ' is-collapsed' : ''}`} data-experience={experience}>
+    <aside id="gtg-sidebar" className={`gtg-sidebar${isCollapsed ? ' is-collapsed' : ''}${mobileOpen ? ' is-mobile-open' : ''}`} data-experience={experience} aria-label="Menú principal">
       {/* ── Brand ── */}
       <div className="gtg-sidebar-brand">
         <div className="gtg-brand-logo">G</div>
@@ -251,7 +256,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
         {isAdmin && adminModules.length > 0 && (
           <>
-            <span className="gtg-nav-section-label" style={{ marginTop: 8 }}>Administracion</span>
+            <span className="gtg-nav-section-label" style={{ marginTop: 8 }}>Administración</span>
 
             {adminModules.map(module => (
               <button
@@ -279,6 +284,9 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             <span className="gtg-env-dot" />
             <span className="gtg-env-text">Producción</span>
           </div>
+        )}
+        {onLogout && (
+          <button type="button" className="gtg-sidebar-logout" onClick={onLogout}>Cerrar sesión</button>
         )}
         <div className="gtg-sidebar-user">
           <div className="gtg-sidebar-user-avatar">{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>

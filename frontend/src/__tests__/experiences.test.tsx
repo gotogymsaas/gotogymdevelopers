@@ -70,3 +70,26 @@ describe('Mis conexiones (personal) sin jerga de desarrollador', () => {
     expect(screen.getByText('Estado de los servicios')).toBeInTheDocument();
   });
 });
+
+describe('menú en teléfonos', () => {
+  const base = { active: 'dashboard' as const, onNavigate: jest.fn(), isCollapsed: false, onToggle: jest.fn(), adminModules: [], roleLabel: 'Mi cuenta', role: 'user' as const };
+
+  it('el cajón se abre con la clase móvil y ofrece cerrar sesión', () => {
+    const onLogout = jest.fn();
+    const { container } = render(<AppSidebar {...base} mobileOpen onLogout={onLogout} />);
+    expect(container.querySelector('aside')?.classList.contains('is-mobile-open')).toBe(true);
+    screen.getByRole('button', { name: 'Cerrar sesión' }).click();
+    expect(onLogout).toHaveBeenCalled();
+  });
+
+  it('sin cajón abierto y en escritorio no muestra cerrar sesión dentro del menú', () => {
+    const { container } = render(<AppSidebar {...base} />);
+    expect(container.querySelector('aside')?.classList.contains('is-mobile-open')).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
+  });
+
+  it('el botón del menú anuncia si está expandido', () => {
+    render(<AppHeader section="dashboard" integrations={[]} onNavigateToIntegration={jest.fn()} onToggleSidebar={jest.fn()} sidebarCollapsed={false} showSidebarToggle onLogout={jest.fn()} experience="personal" menuExpanded />);
+    expect(screen.getByRole('button', { name: /menú lateral/i })).toHaveAttribute('aria-expanded', 'true');
+  });
+});

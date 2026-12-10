@@ -10,16 +10,16 @@ export const DashboardWelcomeSection: React.FC = () => {
           <h1>Bienestar inteligente, listo para operar.</h1>
           <p>
             Un espacio para revisar contexto, datos de bienestar e integraciones con el mismo
-            criterio visual de GoToGym: claro, humano y enfocado en accion.
+            criterio visual de GoToGym: claro, humano y enfocado en acción.
           </p>
         </div>
 
-        <aside className="gtg-dashboard-home-signal" aria-label="Senal GoToGym">
+        <aside className="gtg-dashboard-home-signal" aria-label="Señal GoToGym">
           <img src={logoUrl} alt="" aria-hidden="true" />
           <div className="gtg-dashboard-home-signal-line" />
           <div className="gtg-dashboard-home-signal-copy">
             <strong>Claridad, constancia y bienestar sostenible.</strong>
-            <span>El dashboard conserva tus flujos actuales y presenta la informacion con mas foco.</span>
+            <span>El dashboard conserva tus flujos actuales y presenta la información con más foco.</span>
           </div>
         </aside>
       </div>
@@ -30,7 +30,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <h2>Contexto operativo con identidad GoToGym</h2>
           <p>
             Los modulos actuales siguen disponibles debajo de esta bienvenida, con una superficie
-            mas cercana al Home publico y preparada para crecer.
+            más cercana al Home público y preparada para crecer.
           </p>
         </article>
 
@@ -39,7 +39,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <h2>Datos utiles, lectura simple</h2>
           <p>
             Integraciones, smartwatch y App GoToGym mantienen su comportamiento; solo cambia la
-            presentacion del dashboard inicial.
+            presentación del dashboard inicial.
           </p>
         </article>
       </div>

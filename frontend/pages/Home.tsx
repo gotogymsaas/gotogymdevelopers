@@ -7,28 +7,28 @@ type FocusKey = 'historia' | 'mision' | 'quantum';
 const focusContent: Record<FocusKey, { label: string; title: string; body: string }> = {
   historia: {
     label: 'Nuestra Historia',
-    title: 'Tecnologia para cuidarnos mejor',
+    title: 'Tecnología para cuidarnos mejor',
     body:
-      'GoToGym nace de una pregunta simple pero profunda: y si la tecnologia pudiera ayudarnos a cuidarnos mejor, sin imponernos mas presion. Acompanamos la vida diaria desde el entrenamiento, el descanso, la nutricion y el equilibrio emocional.',
+      'GoToGym nace de una pregunta simple pero profunda: y si la tecnología pudiera ayudarnos a cuidarnos mejor, sin imponernos más presión. Acompañamos la vida diaria desde el entrenamiento, el descanso, la nutrición y el equilibrio emocional.',
   },
   mision: {
     label: 'Mision',
-    title: 'Bienestar personalizado para mas personas',
+    title: 'Bienestar personalizado para más personas',
     body:
-      'Democratizamos el acceso al bienestar personalizado mediante inteligencia artificial, ciencia aplicada y diseno centrado en el usuario.',
+      'Democratizamos el acceso al bienestar personalizado mediante inteligencia artificial, ciencia aplicada y diseño centrado en el usuario.',
   },
   quantum: {
     label: 'Quantum Research',
     title: 'Datos humanos con criterio y responsabilidad',
     body:
-      'Investigamos patrones de bienestar y sistemas de apoyo inteligentes sin reemplazar profesionales ni tomar decisiones por las personas. La tecnologia orienta; el bienestar siempre es la prioridad.',
+      'Investigamos patrones de bienestar y sistemas de apoyo inteligentes sin reemplazar profesionales ni tomar decisiones por las personas. La tecnología orienta; el bienestar siempre es la prioridad.',
   },
 };
 
 const researchPillars = [
   'Privacidad de los datos',
-  'Seguridad de la informacion',
-  'Acompanamiento humano',
+  'Seguridad de la información',
+  'Acompañamiento humano',
 ];
 
 const socialLinks = [
@@ -50,7 +50,7 @@ const Home: React.FC = () => {
 
   return (
     <main className="gtg-home">
-      <header className="gtg-home-nav" aria-label="Navegacion principal">
+      <header className="gtg-home-nav" aria-label="Navegación principal">
         <a className="gtg-home-brand" href="#top" aria-label="GoToGym inicio">
           <img src={logoUrl} alt="Logo GoToGym" className="gtg-home-brand-logo" />
           <span>GoToGym</span>
@@ -70,10 +70,10 @@ const Home: React.FC = () => {
       <section className="gtg-home-hero" id="top">
         <div className="gtg-home-hero-content">
           <div className="gtg-home-kicker">GoToGym Developers</div>
-          <h1>Bienestar inteligente, disenado con criterio humano.</h1>
+          <h1>Bienestar inteligente, diseñado con criterio humano.</h1>
           <p>
-            Integramos ciencia, diseno y tecnologia para acompanar a las personas en su vida
-            diaria: entrenamiento, descanso, nutricion y equilibrio emocional.
+            Integramos ciencia, diseño y tecnología para acompañar a las personas en su vida
+            diaria: entrenamiento, descanso, nutrición y equilibrio emocional.
           </p>
           <div className="gtg-home-hero-actions">
             <Link to="/login" className="gtg-home-primary-action">
@@ -85,7 +85,7 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        <aside className="gtg-home-signal" aria-label="Senal de marca GoToGym">
+        <aside className="gtg-home-signal" aria-label="Señal de marca GoToGym">
           <img src={logoUrl} alt="" aria-hidden="true" />
           <div className="gtg-home-signal-line" />
           <div className="gtg-home-signal-copy">
@@ -122,7 +122,7 @@ const Home: React.FC = () => {
           <span className="gtg-home-section-label">Mision</span>
           <h2>IA responsable para bienestar personalizado</h2>
           <p>
-            Desarrollamos herramientas que entienden el contexto de cada persona y acompanan con
+            Desarrollamos herramientas que entienden el contexto de cada persona y acompañan con
             criterio, no con exigencia.
           </p>
           <button type="button" onClick={() => setActiveFocus('mision')}>
@@ -133,11 +133,11 @@ const Home: React.FC = () => {
 
       <section className="gtg-home-section gtg-home-research" id="quantum">
         <div className="gtg-home-section-heading">
-          <span className="gtg-home-section-label">Investigacion y tecnologia</span>
+          <span className="gtg-home-section-label">Investigación y tecnología</span>
           <h2>Quantum Research</h2>
           <p>
-            Un area dedicada al estudio de datos humanos, patrones de bienestar y sistemas de apoyo
-            inteligentes, con orientacion responsable, personalizada y etica.
+            Un área dedicada al estudio de datos humanos, patrones de bienestar y sistemas de apoyo
+            inteligentes, con orientación responsable, personalizada y etica.
           </p>
         </div>
 
@@ -148,7 +148,7 @@ const Home: React.FC = () => {
               <h3>{pillar}</h3>
               <p>
                 Cada sistema se disena para proteger la confianza del usuario y mantener el
-                acompanamiento humano en el centro.
+                acompañamiento humano en el centro.
               </p>
             </article>
           ))}
@@ -172,11 +172,11 @@ const Home: React.FC = () => {
         <aside className="gtg-home-contact-side">
           <div>
             <strong>Equipo de Soporte GoToGym</strong>
-            <span>Atencion en dias habiles · Horario Colombia</span>
+            <span>Atención en días hábiles · Horario Colombia</span>
           </div>
           <div>
             <strong>Bogota D.C., Colombia</strong>
-            <span>Investigacion, diseno y bienestar en distintos formatos.</span>
+            <span>Investigación, diseño y bienestar en distintos formatos.</span>
           </div>
           <div className="gtg-home-socials" aria-label="Redes sociales GoToGym">
             {socialLinks.map((link) => (

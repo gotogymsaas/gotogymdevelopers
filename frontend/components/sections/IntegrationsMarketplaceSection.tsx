@@ -33,7 +33,7 @@ const statusLabel: Record<Integration['status'], string> = {
   timeout: 'Timeout',
   pending_review: 'En revision',
   failed: 'Fallida',
-  unauthorized: 'Sin autorizacion',
+  unauthorized: 'Sin autorización',
 };
 
 export const IntegrationsMarketplaceSection: React.FC<IntegrationsMarketplaceSectionProps> = ({

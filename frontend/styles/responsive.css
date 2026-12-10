@@ -1,0 +1,25 @@
+/* Teléfonos (768 px o menos): menú como cajón y encabezado compacto.
+   Antes la barra lateral quedaba fuera de pantalla sin forma de abrirla y el encabezado medía 540 px en una pantalla de 375 (DEV-09, hallazgos 13 y 14). */
+.gtg-sidebar-logout { display: none; width: calc(100% - 28px); margin: 0 14px 10px; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 768px) {
+  :root { --sidebar-width: min(82vw, 300px); }
+  .gtg-sidebar { width: var(--sidebar-width); transform: translateX(-100%); transition: transform .22s ease; box-shadow: none; z-index: 300; }
+  .gtg-sidebar.is-mobile-open { transform: translateX(0); box-shadow: 8px 0 40px rgba(0, 0, 0, .45); }
+  .gtg-main-area, .gtg-app.sidebar-collapsed .gtg-main-area { margin-left: 0; min-width: 0; max-width: 100vw; }
+  .gtg-nav-backdrop { position: fixed; inset: 0; z-index: 250; background: rgba(2, 6, 12, .6); animation: gtg-fade-in .18s ease both; }
+  .gtg-header { padding: 0 12px; gap: 8px; min-width: 0; }
+  .gtg-header-breadcrumb { min-width: 0; overflow: hidden; }
+  .gtg-header-brand, .gtg-header-page { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gtg-header-desc, .gtg-header-sep { display: none; }
+  .gtg-header-actions { gap: 6px; min-width: 0; }
+  .gtg-header-actions .gtg-header-btn { display: none; } /* "Cerrar sesión" vive en el menú */
+  .gtg-coach-toggle { padding: 0 10px; gap: 6px; }
+  .gtg-coach-toggle__ai { display: none; }
+  .gtg-content { padding: 18px 14px; min-width: 0; }
+  .gtg-sidebar-logout { display: flex; }
+  .gtg-header-toggle { min-width: 44px; min-height: 44px; }
+}
+.gtg-sidebar-logout:hover { background: rgba(255, 255, 255, .06); }
+.gtg-sidebar-logout:focus-visible { outline: 2px solid var(--exp-accent, #60a5fa); outline-offset: 2px; }
+@keyframes gtg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gtg-sidebar { transition: none; } .gtg-nav-backdrop { animation: none; } }
