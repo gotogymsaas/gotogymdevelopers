@@ -14,6 +14,7 @@ import { CoachProvider, useCoach } from './coach/CoachContext';
 import { CoachDrawer } from './coach/CoachDrawer';
 import { CoachPanel, firstNameOf } from './coach/CoachPanel';
 import { SectionTabs, tabsForSection } from './layout/SectionTabs';
+import { EXPERIENCE_COPY, type Experience } from './layout/experience';
 import { AppGoToGymSection, AppGoToGymWidgetsSection } from './sections/AppGoToGymSection';
 import { CardsSection } from './sections/CardsSection';
 import { IntegrationsMarketplaceSection } from './sections/IntegrationsMarketplaceSection';
@@ -131,6 +132,9 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   }, [isUser, hasBusinessWorkspace]);
   const isBusinessContext = isGym || isAdmin || (isUser && hasBusinessWorkspace && workspace === 'business');
   const isCoachHome = isBusinessContext && (currentSection === 'dashboard' || currentSection === 'coach-rrhh');
+  const experience: Experience = isBusinessContext ? 'business' : 'personal';
+  const { loadOrganization } = coach;
+  useEffect(() => { if (isBusinessContext) loadOrganization(); }, [isBusinessContext, loadOrganization]);
   const isPersonalCoachHome = isUser && !isBusinessContext && currentSection === 'dashboard';
   const isBrandedSection = brandedSections.includes(currentSection) && !isCoachHome && !isPersonalCoachHome;
 
@@ -393,6 +397,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             notice={error}
             syncingId={syncingId}
             highlightedId={highlightedIntegrationId}
+            experience={experience}
           />
         );
 
@@ -434,7 +439,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
   const renderSection = () => {
     const body = renderSectionBody();
-    const tabs = tabsForSection(currentSection, isGym || isAdmin);
+    const tabs = tabsForSection(currentSection, isGym || isAdmin || isBusinessContext, experience);
     if (!tabs) return body;
     return (
       <>
@@ -447,6 +452,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   return (
     <div
       className={`gtg-app${showSidebar && sidebarCollapsed ? ' sidebar-collapsed' : ''}${!showSidebar ? ' no-sidebar' : ''}`}
+      data-experience={experience}
     >
       {showSidebar && (
         <AppSidebar
@@ -455,7 +461,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           isCollapsed={sidebarCollapsed}
           onToggle={() => setSidebarCollapsed(c => !c)}
           adminModules={roleAccess.adminModules}
-          roleLabel={getRoleDisplayName(role)}
+          roleLabel={showSidebar ? EXPERIENCE_COPY[experience].roleLabel : getRoleDisplayName(role)}
           role={role}
           hasBusinessAccess={hasBusinessWorkspace}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
@@ -473,6 +479,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          experience={experience}
+          organizationName={experience === 'business' ? coach.organizationName : undefined}
           coachVisible={isBusinessContext && !isCoachHome}
           coachOpen={coach.drawerOpen}
           onToggleCoach={coach.drawerOpen ? coach.closeDrawer : coach.openDrawer}

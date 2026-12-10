@@ -1,0 +1,72 @@
+import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { render, screen } from '@testing-library/react';
+import { AppHeader } from '../../components/layout/AppHeader';
+import { AppSidebar } from '../../components/layout/AppSidebar';
+import { SectionTabs, tabsForSection } from '../../components/layout/SectionTabs';
+import { sectionMetaFor, navLabelFor } from '../../components/layout/experience';
+
+const header = (experience: 'personal' | 'business', section: any = 'dashboard', organizationName?: string) => render(
+  <AppHeader section={section} integrations={[]} onNavigateToIntegration={jest.fn()} onToggleSidebar={jest.fn()} sidebarCollapsed={false} showSidebarToggle onLogout={jest.fn()} experience={experience} organizationName={organizationName} />,
+);
+
+describe('experiencias separadas: Personal y Business', () => {
+  it('el encabezado personal habla de bienestar y nunca de "Developer Console"', () => {
+    header('personal');
+    expect(screen.getByText('Mi bienestar')).toBeInTheDocument();
+    expect(screen.queryByText(/Developer/i)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument();
+  });
+
+  it('el encabezado de empresa muestra el nombre de la organización y marca el espacio', () => {
+    const { container } = header('business', 'business-members', 'Empresa Sabia');
+    expect(screen.getByText('Empresa Sabia')).toBeInTheDocument();
+    expect(container.querySelector('[data-experience="business"]')).not.toBeNull();
+    expect(screen.getAllByText('Mi organización').length).toBeGreaterThan(0);
+  });
+
+  it('sin nombre todavía, la empresa muestra un nombre genérico en vez de quedar vacía', () => {
+    header('business');
+    expect(screen.getByText('Panel de empresa')).toBeInTheDocument();
+  });
+
+  it('cada experiencia tiene su propio texto para la misma sección', () => {
+    expect(sectionMetaFor('personal', 'integrations').title).toBe('Mis conexiones');
+    expect(sectionMetaFor('business', 'integrations').title).toBe('Integraciones y API');
+    expect(navLabelFor('personal', 'integrations', 'x')).toBe('Mis conexiones');
+    expect(navLabelFor('business', 'smartwatch', 'Smartwatch')).toBe('Smartwatch');
+  });
+
+  it('las aplicaciones de desarrollador son solo de la experiencia de empresa', () => {
+    const personal = tabsForSection('integrations', false, 'personal')!;
+    expect(personal.tabs.map(tab => tab.label)).toEqual(['Conexiones', 'Permisos']);
+    const business = tabsForSection('integrations', true, 'business')!;
+    expect(business.tabs.map(tab => tab.label)).toEqual(['Conexiones', 'Aplicaciones', 'Permisos']);
+    render(<MemoryRouter><SectionTabs tabs={personal.tabs} label={personal.label} /></MemoryRouter>);
+    expect(screen.queryByText('Aplicaciones')).toBeNull();
+  });
+
+  it('la barra lateral marca su experiencia y la página activa', () => {
+    const base = { active: 'dashboard' as const, onNavigate: jest.fn(), isCollapsed: false, onToggle: jest.fn(), adminModules: [], roleLabel: 'Mi cuenta' };
+    const { container, rerender } = render(<AppSidebar {...base} role="user" />);
+    expect(container.querySelector('aside')?.getAttribute('data-experience')).toBe('personal');
+    expect(screen.getByRole('button', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
+    rerender(<AppSidebar {...base} role="gym" />);
+    expect(container.querySelector('aside')?.getAttribute('data-experience')).toBe('business');
+    expect(screen.queryByText('Producción')).not.toBeNull();
+  });
+});
+
+describe('Mis conexiones (personal) sin jerga de desarrollador', () => {
+  it('no muestra el estado de servicios técnicos y usa palabras de bienestar', () => {
+    const { IntegrationsMarketplaceSection } = jest.requireActual('../../components/sections/IntegrationsMarketplaceSection') as typeof import('../../components/sections/IntegrationsMarketplaceSection');
+    const props = { integrations: [], selectedSource: null, uiState: 'idle', onSelect: jest.fn(), onConnect: jest.fn() };
+    const { unmount } = render(<IntegrationsMarketplaceSection {...props} experience="personal" />);
+    expect(screen.queryByText('Estado de los servicios')).toBeNull();
+    expect(screen.queryByText(/OAuth|PKCE|MCP|ERP/)).toBeNull();
+    expect(screen.getByText('Conecta tus apps de salud')).toBeInTheDocument();
+    unmount();
+    render(<IntegrationsMarketplaceSection {...props} experience="business" />);
+    expect(screen.getByText('Estado de los servicios')).toBeInTheDocument();
+  });
+});

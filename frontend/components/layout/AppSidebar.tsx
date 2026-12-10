@@ -2,6 +2,7 @@ import React from 'react';
 import { ADMIN_MODULE_LABELS } from '../../auth/rbac';
 import type { AdminModule } from '../../auth/rbac';
 import type { UserRole } from '../../auth/rbac';
+import { EXPERIENCE_COPY, navLabelFor, type Experience } from './experience';
 
 export type Section =
   | 'dashboard'
@@ -20,7 +21,8 @@ export type Section =
 
 export type Workspace = 'personal' | 'business';
 
-const PERSONAL_IDS = ['dashboard', 'app-gotogym', 'smartwatch', 'integrations', 'docs'];
+// Personal: only what a person needs for their own wellbeing. API, applications and docs belong to the business experience.
+const PERSONAL_IDS = ['dashboard', 'app-gotogym', 'smartwatch', 'integrations'];
 const BUSINESS_IDS = ['dashboard', 'business-members', 'integrations', 'docs'];
 
 interface AppSidebarProps {
@@ -192,35 +194,32 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   const isAdmin = role === 'admin';
 
   const businessNav = isGym || isAdmin || (isUser && hasBusinessAccess && workspace === 'business');
+  const experience: Experience = businessNav ? 'business' : 'personal';
+  const copy = EXPERIENCE_COPY[experience];
   const allowedIds = businessNav ? BUSINESS_IDS : PERSONAL_IDS;
   const visibleMainNav = mainNav.filter(item => allowedIds.includes(item.id));
   const visibleAdminTools = isAdmin ? adminToolsNav : [];
 
   return (
-    <aside className={`gtg-sidebar${isCollapsed ? ' is-collapsed' : ''}`}>
+    <aside className={`gtg-sidebar${isCollapsed ? ' is-collapsed' : ''}`} data-experience={experience}>
       {/* ── Brand ── */}
       <div className="gtg-sidebar-brand">
         <div className="gtg-brand-logo">G</div>
         <div className="gtg-brand-text">
           <span className="gtg-brand-name">GoToGym</span>
-          <span className="gtg-brand-tag">Developers</span>
+          <span className="gtg-brand-tag">{copy.brandTag}</span>
         </div>
       </div>
 
       {hasBusinessAccess && isUser && onWorkspaceChange && !isCollapsed && (
-        <div role="group" aria-label="Espacio de trabajo" style={{ display: 'flex', gap: '6px', margin: '4px 14px 12px' }}>
+        <div role="group" aria-label="Espacio de trabajo" className="gtg-workspace-switch">
           {(['personal', 'business'] as Workspace[]).map(option => (
             <button
               key={option}
               type="button"
               aria-pressed={workspace === option}
+              className="gtg-workspace-switch__option"
               onClick={() => onWorkspaceChange(option)}
-              style={{
-                flex: 1, minHeight: '34px', borderRadius: '999px', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem',
-                border: '1px solid rgba(0, 214, 203, 0.5)',
-                background: workspace === option ? 'rgba(0, 214, 203, 0.18)' : 'transparent',
-                color: workspace === option ? '#fff' : '#b8b8b8',
-              }}
             >
               {option === 'personal' ? 'Personal' : 'Empresarial'}
             </button>
@@ -230,21 +229,25 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
       {/* ── Nav ── */}
       <nav className="gtg-sidebar-nav">
-        <span className="gtg-nav-section-label">Principal</span>
+        <span className="gtg-nav-section-label">{experience === 'business' ? 'Empresa' : 'Mi espacio'}</span>
 
-        {[...visibleMainNav, ...visibleAdminTools].map(item => (
-          <button
-            key={item.id}
-            className={`gtg-nav-item${active === item.id || item.group?.includes(active) ? ' active' : ''}`}
-            onClick={() => (item.href ? window.location.assign(item.href) : item.section && onNavigate(item.section))}
-            data-label={item.label}
-            title={isCollapsed ? item.label : undefined}
-            aria-label={item.label}
-          >
-            <span className="gtg-nav-icon">{item.icon}</span>
-            <span className="gtg-nav-label">{item.label}</span>
-          </button>
-        ))}
+        {[...visibleMainNav, ...visibleAdminTools].map(item => {
+          const label = navLabelFor(experience, item.id, item.label);
+          return (
+            <button
+              key={item.id}
+              className={`gtg-nav-item${active === item.id || item.group?.includes(active) ? ' active' : ''}`}
+              onClick={() => (item.href ? window.location.assign(item.href) : item.section && onNavigate(item.section))}
+              data-label={label}
+              title={isCollapsed ? label : undefined}
+              aria-label={label}
+              aria-current={active === item.id || item.group?.includes(active) ? 'page' : undefined}
+            >
+              <span className="gtg-nav-icon">{item.icon}</span>
+              <span className="gtg-nav-label">{label}</span>
+            </button>
+          );
+        })}
 
         {isAdmin && adminModules.length > 0 && (
           <>
@@ -271,10 +274,12 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
       {/* ── Footer ── */}
       <div className="gtg-sidebar-footer">
-        <div className="gtg-env-badge">
-          <span className="gtg-env-dot" />
-          <span className="gtg-env-text">Production</span>
-        </div>
+        {experience === 'business' && (
+          <div className="gtg-env-badge">
+            <span className="gtg-env-dot" />
+            <span className="gtg-env-text">Producción</span>
+          </div>
+        )}
         <div className="gtg-sidebar-user">
           <div className="gtg-sidebar-user-avatar">{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>
           <div className="gtg-sidebar-user-info">
