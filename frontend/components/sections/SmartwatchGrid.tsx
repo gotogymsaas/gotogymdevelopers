@@ -94,7 +94,7 @@ const getMetricIcon = (metricId: SmartwatchMetricId): React.ReactNode => {
 const buildFallbackDetail = (metric: SmartwatchMetric): SmartwatchMetricDetail => ({
   sections: [
     {
-      title: 'Detalle rapido',
+      title: 'Detalle rápido',
       items: [
         {
           label: 'Valor actual',

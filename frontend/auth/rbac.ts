@@ -83,7 +83,7 @@ export const ADMIN_MODULE_LABELS: Record<AdminModule, string> = {
   gyms: 'Gimnasios',
   trainers: 'Entrenadores',
   reports: 'Reportes',
-  settings: 'Configuracion',
+  settings: 'Configuración',
 };
 
 export const ALL_ADMIN_MODULES: AdminModule[] = [

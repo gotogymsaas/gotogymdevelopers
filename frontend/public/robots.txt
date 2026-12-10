@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /docs
+Disallow: /dashboard
+Disallow: /authorize
+Disallow: /integrations
+Disallow: /applications
+Disallow: /consents
+Disallow: /business-members
+Disallow: /business-wellbeing
+Disallow: /coach-rrhh
+Disallow: /smartwatch
+Disallow: /app-gotogym
+
+Sitemap: https://developers.gotogym.store/sitemap.xml

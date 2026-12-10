@@ -71,10 +71,10 @@ const labelMap: Record<string, string> = {
   if_variable_payload: 'Variables IF',
   experience_value_pack: 'Valor de experiencia',
   portfolio_summary: 'Resumen de portafolio',
-  guardrails: 'Reglas de proteccion',
+  guardrails: 'Reglas de protección',
   scores: 'Puntajes',
-  qualitative_interpretation: 'Interpretacion cualitativa',
-  latest_record: 'Ultimo registro',
+  qualitative_interpretation: 'Interpretación cualitativa',
+  latest_record: 'Último registro',
   answers: 'Respuestas',
   devices: 'Dispositivos',
   fitness: 'Datos fitness',
@@ -88,33 +88,33 @@ const labelMap: Record<string, string> = {
   question_id: 'Variable',
   question_label: 'Pregunta',
   value: 'Valor',
-  slot: 'Momento del dia',
+  slot: 'Momento del día',
   answered_at: 'Respondido en',
   answered_date: 'Fecha de respuesta',
   source: 'Origen',
   provider: 'Proveedor',
   status: 'Estado',
-  last_sync_at: 'Ultima sincronizacion',
+  last_sync_at: 'Última sincronización',
   updated_at: 'Actualizado en',
   start_time: 'Inicio del periodo',
   end_time: 'Fin del periodo',
   created_at: 'Creado en',
-  metrics: 'Metricas',
+  metrics: 'Métricas',
   doc_type: 'Tipo de documento',
   file_name: 'Archivo',
   extracted_text: 'Texto extraido',
   workspaces: 'Workspaces',
-  organization_name: 'Organizacion',
-  organization_status: 'Estado de organizacion',
+  organization_name: 'Organización',
+  organization_status: 'Estado de organización',
   organization_plan: 'Plan empresarial',
   role: 'Rol',
   permission_scope: 'Alcance de permisos',
   module_access: 'Modulos habilitados',
   happiness_index: 'Bienestar actual',
-  avg_7d: 'Promedio ultimos 7 dias',
+  avg_7d: 'Promedio últimos 7 días',
   avg_prev_7d: 'Promedio semana anterior',
   delta_7d: 'Cambio semanal',
-  records_14d: 'Registros en 14 dias',
+  records_14d: 'Registros en 14 días',
   experiences_tracked: 'Experiencias con datos',
   accepted_experiences: 'Experiencias listas',
   average_confidence: 'Confianza promedio',
@@ -124,58 +124,58 @@ const labelMap: Record<string, string> = {
   decision: 'Resultado',
   decision_reason: 'Motivo del resultado',
   confidence: 'Confianza',
-  value_metrics: 'Metricas de valor',
+  value_metrics: 'Métricas de valor',
   share_only_variable_data: 'Solo comparte datos variables',
-  static_catalog_excluded: 'Catalogo estatico excluido',
+  static_catalog_excluded: 'Catálogo estático excluido',
   contains_personal_identifiers: 'Contiene identificadores personales',
-  excluded_categories: 'Categorias excluidas',
+  excluded_categories: 'Categorías excluidas',
 };
 
 const meaningMap: Record<string, string> = {
-  profile: 'Contexto basico del usuario autenticado: plan, preferencias, objetivo y estado del coach.',
-  documents: 'Documentos cargados por el usuario. Pueden incluir informacion sensible.',
-  devices: 'Conexiones fitness o smartwatch y su ultima sincronizacion.',
+  profile: 'Contexto básico del usuario autenticado: plan, preferencias, objetivo y estado del coach.',
+  documents: 'Documentos cargados por el usuario. Pueden incluir información sensible.',
+  devices: 'Conexiones fitness o smartwatch y su última sincronización.',
   if_snapshot: 'Foto de respuestas y puntajes IF de la semana actual.',
-  wellbeing_experience_value_v1: 'Bloque recomendado para pintar cards de bienestar de forma mas segura y funcional.',
+  wellbeing_experience_value_v1: 'Bloque recomendado para pintar cards de bienestar de forma más segura y funcional.',
   global_wellbeing: 'Estado general de bienestar del usuario.',
   if_variable_payload: 'Variables IF listas para mostrar como cards.',
   experience_value_pack: 'Resultados calculados por experiencias del coach.',
   portfolio_summary: 'Resumen general de experiencias disponibles y nivel de confianza.',
   guardrails: 'Reglas de privacidad y alcance de datos del contrato.',
   happiness_index: 'Bienestar actual. Si viene 0.66, se puede leer como 66%.',
-  avg_7d: 'Promedio de bienestar de los ultimos 7 dias.',
+  avg_7d: 'Promedio de bienestar de los últimos 7 días.',
   avg_prev_7d: 'Promedio de la semana anterior, si hay historial suficiente.',
   delta_7d: 'Diferencia entre esta semana y la anterior.',
-  records_14d: 'Cantidad de registros usados en los ultimos 14 dias.',
+  records_14d: 'Cantidad de registros usados en los últimos 14 días.',
   answered_questions: 'Cantidad de variables IF con respuesta valida.',
   responses: 'Lista de variables IF con su puntaje.',
   top_scores: 'Variables mejor calificadas. Representan fortalezas.',
   low_scores: 'Variables con menor puntaje. Representan prioridades de mejora.',
   connected_providers: 'Fuentes conectadas como Google Fit, Fitbit, Garmin o Whoop.',
-  fitness: 'Ultima informacion fitness sincronizada por proveedor.',
+  fitness: 'Última información fitness sincronizada por proveedor.',
   active_breaks_memory: 'Memoria especifica de pausas activas guardada por el coach.',
   current_streak: 'Racha actual del usuario.',
   badges: 'Insignias o logros obtenidos.',
   scores: 'Puntajes actuales de variables IF.',
   qualitative_interpretation: 'Lectura estructurada de las variables IF.',
-  latest_record: 'Ultimo registro historico de bienestar/felicidad.',
+  latest_record: 'Último registro histórico de bienestar/felicidad.',
 };
 
 const ifVariableMap: Record<string, { name: string; meaning: string }> = {
   s_steps: { name: 'Actividad fisica / pasos', meaning: 'Movimiento diario.' },
-  s_sleep: { name: 'Horas de sueno', meaning: 'Duracion del descanso.' },
-  s_stress_inv: { name: 'Manejo del estres', meaning: 'Capacidad de regular el estres. Mientras mas alto, mejor manejo.' },
+  s_sleep: { name: 'Horas de sueño', meaning: 'Duración del descanso.' },
+  s_stress_inv: { name: 'Manejo del estrés', meaning: 'Capacidad de regular el estrés. Mientras más alto, mejor manejo.' },
   s_intensity: { name: 'Intensidad de entrenamiento', meaning: 'Nivel de exigencia fisica percibida.' },
   s_emotional: { name: 'Estabilidad emocional', meaning: 'Balance emocional percibido.' },
   s_social: { name: 'Vida social y conexiones', meaning: 'Calidad de las conexiones sociales.' },
-  s_hrv: { name: 'Recuperacion / variabilidad cardiaca', meaning: 'Sensacion de recuperacion fisica.' },
-  s_bio_age: { name: 'Vitalidad percibida', meaning: 'Energia o edad biologica percibida.' },
-  s_sleep_quality: { name: 'Calidad del sueno', meaning: 'Que tan reparador fue el descanso.' },
+  s_hrv: { name: 'Recuperación / variabilidad cardiaca', meaning: 'Sensación de recuperación fisica.' },
+  s_bio_age: { name: 'Vitalidad percibida', meaning: 'Energía o edad biológica percibida.' },
+  s_sleep_quality: { name: 'Calidad del sueño', meaning: 'Qué tan reparador fue el descanso.' },
   s_circadian: { name: 'Rutina circadiana', meaning: 'Regularidad de horarios y ritmo diario.' },
-  s_focus: { name: 'Capacidad de enfoque', meaning: 'Concentracion y atencion sostenida.' },
+  s_focus: { name: 'Capacidad de enfoque', meaning: 'Concentración y atención sostenida.' },
   s_mood_sust: { name: 'Estado de animo sostenido', meaning: 'Estabilidad del animo en el tiempo.' },
-  s_flow: { name: 'Estado de flow', meaning: 'Frecuencia de momentos de concentracion profunda.' },
-  s_purpose: { name: 'Sentido de proposito', meaning: 'Claridad de sentido, motivacion o direccion personal.' },
+  s_flow: { name: 'Estado de flow', meaning: 'Frecuencia de momentos de concentración profunda.' },
+  s_purpose: { name: 'Sentido de proposito', meaning: 'Claridad de sentido, motivación o dirección personal.' },
   s_hobbies: { name: 'Tiempo para hobbies', meaning: 'Tiempo dedicado a ocio saludable o restaurativo.' },
   s_prosocial: { name: 'Ayuda a otros', meaning: 'Conductas prosociales o de apoyo.' },
 };
@@ -186,7 +186,7 @@ const experienceMap: Record<string, string> = {
   'exp-007_lifestyle_intelligence': 'Inteligencia de estilo de vida.',
   'exp-008_motivation': 'Dinamica motivacional.',
   'exp-009_progression': 'Progresion de entrenamiento o habitos.',
-  'exp-005_body_trend': 'Proyeccion de tendencia corporal.',
+  'exp-005_body_trend': 'Proyección de tendencia corporal.',
 };
 
 const segmentOrder: Array<{
@@ -209,14 +209,14 @@ const segmentOrder: Array<{
   },
   {
     id: 'if-snapshot',
-    title: 'Indice de felicidad y variables IF',
-    description: 'Scores, respuestas y lectura cualitativa mas reciente.',
+    title: 'Índice de felicidad y variables IF',
+    description: 'Scores, respuestas y lectura cualitativa más reciente.',
     read: data => data.if_snapshot,
   },
   {
     id: 'devices',
     title: 'Dispositivos y datos conectados',
-    description: 'Estado de dispositivos y ultimos datos de fitness asociados al usuario.',
+    description: 'Estado de dispositivos y últimos datos de fitness asociados al usuario.',
     read: data => data.devices,
   },
   {
@@ -307,7 +307,7 @@ const getHappinessValue = (data: CoachContextResponse | null): number | null => 
 
 const getHappinessMessage = (value: number | null): string => {
   if (value === null) {
-    return 'Esperando tu indice de bienestar';
+    return 'Esperando tu índice de bienestar';
   }
 
   if (value >= 80) {
@@ -315,14 +315,14 @@ const getHappinessMessage = (value: number | null): string => {
   }
 
   if (value >= 60) {
-    return 'Vas con buena energia';
+    return 'Vas con buena energía';
   }
 
   if (value >= 40) {
     return 'Hay espacio para recargar';
   }
 
-  return 'Tu bienestar necesita atencion';
+  return 'Tu bienestar necesita atención';
 };
 
 const formatBadges = (value: unknown): string[] => {
@@ -586,7 +586,7 @@ const normalizeScore = (value: unknown): number | null => {
 const scoreReading = (score: unknown): string => {
   const normalized = normalizeScore(score);
   if (normalized === null) {
-    return 'Sin informacion suficiente.';
+    return 'Sin información suficiente.';
   }
 
   if (normalized >= 1 && normalized <= 3) {
@@ -736,7 +736,7 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
       </div>
 
       {loading && (
-        <div className="gtg-app-gym-status">Cargando informacion de bienestar...</div>
+        <div className="gtg-app-gym-status">Cargando información de bienestar...</div>
       )}
 
       {!loading && forbidden && (
@@ -773,7 +773,7 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
               </div>
             </div>
 
-            <ul className="gtg-bmi-scale" aria-label="Clasificacion IMC">
+            <ul className="gtg-bmi-scale" aria-label="Clasificación IMC">
               {bmiCategories.map(category => (
                 <li
                   className={wellness.category?.label === category.label ? 'is-active' : ''}
@@ -789,13 +789,13 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
 
           <article className="gtg-happiness-widget">
             <div>
-              <h3>Indice de felicidad</h3>
+              <h3>Índice de felicidad</h3>
               <p>{wellness.happinessMessage}</p>
             </div>
             <div
               className="gtg-happiness-ring"
               style={{ '--happiness-value': `${wellness.happiness ?? 0}%` } as React.CSSProperties}
-              aria-label={`Indice de felicidad ${wellness.happiness !== null ? Math.round(wellness.happiness) : 0}%`}
+              aria-label={`Índice de felicidad ${wellness.happiness !== null ? Math.round(wellness.happiness) : 0}%`}
             >
               <div className="gtg-happiness-heart" aria-hidden="true" />
               <strong>{wellness.happiness !== null ? `${Math.round(wellness.happiness)}%` : '--'}</strong>
@@ -806,14 +806,14 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
           <article className="gtg-progress-widget">
             <div className="gtg-progress-header">
               <span>Progreso personal</span>
-              <strong>{wellness.streak !== null ? `${Math.round(wellness.streak)} dias` : 'Sin racha'}</strong>
+              <strong>{wellness.streak !== null ? `${Math.round(wellness.streak)} días` : 'Sin racha'}</strong>
             </div>
 
             <div className="gtg-progress-main">
               <div className="gtg-progress-stat">
                 <span>Racha actual</span>
                 <strong>{wellness.streak !== null ? Math.round(wellness.streak) : '--'}</strong>
-                <small>dias consecutivos</small>
+                <small>días consecutivos</small>
               </div>
               <div className="gtg-progress-breaks">
                 <span>Pausas activas</span>
@@ -870,7 +870,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
     {
       label: 'Bienestar actual',
       value: formatPercentLike(happiness),
-      detail: avg7d ? `Promedio 7 dias: ${formatPercentLike(avg7d)}` : 'Indice personal',
+      detail: avg7d ? `Promedio 7 días: ${formatPercentLike(avg7d)}` : 'Índice personal',
       tone: getScoreTone(happiness),
     },
     {
@@ -904,7 +904,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
             activas para que el usuario entienda su estado sin exponer datos innecesarios.
           </p>
           <div className="gtg-user-wellbeing-controls">
-            <span>{generatedAt ? `Actualizado ${formatPrimitive(generatedAt)}` : 'Actualizacion en tiempo real'}</span>
+            <span>{generatedAt ? `Actualizado ${formatPrimitive(generatedAt)}` : 'Actualización en tiempo real'}</span>
             <strong>{typeof userName === 'string' ? userName : 'Usuario GoToGym'}</strong>
           </div>
         </div>
@@ -912,14 +912,14 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
         <aside className="gtg-user-command-card">
           <span>Contrato</span>
           <strong>{contract}</strong>
-          <p>Vista orientada a accion personal, progreso saludable y claridad de datos.</p>
-          <small>Politica</small>
+          <p>Vista orientada a acción personal, progreso saludable y claridad de datos.</p>
+          <small>Política</small>
           <b>Datos personales protegidos</b>
         </aside>
       </div>
 
       {loading && (
-        <div className="gtg-app-gym-status">Cargando informacion de APP GOTO GYM...</div>
+        <div className="gtg-app-gym-status">Cargando información de APP GOTO GYM...</div>
       )}
 
       {!loading && forbidden && (
@@ -931,7 +931,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
       )}
 
       {!loading && !forbidden && !error && segments.length === 0 && (
-        <div className="gtg-app-gym-status">El endpoint de bienestar no trae informacion disponible para mostrar.</div>
+        <div className="gtg-app-gym-status">El endpoint de bienestar no trae información disponible para mostrar.</div>
       )}
 
       {!loading && !forbidden && !error && segments.length > 0 && (

@@ -31,7 +31,7 @@ export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
         </h2>
         <p className="gtg-section-desc">Tus métricas de salud y actividad, tal como las reporta tu dispositivo conectado.</p>
         <div className="gtg-smartwatch-status-row">
-          {loading && <span className="gtg-smartwatch-loading">Actualizando metricas...</span>}
+          {loading && <span className="gtg-smartwatch-loading">Actualizando métricas...</span>}
           {!loading && onRetry && (
             <button type="button" className="gtg-table-action-btn" onClick={onRetry}>
               Actualizar

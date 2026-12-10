@@ -3,7 +3,7 @@
     "rewrite": "/index.html",
     "exclude": [
       "/assets/*",
-      "/*.{css,js,ico,png,svg,webp}"
+      "/*.{css,js,map,ico,png,jpg,jpeg,gif,svg,webp,txt,xml,json,webmanifest,woff,woff2}"
     ]
   },
   "globalHeaders": {

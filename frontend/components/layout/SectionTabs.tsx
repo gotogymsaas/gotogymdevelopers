@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 export interface SectionTab { to: string; label: string; }
 
-/** Pestanas de una seccion: reemplazan entradas sueltas del menu para bajar la carga cognitiva. */
+/** Pestañas de una sección: reemplazan entradas sueltas del menú para bajar la carga cognitiva. */
 export const SectionTabs: React.FC<{ tabs: SectionTab[]; label: string }> = ({ tabs, label }) => (
   <nav className="gtg-tabs" aria-label={label}>
     {tabs.map(tab => (
