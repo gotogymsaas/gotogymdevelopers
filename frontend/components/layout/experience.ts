@@ -2,7 +2,7 @@
  * Two separate experiences share one console: the person's own wellbeing (personal) and the company's
  * (business). Each one has its own vocabulary, navigation and visual identity, so nobody has to
  * translate a developer console into a wellbeing app, or the other way round.
- * See docs/ux/HEURISTIC_EVALUATION_2026-12.md for the reasoning behind each choice.
+ * See docs/inteligencia-artificial-extendida (DEV-06 y DEV-07) for the reasoning behind each choice.
  */
 export type Experience = 'personal' | 'business';
 
