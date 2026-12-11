@@ -92,6 +92,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     loading: coachLoading,
     error: coachError,
     forbidden: coachForbidden,
+    reload: reloadCoachContext,
   } = useCoachContext(undefined, isUser, 30000);
   const businessContext = coachContext?.business;
   const hasBusinessWorkspace = Boolean(
@@ -393,6 +394,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             loading={coachLoading}
             error={coachError}
             forbidden={coachForbidden}
+            onRefresh={() => { void reloadCoachContext(); }}
+            onOpenCoach={() => changeWorkspace('personal')}
           />
         );
 

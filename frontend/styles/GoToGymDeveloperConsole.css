@@ -4568,3 +4568,54 @@ tr.gtg-row-highlighted td {
   from { opacity: 0; transform: translateX(6px); }
   to   { opacity: 1; transform: translateX(0); }
 }
+
+/* Personal progress: a compact, human-first view of the wellbeing contract. */
+.gtg-dashboard-home-content .gtg-personal-panel,
+.gtg-personal-panel {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 24px;
+  color: #edf3f0;
+  min-width: 0;
+}
+.gtg-personal-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 20px 22px; border: 1px solid #35423e; border-radius: 12px; background: linear-gradient(115deg, #162723, #17191b 65%); }
+.gtg-personal-header > div:first-child { flex: 1 1 320px; min-width: 0; }
+.gtg-personal-eyebrow { font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: #6ad7c9; }
+.gtg-personal-header h1 { font-size: clamp(1.55rem, 2.5vw, 2.25rem); line-height: 1.2; margin: 7px 0; color: #f0d38c; overflow-wrap: anywhere; }
+.gtg-personal-header p, .gtg-personal-card p, .gtg-personal-coach p, .gtg-personal-details p { color: #c4cfcc; line-height: 1.55; font-size: .92rem; margin: 5px 0; }
+.gtg-personal-statusline { display: flex; align-items: flex-start; flex-direction: column; gap: 8px; }
+.gtg-personal-statusline small, .gtg-personal-card small, .gtg-personal-scores small, .gtg-personal-muted { color: #acbdb8; font-size: .82rem; line-height: 1.5; }
+.gtg-personal-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 14px; border: 1px solid #4c726c; border-radius: 8px; background: #182a26; color: #b8f1e7; font: inherit; font-size: .88rem; font-weight: 650; text-decoration: none; cursor: pointer; text-align: center; }
+.gtg-personal-action.is-primary { background: #e3c77f; color: #171712; border-color: #e3c77f; }
+.gtg-personal-action:disabled { opacity: .6; cursor: wait; }
+.gtg-personal-panel :is(button,a,summary):focus-visible { outline: 2px solid #79e1d0; outline-offset: 4px; }
+.gtg-personal-section-title { font-size: 1.12rem; font-weight: 700; color: #edf3f0; margin: 0 0 12px; }
+.gtg-personal-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gtg-personal-insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gtg-personal-card { padding: 16px; border: 1px solid #343d3b; border-radius: 12px; background: #191d1d; min-width: 0; overflow-wrap: anywhere; }
+.gtg-personal-card.gtg-personal-primary { border-color: #527b6d; background: #192923; }
+.gtg-personal-card h3 { font-size: .98rem; font-weight: 650; color: #edf3f0; margin: 0 0 10px; }
+.gtg-personal-number { display: block; color: #e9f5ed; font-size: clamp(1.35rem, 2.3vw, 2.15rem); line-height: 1.2; margin-bottom: 8px; }
+.gtg-personal-track { height: 6px; border-radius: 9px; background: #394b44; overflow: hidden; margin: 12px 0; }
+.gtg-personal-track span { display: block; height: 100%; background: #65c7aa; border-radius: 9px; }
+.gtg-personal-scores { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
+.gtg-personal-scores li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #343d3b; font-size: .9rem; color: #dce7e3; }
+.gtg-personal-scores strong { flex-shrink: 0; color: #b9e6d5; }
+.gtg-personal-coach { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid #6a5c3c; border-radius: 12px; background: #24221b; }
+.gtg-personal-coach > div { flex: 1 1 260px; }
+.gtg-personal-coach h2 { font-size: 1.15rem; color: #e3c77f; margin: 0; }
+.gtg-personal-details { border: 1px solid #343d3b; border-radius: 8px; padding: 0 16px; margin: 8px 0; background: #191d1d; }
+.gtg-personal-details summary { min-height: 44px; padding: 13px 0; cursor: pointer; color: #edf3f0; font-weight: 600; }
+.gtg-personal-details[open] { padding-bottom: 14px; }
+.gtg-personal-details a, .gtg-personal-privacy a { color: #8bded0; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.gtg-personal-privacy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; border-top: 1px solid #343d3b; color: #acbdb8; font-size: .83rem; }
+.gtg-personal-empty { border: 1px solid #34443f; background: #19231f; padding: 14px; border-radius: 8px; color: #d5e7df; line-height: 1.55; }
+@media (max-width: 1100px) { .gtg-personal-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .gtg-personal-panel { gap: 18px; }
+  .gtg-personal-header { padding: 16px; }
+  .gtg-personal-metrics, .gtg-personal-insights { grid-template-columns: minmax(0, 1fr); }
+  .gtg-personal-coach .gtg-personal-action { width: 100%; }
+}
