@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import logoUrl from '../assets/gotogym-logo.jpg';
+import { isAuthenticated } from '../auth/rbac';
 
 interface DocBlock { id: string; title: string; lines: string[]; }
 
@@ -68,23 +70,56 @@ const BLOCKS: DocBlock[] = [
   },
 ];
 
-const DocsPage: React.FC = () => (
-  <div style={{ background: '#070d0d', minHeight: '100vh' }}>
-  <main style={{ maxWidth: '860px', margin: '0 auto', padding: '40px 20px', color: '#f1f1f1' }}>
-    <p><Link to="/" className="gtg-docs-back">← GoToGym Developers</Link></p>
-    <h1>Documentación</h1>
-    <p style={{ color: '#b8b8b8' }}>Pública: no necesitas iniciar sesión para consultarla.</p>
-    <nav aria-label="Contenido" className="gtg-docs-nav">
-      <ul>{BLOCKS.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>
-    </nav>
-    {BLOCKS.map(block => (
-      <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`}>
-        <h2 id={`${block.id}-t`}>{block.title}</h2>
-        {block.lines.map(line => <p key={line} style={{ fontFamily: line.startsWith('GET') || line.startsWith('POST') ? 'monospace' : 'inherit' }}>{line}</p>)}
-      </section>
-    ))}
-  </main>
-  </div>
-);
+const ENDPOINT = /^(GET|POST|PUT|PATCH|DELETE)\s+(\S+)(?:\s+(.*))?$/;
+
+const renderLine = (line: string) => {
+  const match = ENDPOINT.exec(line);
+  if (!match) return <p key={line}>{line}</p>;
+  const [, method, path, note] = match;
+  return (
+    <p key={line} className="gtg-docs-endpoint">
+      <span className={`gtg-docs-method gtg-docs-method--${method.toLowerCase()}`}>{method}</span>
+      <code>{path}</code>
+      {note ? <span className="gtg-docs-endpoint__note">{note}</span> : null}
+    </p>
+  );
+};
+
+const DocsPage: React.FC = () => {
+  const signedIn = isAuthenticated();
+  return (
+    <div className="gtg-docs">
+      <header className="gtg-home-nav gtg-docs-topbar" aria-label="Navegación de la documentación">
+        <Link className="gtg-home-brand" to="/" aria-label="GoToGym Developers, inicio">
+          <img src={logoUrl} alt="" className="gtg-home-brand-logo" />
+          <span>GoToGym <small>Developers</small></span>
+        </Link>
+        <nav className="gtg-home-nav-links" aria-label="Accesos">
+          <Link to="/">Inicio</Link>
+          <Link className="gtg-home-login" to={signedIn ? '/dashboard' : '/login'}>{signedIn ? 'Ir a mi consola' : 'Iniciar sesión'}</Link>
+        </nav>
+      </header>
+      <div className="gtg-docs-shell">
+        <aside className="gtg-docs-aside">
+          <nav aria-label="Contenido" className="gtg-docs-nav">
+            <p className="gtg-docs-nav__title">En esta página</p>
+            <ul>{BLOCKS.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>
+          </nav>
+        </aside>
+        <main className="gtg-docs-main">
+          <p className="gtg-home-kicker">Integra GoToGym en tu producto</p>
+          <h1>Documentación</h1>
+          <p className="gtg-docs-lead">Pública: no necesitas iniciar sesión para consultarla. Aquí encuentras el acceso, OAuth 2.0, la API del Quantum Coach y el servidor MCP.</p>
+          {BLOCKS.map(block => (
+            <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`} className="gtg-docs-card">
+              <h2 id={`${block.id}-t`}>{block.title}</h2>
+              {block.lines.map(renderLine)}
+            </section>
+          ))}
+        </main>
+      </div>
+    </div>
+  );
+};
 
 export default DocsPage;

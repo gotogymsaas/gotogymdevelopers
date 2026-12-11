@@ -5,6 +5,7 @@ import './styles/GoToGymDeveloperConsole.css';
 import './styles/coach.css';
 import './styles/experiences.css';
 import './styles/public-pages.css';
+import './styles/theme.css';
 import './styles/responsive.css';
 
 if (typeof window !== 'undefined') {

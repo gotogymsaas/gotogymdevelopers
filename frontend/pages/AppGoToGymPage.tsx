@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { GoToGymDeveloperConsole } from '../components/GoToGymDeveloperConsole';
-import { getUserRole } from '../auth/rbac';
+import { getUserRole, isPersonalSpaceSession } from '../auth/rbac';
 
 interface AppGoToGymPageProps {
   onLogout: () => void;
@@ -16,7 +16,7 @@ const AppGoToGymPage: React.FC<AppGoToGymPageProps> = ({ onLogout }) => {
     navigate('/', { replace: true });
   };
 
-  if (role !== 'user') {
+  if (!isPersonalSpaceSession(role)) {
     return <Navigate to="/dashboard" replace />;
   }
 

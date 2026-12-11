@@ -1,0 +1,223 @@
+/* ============================================================
+   Tema único del ecosistema GoToGym (oscuro, turquesa y dorado).
+   Una sola paleta para toda la consola: antes se mezclaban superficies
+   claras y oscuras (Nielsen: consistencia y estándares; WCAG 2.2 1.4.3).
+   Los mismos tokens viven en la app (css/gtg-theme.css) y la tienda.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  /* Marca */
+  --gtg-teal: #00d6cb;
+  --gtg-teal-soft: #3fe0d2;
+  --gtg-gold: #e3c269;
+  --gtg-gold-deep: #c9a24a;
+
+  /* Superficies (de más profunda a más elevada) */
+  --gtg-canvas: #050909;
+  --gtg-surface: #0b1514;
+  --gtg-surface-2: #102120;
+  --gtg-surface-3: #16302e;
+  --gtg-line: rgba(255, 255, 255, .1);
+  --gtg-line-strong: rgba(255, 255, 255, .18);
+
+  /* Texto: todos cumplen 4.5:1 sobre --gtg-surface */
+  --gtg-text: #eef6f5;
+  --gtg-text-2: #b9c9c6;
+  --gtg-text-3: #93a6a3;
+
+  /* Variables históricas de la consola, ahora oscuras */
+  --bg: var(--gtg-canvas);
+  --card-bg: var(--gtg-surface);
+  --border: var(--gtg-line);
+  --border-light: rgba(255, 255, 255, .06);
+  --header-bg: rgba(5, 9, 9, .9);
+  --text: var(--gtg-text);
+  --text-muted: var(--gtg-text-2);
+  --text-light: var(--gtg-text-3);
+
+  --primary: #19c3b8;
+  --primary-light: var(--gtg-teal-soft);
+  --primary-dark: #12a39a;
+  --primary-faint: rgba(0, 214, 203, .1);
+  --ring: 0 0 0 3px rgba(0, 214, 203, .28);
+
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, .14);
+  --error: #f87171;
+  --error-bg: rgba(239, 68, 68, .14);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, .14);
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, .5);
+  --shadow-xl: 0 22px 56px rgba(0, 0, 0, .55);
+}
+
+html, body, #root { background: var(--gtg-canvas); color: var(--gtg-text); }
+body { color-scheme: dark; }
+::selection { background: rgba(0, 214, 203, .35); color: #fff; }
+
+/* ---- Estructura: barra superior y área principal ---- */
+.gtg-app, .gtg-main-area { background: var(--gtg-canvas); }
+.gtg-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--gtg-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  gap: 14px;
+}
+.gtg-header-breadcrumb { gap: 2px; }
+.gtg-header-brand { color: var(--gtg-text-2); }
+.gtg-header-page { color: var(--gtg-text); font-size: .9rem; }
+.gtg-header-sep { color: var(--gtg-text-3); }
+.gtg-header-desc { color: var(--gtg-text-3); font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gtg-header-actions { gap: 10px; }
+.gtg-header-toggle, .gtg-header-btn {
+  background: rgba(255, 255, 255, .05); border-color: var(--gtg-line-strong); color: var(--gtg-text);
+}
+.gtg-header-toggle:hover, .gtg-header-btn:hover {
+  background: rgba(0, 214, 203, .12); border-color: var(--gtg-teal); color: #fff; box-shadow: var(--ring);
+}
+/* "Cerrar sesión" como botón de texto con altura igual al resto de acciones (antes se partía en dos líneas) */
+.gtg-header-actions .gtg-header-btn { width: auto; min-width: 0; height: 36px; padding: 0 14px; white-space: nowrap; font: inherit; font-size: .8rem; font-weight: 700; }
+.gtg-header-avatar { width: 36px; height: 36px; background: linear-gradient(135deg, var(--gtg-teal), var(--gtg-gold)); color: #04100f; }
+.gtg-header[data-experience="business"] .gtg-header-brand { color: var(--gtg-text); }
+.gtg-header[data-experience="business"] .gtg-header-brand::before { color: var(--gtg-gold); background: rgba(227, 194, 105, .16); border: 1px solid rgba(227, 194, 105, .35); }
+/* El coach y las páginas de panel usan el mismo encabezado que el resto */
+.gtg-main-area:has(.gtg-content--coach) .gtg-header,
+.gtg-main-area-dashboard-home .gtg-header { background: var(--header-bg); border-bottom-color: var(--gtg-line); }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header-brand, .gtg-main-area:has(.gtg-content--coach) .gtg-header-desc, .gtg-main-area:has(.gtg-content--coach) .gtg-header-sep { color: var(--gtg-text-2); }
+.gtg-main-area:has(.gtg-content--coach) .gtg-header-page { color: var(--gtg-text); }
+
+/* ---- Pestañas de sección (Equipo / Bienestar, Conexiones / Permisos) ----
+   Barra propia bajo el encabezado, alineada con el contenido y sin rayas encima. */
+.gtg-tabs {
+  display: flex; gap: 4px; margin: 0 0 22px; padding: 4px; width: fit-content; max-width: 100%;
+  border: 1px solid var(--gtg-line-strong); border-radius: 999px; background: var(--gtg-surface); overflow-x: auto; scrollbar-width: none;
+}
+.gtg-tabs::-webkit-scrollbar { display: none; }
+.gtg-tabs__tab { min-height: 38px; padding: 0 20px; color: var(--gtg-text-2); font-size: .875rem; transition: background .15s, color .15s; }
+.gtg-tabs__tab:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.gtg-tabs__tab.is-active { background: rgba(0, 214, 203, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 214, 203, .6); }
+.gtg-tabs__tab:focus-visible { outline: 2px solid var(--gtg-teal); outline-offset: 2px; }
+
+/* ---- Contenido: tarjetas, tablas, formularios ---- */
+.gtg-content { background: transparent; color: var(--gtg-text); }
+.gtg-content h1, .gtg-content h2, .gtg-content h3, .gtg-content h4 { color: var(--gtg-text); }
+.gtg-content a { color: var(--gtg-teal-soft); }
+.gtg-content label { color: var(--gtg-text-2); }
+.gtg-content input, .gtg-content select, .gtg-content textarea {
+  background: var(--gtg-surface-2); color: var(--gtg-text); border: 1px solid var(--gtg-line-strong);
+}
+.gtg-content input::placeholder, .gtg-content textarea::placeholder { color: var(--gtg-text-3); }
+.gtg-content input:focus, .gtg-content select:focus, .gtg-content textarea:focus { outline: none; border-color: var(--gtg-teal); box-shadow: var(--ring); }
+.gtg-content option { background: var(--gtg-surface-2); color: var(--gtg-text); }
+.gtg-content table { color: var(--gtg-text); }
+.gtg-content th { color: var(--gtg-text-2); background: var(--gtg-surface-2); }
+.gtg-content td { border-color: var(--gtg-line); }
+.gtg-content hr { border-color: var(--gtg-line); }
+.gtg-content code, .gtg-content pre { background: var(--gtg-surface-2); color: var(--gtg-teal-soft); border-color: var(--gtg-line); }
+
+/* Menú lateral: contraste del texto secundario */
+.gtg-sidebar { --sidebar-text: #aab9b6; }
+.gtg-nav-section-label, .gtg-nav-label { color: #8ea3a0; }
+
+/* Avisos de error con acción de recuperación (antes rojo oscuro sobre oscuro) */
+.gtg-retry { color: #fecaca; background: rgba(239, 68, 68, .12); border-color: rgba(248, 113, 113, .45); }
+.gtg-retry__button:hover:not(:disabled) { background: rgba(248, 113, 113, .16); }
+
+/* ---- Subnavegación de sección: banda propia a todo el ancho, sin superponerse con las portadas ---- */
+.gtg-subnav { margin: -30px -32px 24px; padding: 12px 32px; background: rgba(255, 255, 255, .025); border-bottom: 1px solid var(--gtg-line); }
+.gtg-subnav .gtg-tabs { margin: 0; }
+.gtg-subnav + .gtg-business-wellbeing .gtg-business-hero { margin-top: -24px; }
+.gtg-business-hero { border-bottom: 0; }
+@media (max-width: 768px) {
+  .gtg-subnav { margin: -18px -14px 18px; padding: 10px 14px; }
+  .gtg-subnav + .gtg-business-wellbeing .gtg-business-hero { margin-top: -18px; margin-left: -14px; margin-right: -14px; }
+}
+
+/* ============================================================
+   Superficies que estaban pensadas para fondo claro: ahora usan
+   tintes translúcidos de la paleta oscura y textos con contraste AA.
+   ============================================================ */
+.gtg-panel-card, .gtg-metric-card, .gtg-smartwatch-card, .gtg-app-gym-card, .gtg-chart-card, .gtg-stat-card,
+.gtg-table-container, .gtg-integration-card, .gtg-application-form, .gtg-application-row, .gtg-consent-card,
+.gtg-consent-history-panel, .gtg-action-card, .gtg-notif-alert-card, .gtg-bmi-input-card, .gtg-progress-stat,
+.gtg-progress-breaks, .gtg-progress-badges, .gtg-integrations-summary span, .gtg-consent-summary span, .gtg-filter-chip {
+  background: var(--gtg-surface); border-color: var(--gtg-line); color: var(--gtg-text);
+}
+.gtg-smartwatch-card-chevron, .gtg-smartwatch-detail-item, .gtg-app-gym-card.is-empty, .gtg-application-client,
+.gtg-badge.disconnected, .gtg-smartwatch-detail-value.is-normal, .gtg-app-gym-track { background: var(--gtg-surface-2); color: var(--gtg-text-2); }
+.gtg-app-gym-track { background: rgba(255, 255, 255, .12); }
+.gtg-field input, .gtg-field textarea { background: var(--gtg-surface-2); color: var(--gtg-text); }
+.gtg-row-selected td { background: rgba(0, 214, 203, .1) !important; }
+.gtg-connect-row:hover { background: rgba(255, 255, 255, .05); }
+
+/* Iconos y chips de color: tinte translúcido + texto claro */
+.gtg-metric-icon.blue, .gtg-stat-icon-wrap.blue, .gtg-smartwatch-detail-value.is-info, .gtg-app-gym-status, .gtg-consent-scopes span, .gtg-http-method.post { background: rgba(96, 165, 250, .16); color: #bfdbfe; }
+.gtg-metric-icon.green, .gtg-stat-icon-wrap.green, .gtg-smartwatch-detail-value.is-good, .gtg-progress-header strong, .gtg-dynamic-live-pill, .gtg-action-card-icon.teal, .gtg-http-method.get, .gtg-badge.connected, .gtg-btn-success { background: rgba(16, 185, 129, .16); color: #6ee7b7; }
+.gtg-metric-icon.yellow, .gtg-stat-icon-wrap.yellow, .gtg-smartwatch-error, .gtg-smartwatch-detail-value.is-warning, .gtg-badge.pending_review, .gtg-consent-status.pending, .gtg-http-method.put { background: rgba(245, 158, 11, .16); color: #fcd34d; }
+.gtg-metric-icon.purple, .gtg-stat-icon-wrap.purple, .gtg-progress-badge-list strong, .gtg-badge.timeout { background: rgba(167, 139, 250, .16); color: #ddd6fe; }
+.gtg-smartwatch-detail-value.is-danger, .gtg-app-gym-status.is-error, .gtg-badge.unauthorized, .gtg-badge.syncing_error, .gtg-notif-alert-card-icon { background: rgba(248, 113, 113, .16); color: #fecaca; }
+.gtg-consent-status.rejected, .gtg-consent-status.revoked { background: rgba(255, 255, 255, .1); color: var(--gtg-text-2); }
+.gtg-consent-status.authorized { color: #6ee7b7; }
+.gtg-integration-provider-mark { background: rgba(129, 140, 248, .18); color: #c7d2fe; }
+.gtg-secret-box { background: rgba(16, 185, 129, .1); border-color: rgba(52, 211, 153, .4); }
+.gtg-secret-box code, .gtg-application-client code { color: #a7f3d0; background: transparent; }
+.gtg-badge.syncing { color: #fcd34d; } .gtg-badge.error, .gtg-badge.failed { color: #fecaca; }
+.gtg-bmi-input-card span, .gtg-bmi-value span { color: var(--gtg-text-2); }
+.gtg-bmi-value strong { color: var(--gtg-text); }
+.gtg-bmi-scale li.is-active { background: var(--gtg-surface-3); }
+
+/* Botones: jerarquía clara (principal turquesa con texto oscuro, secundario contorno, peligro rojo) */
+.gtg-btn { font-weight: 700; }
+.gtg-btn-primary { background: linear-gradient(135deg, var(--gtg-teal), #12b8ae); color: #04100f; border: 1px solid transparent; box-shadow: 0 6px 18px rgba(0, 214, 203, .22); }
+.gtg-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #3fe0d2, var(--gtg-teal)); color: #04100f; }
+.gtg-btn-secondary { background: rgba(255, 255, 255, .06); color: var(--gtg-text); border: 1px solid var(--gtg-line-strong); }
+.gtg-btn-secondary:hover:not(:disabled) { background: rgba(0, 214, 203, .14); border-color: var(--gtg-teal); color: #fff; }
+.gtg-btn-danger { background: rgba(248, 113, 113, .12); color: #fecaca; border: 1px solid rgba(248, 113, 113, .45); }
+.gtg-btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, .22); color: #fff; }
+.gtg-btn:focus-visible { outline: 2px solid var(--gtg-teal); outline-offset: 2px; }
+.gtg-btn:disabled { opacity: .5; cursor: not-allowed; }
+.gtg-table-action-btn { background: rgba(255, 255, 255, .06); color: var(--gtg-text); border-color: var(--gtg-line-strong); }
+.gtg-table-action-btn:hover:not(:disabled) { background: rgba(0, 214, 203, .14); color: #fff; border-color: var(--gtg-teal); }
+.gtg-filter-chip { color: var(--gtg-text-2); }
+.gtg-filter-chip:hover, .gtg-filter-chip.active { background: rgba(0, 214, 203, .14); color: #fff; border-color: var(--gtg-teal); }
+
+/* ============================================================
+   Documentación pública: misma cabecera y paleta que la portada
+   ============================================================ */
+.gtg-docs { min-height: 100vh; color: var(--gtg-text); background: linear-gradient(180deg, rgba(0, 214, 203, .1) 0%, transparent 22%), radial-gradient(circle at 50% 0%, rgba(227, 194, 105, .1), transparent 30%), var(--gtg-canvas); }
+.gtg-docs a { color: inherit; }
+.gtg-docs .gtg-home-brand small { font-weight: 600; font-size: .8rem; color: var(--gtg-text-2); margin-left: 2px; }
+.gtg-docs .gtg-home-nav-links a { color: #d9e7e5; text-decoration: none; }
+.gtg-docs .gtg-home-nav-links a.gtg-home-login { color: #04100f; }
+.gtg-docs-shell { max-width: 1120px; margin: 0 auto; padding: 40px clamp(18px, 4vw, 40px) 80px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+.gtg-docs-aside { position: sticky; top: 96px; }
+.gtg-docs-nav__title { margin: 0 0 8px; color: var(--gtg-text-3); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.gtg-docs-nav ul { display: grid; gap: 2px; border-left: 1px solid var(--gtg-line); }
+.gtg-docs-nav a { display: flex; align-items: center; min-height: 36px; margin-left: -1px; padding: 6px 14px; border-left: 2px solid transparent; color: var(--gtg-text-2); font-size: .88rem; font-weight: 600; text-decoration: none; border-radius: 0 8px 8px 0; }
+.gtg-docs-nav a:hover { color: #fff; background: rgba(255, 255, 255, .05); border-left-color: var(--gtg-teal); }
+.gtg-docs-main h1 { margin: 10px 0 12px; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; color: #fff; }
+.gtg-docs-main .gtg-home-kicker { color: var(--gtg-teal); font-size: .74rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.gtg-docs-lead { max-width: 62ch; margin: 0 0 28px; color: var(--gtg-text-2); font-size: 1.02rem; line-height: 1.65; }
+.gtg-docs-card { margin: 0 0 18px; padding: 24px 26px; border: 1px solid var(--gtg-line); border-radius: 16px; background: linear-gradient(180deg, var(--gtg-surface-2), var(--gtg-surface)); scroll-margin-top: 96px; }
+.gtg-docs-card h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--gtg-gold); letter-spacing: -.01em; }
+.gtg-docs-card p { margin: 0 0 10px; color: var(--gtg-text-2); line-height: 1.65; }
+.gtg-docs-card p:last-child { margin-bottom: 0; }
+.gtg-docs-endpoint { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--gtg-line); border-radius: 10px; background: rgba(0, 0, 0, .28); }
+.gtg-docs-endpoint code { color: var(--gtg-teal-soft); background: transparent; font-family: var(--font-mono); font-size: .86rem; word-break: break-all; }
+.gtg-docs-endpoint__note { color: var(--gtg-text-3); font-size: .82rem; }
+.gtg-docs-method { min-width: 52px; padding: 3px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: .72rem; font-weight: 800; text-align: center; letter-spacing: .04em; }
+.gtg-docs-method--get { background: rgba(16, 185, 129, .18); color: #6ee7b7; }
+.gtg-docs-method--post { background: rgba(96, 165, 250, .18); color: #bfdbfe; }
+.gtg-docs-method--put, .gtg-docs-method--patch { background: rgba(245, 158, 11, .18); color: #fcd34d; }
+.gtg-docs-method--delete { background: rgba(248, 113, 113, .18); color: #fecaca; }
+@media (max-width: 860px) {
+  .gtg-docs-shell { grid-template-columns: 1fr; gap: 18px; padding-top: 24px; }
+  .gtg-docs-aside { position: static; }
+  .gtg-docs-nav ul { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-left: 0; }
+  .gtg-docs-nav a { border-left: 0; border: 1px solid var(--gtg-line); border-radius: 8px; }
+  .gtg-docs .gtg-home-nav-links a:not(.gtg-home-login) { display: none; }
+}

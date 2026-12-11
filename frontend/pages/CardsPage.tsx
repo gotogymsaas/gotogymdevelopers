@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { GoToGymDeveloperConsole } from '../components/GoToGymDeveloperConsole';
-import { getUserRole } from '../auth/rbac';
+import { getUserRole, isPersonalSpaceSession } from '../auth/rbac';
 import type { SmartwatchMetricId } from '../types/types';
 
 interface CardsPageProps {
@@ -42,7 +42,7 @@ const CardsPage: React.FC<CardsPageProps> = ({ onLogout }) => {
     navigate('/', { replace: true });
   };
 
-  if (role !== 'user') {
+  if (!isPersonalSpaceSession(role)) {
     return <Navigate to="/dashboard" replace />;
   }
 
