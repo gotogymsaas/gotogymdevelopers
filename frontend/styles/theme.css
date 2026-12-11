@@ -8,39 +8,43 @@
   color-scheme: dark;
 
   /* Marca */
-  --gtg-teal: #00d6cb;
+  --gtg-teal: #0fbfb0;
   --gtg-teal-soft: #3fe0d2;
-  --gtg-gold: #e3c269;
+  --gtg-gold: #d4b46a;
   --gtg-gold-deep: #c9a24a;
 
   /* Superficies (de más profunda a más elevada) */
-  --gtg-canvas: #050909;
-  --gtg-surface: #0b1514;
-  --gtg-surface-2: #102120;
-  --gtg-surface-3: #16302e;
+  --gtg-canvas: #101012;
+  --sidebar-bg: #0b0b0d;
+  --sidebar-hover: #1c1c20;
+  --sidebar-border: rgba(255, 255, 255, .08);
+  --gtg-zafiro: #17375c;
+  --gtg-surface: #17171a;
+  --gtg-surface-2: #1e1e22;
+  --gtg-surface-3: #27272c;
   --gtg-line: rgba(255, 255, 255, .1);
   --gtg-line-strong: rgba(255, 255, 255, .18);
 
   /* Texto: todos cumplen 4.5:1 sobre --gtg-surface */
-  --gtg-text: #eef6f5;
-  --gtg-text-2: #b9c9c6;
-  --gtg-text-3: #93a6a3;
+  --gtg-text: #f8f9fa;
+  --gtg-text-2: #c9ccd1;
+  --gtg-text-3: #a2a6ad;
 
   /* Variables históricas de la consola, ahora oscuras */
   --bg: var(--gtg-canvas);
   --card-bg: var(--gtg-surface);
   --border: var(--gtg-line);
   --border-light: rgba(255, 255, 255, .06);
-  --header-bg: rgba(5, 9, 9, .9);
+  --header-bg: rgba(16, 16, 18, .92);
   --text: var(--gtg-text);
   --text-muted: var(--gtg-text-2);
   --text-light: var(--gtg-text-3);
 
-  --primary: #19c3b8;
+  --primary: #0fbfb0;
   --primary-light: var(--gtg-teal-soft);
-  --primary-dark: #12a39a;
-  --primary-faint: rgba(0, 214, 203, .1);
-  --ring: 0 0 0 3px rgba(0, 214, 203, .28);
+  --primary-dark: #0c9b90;
+  --primary-faint: rgba(15, 191, 176, .1);
+  --ring: 0 0 0 3px rgba(15, 191, 176, .28);
 
   --success: #34d399;
   --success-bg: rgba(16, 185, 129, .14);
@@ -57,7 +61,7 @@
 
 html, body, #root { background: var(--gtg-canvas); color: var(--gtg-text); }
 body { color-scheme: dark; }
-::selection { background: rgba(0, 214, 203, .35); color: #fff; }
+::selection { background: rgba(15, 191, 176, .35); color: #fff; }
 
 /* ---- Estructura: barra superior y área principal ---- */
 .gtg-app, .gtg-main-area { background: var(--gtg-canvas); }
@@ -77,13 +81,13 @@ body { color-scheme: dark; }
   background: rgba(255, 255, 255, .05); border-color: var(--gtg-line-strong); color: var(--gtg-text);
 }
 .gtg-header-toggle:hover, .gtg-header-btn:hover {
-  background: rgba(0, 214, 203, .12); border-color: var(--gtg-teal); color: #fff; box-shadow: var(--ring);
+  background: rgba(15, 191, 176, .12); border-color: var(--gtg-teal); color: #fff; box-shadow: var(--ring);
 }
 /* "Cerrar sesión" como botón de texto con altura igual al resto de acciones (antes se partía en dos líneas) */
 .gtg-header-actions .gtg-header-btn { width: auto; min-width: 0; height: 36px; padding: 0 14px; white-space: nowrap; font: inherit; font-size: .8rem; font-weight: 700; }
 .gtg-header-avatar { width: 36px; height: 36px; background: linear-gradient(135deg, var(--gtg-teal), var(--gtg-gold)); color: #04100f; }
 .gtg-header[data-experience="business"] .gtg-header-brand { color: var(--gtg-text); }
-.gtg-header[data-experience="business"] .gtg-header-brand::before { color: var(--gtg-gold); background: rgba(227, 194, 105, .16); border: 1px solid rgba(227, 194, 105, .35); }
+.gtg-header[data-experience="business"] .gtg-header-brand::before { color: var(--gtg-gold); background: rgba(212, 180, 106, .16); border: 1px solid rgba(212, 180, 106, .35); }
 /* El coach y las páginas de panel usan el mismo encabezado que el resto */
 .gtg-main-area:has(.gtg-content--coach) .gtg-header,
 .gtg-main-area-dashboard-home .gtg-header { background: var(--header-bg); border-bottom-color: var(--gtg-line); }
@@ -99,7 +103,7 @@ body { color-scheme: dark; }
 .gtg-tabs::-webkit-scrollbar { display: none; }
 .gtg-tabs__tab { min-height: 38px; padding: 0 20px; color: var(--gtg-text-2); font-size: .875rem; transition: background .15s, color .15s; }
 .gtg-tabs__tab:hover { color: #fff; background: rgba(255, 255, 255, .06); }
-.gtg-tabs__tab.is-active { background: rgba(0, 214, 203, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(0, 214, 203, .6); }
+.gtg-tabs__tab.is-active { background: rgba(15, 191, 176, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(15, 191, 176, .6); }
 .gtg-tabs__tab:focus-visible { outline: 2px solid var(--gtg-teal); outline-offset: 2px; }
 
 /* ---- Contenido: tarjetas, tablas, formularios ---- */
@@ -151,7 +155,7 @@ body { color-scheme: dark; }
 .gtg-badge.disconnected, .gtg-smartwatch-detail-value.is-normal, .gtg-app-gym-track { background: var(--gtg-surface-2); color: var(--gtg-text-2); }
 .gtg-app-gym-track { background: rgba(255, 255, 255, .12); }
 .gtg-field input, .gtg-field textarea { background: var(--gtg-surface-2); color: var(--gtg-text); }
-.gtg-row-selected td { background: rgba(0, 214, 203, .1) !important; }
+.gtg-row-selected td { background: rgba(15, 191, 176, .1) !important; }
 .gtg-connect-row:hover { background: rgba(255, 255, 255, .05); }
 
 /* Iconos y chips de color: tinte translúcido + texto claro */
@@ -172,23 +176,23 @@ body { color-scheme: dark; }
 
 /* Botones: jerarquía clara (principal turquesa con texto oscuro, secundario contorno, peligro rojo) */
 .gtg-btn { font-weight: 700; }
-.gtg-btn-primary { background: linear-gradient(135deg, var(--gtg-teal), #12b8ae); color: #04100f; border: 1px solid transparent; box-shadow: 0 6px 18px rgba(0, 214, 203, .22); }
+.gtg-btn-primary { background: linear-gradient(135deg, var(--gtg-teal), #12b8ae); color: #04100f; border: 1px solid transparent; box-shadow: 0 6px 18px rgba(15, 191, 176, .22); }
 .gtg-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #3fe0d2, var(--gtg-teal)); color: #04100f; }
 .gtg-btn-secondary { background: rgba(255, 255, 255, .06); color: var(--gtg-text); border: 1px solid var(--gtg-line-strong); }
-.gtg-btn-secondary:hover:not(:disabled) { background: rgba(0, 214, 203, .14); border-color: var(--gtg-teal); color: #fff; }
+.gtg-btn-secondary:hover:not(:disabled) { background: rgba(15, 191, 176, .14); border-color: var(--gtg-teal); color: #fff; }
 .gtg-btn-danger { background: rgba(248, 113, 113, .12); color: #fecaca; border: 1px solid rgba(248, 113, 113, .45); }
 .gtg-btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, .22); color: #fff; }
 .gtg-btn:focus-visible { outline: 2px solid var(--gtg-teal); outline-offset: 2px; }
 .gtg-btn:disabled { opacity: .5; cursor: not-allowed; }
 .gtg-table-action-btn { background: rgba(255, 255, 255, .06); color: var(--gtg-text); border-color: var(--gtg-line-strong); }
-.gtg-table-action-btn:hover:not(:disabled) { background: rgba(0, 214, 203, .14); color: #fff; border-color: var(--gtg-teal); }
+.gtg-table-action-btn:hover:not(:disabled) { background: rgba(15, 191, 176, .14); color: #fff; border-color: var(--gtg-teal); }
 .gtg-filter-chip { color: var(--gtg-text-2); }
-.gtg-filter-chip:hover, .gtg-filter-chip.active { background: rgba(0, 214, 203, .14); color: #fff; border-color: var(--gtg-teal); }
+.gtg-filter-chip:hover, .gtg-filter-chip.active { background: rgba(15, 191, 176, .14); color: #fff; border-color: var(--gtg-teal); }
 
 /* ============================================================
    Documentación pública: misma cabecera y paleta que la portada
    ============================================================ */
-.gtg-docs { min-height: 100vh; color: var(--gtg-text); background: linear-gradient(180deg, rgba(0, 214, 203, .1) 0%, transparent 22%), radial-gradient(circle at 50% 0%, rgba(227, 194, 105, .1), transparent 30%), var(--gtg-canvas); }
+.gtg-docs { min-height: 100vh; color: var(--gtg-text); background: linear-gradient(180deg, rgba(15, 191, 176, .1) 0%, transparent 22%), radial-gradient(circle at 50% 0%, rgba(212, 180, 106, .1), transparent 30%), var(--gtg-canvas); }
 .gtg-docs a { color: inherit; }
 .gtg-docs .gtg-home-brand small { font-weight: 600; font-size: .8rem; color: var(--gtg-text-2); margin-left: 2px; }
 .gtg-docs .gtg-home-nav-links a { color: #d9e7e5; text-decoration: none; }
@@ -221,3 +225,9 @@ body { color-scheme: dark; }
   .gtg-docs-nav a { border-left: 0; border: 1px solid var(--gtg-line); border-radius: 8px; }
   .gtg-docs .gtg-home-nav-links a:not(.gtg-home-login) { display: none; }
 }
+
+/* Menú lateral con el grafito de la marca en ambas experiencias */
+.gtg-sidebar { background: linear-gradient(180deg, #0e0e10 0%, #0a0a0c 100%); border-right: 1px solid var(--sidebar-border); }
+.gtg-nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+.gtg-sidebar-user-name { color: var(--gtg-text); }
+.gtg-sidebar-user-role { color: var(--gtg-text-3); }

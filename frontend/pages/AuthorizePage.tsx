@@ -63,8 +63,8 @@ const AuthorizePage: React.FC = () => {
           <ul>{outcome.scopes.map(scope => <li key={scope}>{SCOPE_LABELS[scope] ?? scope}</li>)}</ul>
           <p style={{ color: '#b8b8b8' }}>Puedes revocar este acceso cuando quieras en Consentimientos.</p>
           <div style={{ display: 'flex', gap: '10px' }}>
-            <button type="button" disabled={busy} onClick={() => { void decide(true); }} style={{ ...button, background: '#e3c269', color: '#111' }}>Autorizar</button>
-            <button type="button" disabled={busy} onClick={() => { void decide(false); }} style={{ ...button, background: 'transparent', color: '#fff', border: '1px solid #00d6cb' }}>Cancelar</button>
+            <button type="button" disabled={busy} onClick={() => { void decide(true); }} style={{ ...button, background: '#d4b46a', color: '#111' }}>Autorizar</button>
+            <button type="button" disabled={busy} onClick={() => { void decide(false); }} style={{ ...button, background: 'transparent', color: '#fff', border: '1px solid #0fbfb0' }}>Cancelar</button>
           </div>
         </>
       )}
@@ -72,7 +72,7 @@ const AuthorizePage: React.FC = () => {
   );
 };
 
-const shell: React.CSSProperties = { maxWidth: '520px', margin: '0 auto', padding: '48px 20px', color: '#f1f1f1', minHeight: '100vh', background: '#070d0d', boxShadow: '0 0 0 100vmax #070d0d', clipPath: 'inset(0 -100vmax)' };
+const shell: React.CSSProperties = { maxWidth: '520px', margin: '0 auto', padding: '48px 20px', color: '#f1f1f1', minHeight: '100vh', background: '#101012', boxShadow: '0 0 0 100vmax #101012', clipPath: 'inset(0 -100vmax)' };
 const button: React.CSSProperties = { minHeight: '46px', padding: '0 24px', borderRadius: '999px', border: 'none', fontWeight: 800, cursor: 'pointer' };
 
 export default AuthorizePage;

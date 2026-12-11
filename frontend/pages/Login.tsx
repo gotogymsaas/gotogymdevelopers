@@ -32,7 +32,7 @@ const formCardStyle: React.CSSProperties = {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   marginTop: '8px',
-  border: '1px solid rgba(0, 214, 203, 0.35)',
+  border: '1px solid rgba(15, 191, 176, 0.35)',
   borderRadius: '12px',
   padding: '13px 15px',
   fontSize: '0.98rem',
@@ -137,10 +137,10 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             width: '200px',
             height: '200px',
             borderRadius: '50%',
-            border: '3px solid #00d6cb',
+            border: '3px solid #0fbfb0',
             display: 'grid',
             placeItems: 'center',
-            boxShadow: '0 0 36px rgba(0, 214, 203, 0.35), 0 0 80px rgba(0, 214, 203, 0.12)',
+            boxShadow: '0 0 36px rgba(15, 191, 176, 0.35), 0 0 80px rgba(15, 191, 176, 0.12)',
             marginTop: '2px',
             marginBottom: '78px',
           }}
@@ -193,10 +193,10 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             aria-describedby="identity-status"
             style={{
               ...inputStyle, minHeight: '60px', borderRadius: '999px',
-              border: '2px solid #00d6cb', fontWeight: 800, color: '#ffffff',
+              border: '2px solid #0fbfb0', fontWeight: 800, color: '#ffffff',
               cursor: !identityStarting && !isSubmitting ? 'pointer' : 'not-allowed',
               opacity: identityStarting || isSubmitting ? 0.65 : 1,
-              background: 'rgba(0, 214, 203, 0.09)',
+              background: 'rgba(15, 191, 176, 0.09)',
             }}
           >
             {identityStarting ? 'Conectando...' : 'Continuar con GoToGym'}
@@ -249,13 +249,13 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
               minHeight: '60px',
               padding: '14px 18px',
               borderRadius: '999px',
-              border: '2px solid #e3c269',
+              border: '2px solid #d4b46a',
               fontSize: '1rem',
               fontWeight: 800,
-              background: isSubmitting ? 'rgba(227, 194, 105, 0.15)' : 'transparent',
-              color: '#e3c269',
+              background: isSubmitting ? 'rgba(212, 180, 106, 0.15)' : 'transparent',
+              color: '#d4b46a',
               cursor: isSubmitting ? 'not-allowed' : 'pointer',
-              boxShadow: '0 0 18px rgba(227, 194, 105, 0.22)',
+              boxShadow: '0 0 18px rgba(212, 180, 106, 0.22)',
             }}
           >
             {isSubmitting ? 'Iniciando...' : 'Iniciar sesión'}
