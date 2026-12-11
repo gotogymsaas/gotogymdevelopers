@@ -74,6 +74,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   });
   const changeWorkspace = (next: Workspace) => {
     setMobileNavOpen(false);
+    coach.closeDrawer();
     setWorkspaceState(next);
     window.sessionStorage.setItem('gtg_workspace', next);
     navigate('/dashboard');
