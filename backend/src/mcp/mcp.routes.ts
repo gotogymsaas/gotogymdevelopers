@@ -97,6 +97,12 @@ mcpRouter.post('/mcp', async (req, res) => {
       return res.json(rpcResult(id, {
         tools: MCP_TOOLS.filter(available).map(({ name, title, description, inputSchema }) => ({
           name, title, description, inputSchema,
+          // The HR chat can persist a conversation and the report endpoint creates an artifact.
+          annotations: {
+            readOnlyHint: name.startsWith('get_'),
+            destructiveHint: false,
+            openWorldHint: false,
+          },
         })),
       }));
     }

@@ -21,6 +21,13 @@ describe('MCP con sesión GoToGym', () => {
     const names = res.body.result.tools.map((t: { name: string }) => t.name);
     expect(names).toEqual(expect.arrayContaining(['get_happiness_aggregate', 'get_adoption_metrics', 'get_active_breaks_report', 'get_corporate_wellbeing', 'query_quantum_coach_rrhh', 'generate_business_report', 'get_my_coach_context', 'get_integration_documentation']));
     expect(names).not.toContain('get_aggregate_metrics');
+    for (const tool of res.body.result.tools) {
+      expect(tool.annotations).toEqual({
+        readOnlyHint: !['query_quantum_coach_rrhh', 'generate_business_report'].includes(tool.name),
+        destructiveHint: false,
+        openWorldHint: false,
+      });
+    }
   });
 
   it('reenvía la consulta a la API central con el token del usuario', async () => {
