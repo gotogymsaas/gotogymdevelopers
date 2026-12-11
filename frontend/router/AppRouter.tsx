@@ -6,6 +6,7 @@ import Dashboard from '../pages/Dashboard';
 import CardsPage from '../pages/CardsPage';
 import SmartwatchPage from '../pages/SmartwatchPage';
 import AppGoToGymPage from '../pages/AppGoToGymPage';
+import MemoryPage from '../pages/MemoryPage';
 import BusinessWellbeingPage from '../pages/BusinessWellbeingPage';
 import BusinessMembersPage from '../pages/BusinessMembersPage';
 import CoachRRHHPage from '../pages/CoachRRHHPage';
@@ -65,6 +66,14 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
         element={(
           <ProtectedRoute allowedRoles={['user', 'gym']}>
             <AppGoToGymPage onLogout={onLogout} />
+          </ProtectedRoute>
+        )}
+      />
+      <Route
+        path="/memory"
+        element={(
+          <ProtectedRoute allowedRoles={['user', 'gym']}>
+            <MemoryPage onLogout={onLogout} />
           </ProtectedRoute>
         )}
       />

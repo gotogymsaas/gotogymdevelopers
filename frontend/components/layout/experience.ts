@@ -13,6 +13,7 @@ export type SectionKey =
   | 'coach-rrhh'
   | 'smartwatch'
   | 'app-gotogym'
+  | 'memory'
   | 'cards'
   | 'integrations'
   | 'applications'
@@ -40,10 +41,12 @@ export const EXPERIENCE_COPY: Record<Experience, ExperienceCopy> = {
       dashboard: 'Inicio',
       'app-gotogym': 'Mi progreso',
       smartwatch: 'Mis dispositivos',
+      memory: 'Mi memoria',
       integrations: 'Mis conexiones',
     },
     sections: {
       dashboard: { title: 'Inicio', desc: 'Habla con tu Quantum Coach' },
+      memory: { title: 'Mi memoria', desc: 'Lo que Quantum Coach recuerda de ti, bajo tu control' },
       'app-gotogym': { title: 'Mi progreso', desc: 'Tu bienestar y tus hábitos en un solo lugar' },
       smartwatch: { title: 'Mis dispositivos', desc: 'Tus relojes y apps de salud conectados' },
       integrations: { title: 'Mis conexiones', desc: 'Qué conectas a tu cuenta y quién puede ver tu información' },
