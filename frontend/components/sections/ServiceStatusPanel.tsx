@@ -16,12 +16,12 @@ const SERVICES: ServiceRow[] = [
 ];
 
 const LABEL: Record<ServiceState, { text: string; color: string }> = {
-  available: { text: 'Disponible', color: '#00d6cb' },
+  available: { text: 'Disponible', color: '#0fbfb0' },
   pending: { text: 'Pendiente', color: '#b8b8b8' },
 };
 
 export const ServiceStatusPanel: React.FC = () => (
-  <section aria-labelledby="service-status-title" style={{ border: '1px solid rgba(0, 214, 203, 0.3)', borderRadius: '14px', padding: '16px', margin: '0 0 20px' }}>
+  <section aria-labelledby="service-status-title" style={{ border: '1px solid rgba(15, 191, 176, 0.3)', borderRadius: '14px', padding: '16px', margin: '0 0 20px' }}>
     <h2 id="service-status-title" style={{ margin: '0 0 4px', fontSize: '1.05rem' }}>Estado de los servicios</h2>
     <p style={{ margin: '0 0 12px', color: '#b8b8b8', fontSize: '0.88rem' }}>Qué está disponible, y qué sigue pendiente.</p>
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '8px' }}>
