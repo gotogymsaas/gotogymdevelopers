@@ -458,3 +458,10 @@ export const loginWithApi = async (email: string, password: string): Promise<Aut
     return null;
   }
 };
+
+/** True when the current session shows a person's own space: a person's account, or a company account that switched to its personal space. */
+export const isPersonalSpaceSession = (role: UserRole | null | undefined): boolean => {
+  if (role === 'user') return true;
+  if (role !== 'gym' || typeof window === 'undefined') return false;
+  return window.sessionStorage.getItem('gtg_workspace') === 'personal';
+};

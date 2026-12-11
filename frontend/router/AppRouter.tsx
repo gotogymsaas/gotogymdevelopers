@@ -55,7 +55,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route
         path="/smartwatch"
         element={(
-          <ProtectedRoute allowedRoles={['user']}>
+          <ProtectedRoute allowedRoles={['user', 'gym']}>
             <SmartwatchPage onLogout={onLogout} />
           </ProtectedRoute>
         )}
@@ -63,7 +63,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route
         path="/app-gotogym"
         element={(
-          <ProtectedRoute allowedRoles={['user']}>
+          <ProtectedRoute allowedRoles={['user', 'gym']}>
             <AppGoToGymPage onLogout={onLogout} />
           </ProtectedRoute>
         )}
@@ -119,7 +119,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route
         path="/cards"
         element={(
-          <ProtectedRoute allowedRoles={['user']}>
+          <ProtectedRoute allowedRoles={['user', 'gym']}>
             <CardsPage onLogout={onLogout} />
           </ProtectedRoute>
         )}

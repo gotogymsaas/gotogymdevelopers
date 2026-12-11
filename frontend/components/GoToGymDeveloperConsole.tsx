@@ -465,7 +465,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     if (!tabs) return body;
     return (
       <>
-        <SectionTabs tabs={tabs.tabs} label={tabs.label} />
+        <div className="gtg-subnav"><SectionTabs tabs={tabs.tabs} label={tabs.label} /></div>
         {body}
       </>
     );
