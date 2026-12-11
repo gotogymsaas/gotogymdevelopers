@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { CoachChatError, requestBusinessReport, sendCoachMessage, type CoachScope } from '../../src/services/coachChatService';
 import { getBusinessMembers } from '../../src/services/businessMembersService';
 
@@ -12,77 +12,79 @@ export interface CoachMessage {
   warnings?: string[];
 }
 
-interface CoachState {
+interface ConversationState {
   messages: CoachMessage[];
   sending: boolean;
-  reporting: boolean;
   error: string;
+  send: (text: string) => Promise<void>;
+  retry: () => Promise<void>;
+  reset: () => void;
+}
+
+interface CoachState extends ConversationState {
+  reporting: boolean;
   drawerOpen: boolean;
   noticeAccepted: boolean;
   organizationName: string;
   loadOrganization: () => void;
-  send: (text: string, scope?: CoachScope) => Promise<void>;
-  retry: () => Promise<void>;
-  reset: () => void;
   downloadReport: () => Promise<void>;
   openDrawer: () => void;
   closeDrawer: () => void;
   acceptNotice: () => void;
 }
 
-const NOTICE_KEY = 'gtg_coach_notice_ok';
-const CoachContext = createContext<CoachState | null>(null);
+type SharedCoachState = Omit<CoachState, keyof ConversationState>;
+interface CoachContextValue extends SharedCoachState {
+  conversations: Record<CoachScope, ConversationState>;
+}
 
-export const useCoach = (): CoachState => {
+const NOTICE_KEY = 'gtg_coach_notice_ok';
+const CoachContext = createContext<CoachContextValue | null>(null);
+
+export const useCoach = (scope: CoachScope = 'business'): CoachState => {
   const value = useContext(CoachContext);
   if (!value) throw new Error('useCoach requiere CoachProvider');
-  return value;
+  const { conversations, ...shared } = value;
+  return { ...shared, ...conversations[scope] };
 };
 
 const friendly = (err: unknown, fallback: string) => (err instanceof CoachChatError ? err.message : fallback);
 
-export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+/** A separate thread per scope, independent of the currently visible panel.
+ * An in-flight answer can only update the thread that requested it.
+ */
+const useConversation = (scope: CoachScope, getOrganizationId: () => Promise<number | null>) => {
   const [messages, setMessages] = useState<CoachMessage[]>([]);
   const [sending, setSending] = useState(false);
-  const [reporting, setReporting] = useState(false);
   const [error, setError] = useState('');
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [noticeAccepted, setNoticeAccepted] = useState(() => {
-    try { return window.localStorage.getItem(NOTICE_KEY) === '1'; } catch { return false; }
-  });
-  const [organizationName, setOrganizationName] = useState('');
-  const organizationRequested = useRef(false);
-  const scopeRef = useRef<CoachScope>('business');
   const conversationId = useRef('');
-  const organizationId = useRef<number | null>(null);
-  const newConversation = (scope: CoachScope) => { conversationId.current = `developers-${scope}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; };
   const lastText = useRef('');
+  const pending = useRef(false);
+  const generation = useRef(0);
   const nextId = useRef(1);
 
-  const loadOrganization = useCallback(() => {
-    if (organizationRequested.current) return;
-    organizationRequested.current = true;
-    getBusinessMembers().then(result => { organizationId.current = result.organizationId; setOrganizationName(result.organizationName); }).catch(() => { organizationRequested.current = false; });
-  }, []);
-
-  const send = useCallback(async (text: string, scope: CoachScope = 'business') => {
+  const transmit = useCallback(async (text: string, append: boolean) => {
     const message = text.trim();
-    if (!message || sending) return;
-    if (scopeRef.current !== scope) {
-      // Each coach keeps its own conversation: never carry a business session into the personal chat.
-      scopeRef.current = scope;
-      conversationId.current = '';
-      setMessages([]);
-    }
+    if (!message || pending.current) return;
+    pending.current = true;
+    const requestGeneration = generation.current;
     lastText.current = message;
     setError('');
-    setMessages(current => [...current, { id: nextId.current++, role: 'user', text: message }]);
+    if (append) {
+      const userMessage: CoachMessage = { id: nextId.current++, role: 'user', text: message };
+      setMessages(current => [...current, userMessage]);
+    }
     setSending(true);
+    if (!conversationId.current) {
+      conversationId.current = `developers-${scope}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    const threadId = conversationId.current;
     try {
-      if (!conversationId.current) newConversation(scope);
-      if (scope === 'business' && !organizationId.current) organizationId.current = (await getBusinessMembers()).organizationId;
-      const reply = await sendCoachMessage(message, { conversationId: conversationId.current, organizationId: organizationId.current }, scope);
-      setMessages(current => [...current, {
+      const organizationId = scope === 'business' ? await getOrganizationId() : null;
+      if (generation.current !== requestGeneration) return;
+      const reply = await sendCoachMessage(message, { conversationId: threadId, organizationId }, scope);
+      if (generation.current !== requestGeneration) return;
+      const coachMessage: CoachMessage = {
         id: nextId.current++,
         role: 'coach',
         text: reply.text || 'No hay información suficiente para responder esta consulta.',
@@ -90,31 +92,69 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         riskFlags: reply.riskFlags,
         partial: reply.partial,
         warnings: reply.warnings,
-      }]);
+      };
+      setMessages(current => [...current, coachMessage]);
     } catch (err) {
-      setError(friendly(err, 'No se pudo completar la consulta.'));
+      if (generation.current === requestGeneration) setError(friendly(err, 'No se pudo completar la consulta.'));
     } finally {
-      setSending(false);
+      if (generation.current === requestGeneration) {
+        pending.current = false;
+        setSending(false);
+      }
     }
-  }, [sending]);
+  }, [scope, getOrganizationId]);
 
+  const send = useCallback((text: string) => transmit(text, true), [transmit]);
   const retry = useCallback(async () => {
-    if (!lastText.current) return;
-    // La consulta ya está en el historial: se vuelve a enviar sin duplicar el mensaje de la persona.
-    setMessages(current => current.slice(0, -1));
-    await send(lastText.current, scopeRef.current);
-  }, [send]);
+    if (lastText.current && error) await transmit(lastText.current, false);
+  }, [transmit, error]);
 
   const reset = useCallback(() => {
-    setMessages([]);
-    setError('');
+    // Ignore replies from a conversation that the user explicitly reset.
+    generation.current++;
+    pending.current = false;
     conversationId.current = '';
     lastText.current = '';
+    setMessages([]);
+    setError('');
+    setSending(false);
   }, []);
+
+  return { messages, sending, error, send, retry, reset };
+};
+
+export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [reporting, setReporting] = useState(false);
+  const [reportError, setReportError] = useState('');
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [noticeAccepted, setNoticeAccepted] = useState(() => {
+    try { return window.localStorage.getItem(NOTICE_KEY) === '1'; } catch { return false; }
+  });
+  const [organizationName, setOrganizationName] = useState('');
+  const organizationId = useRef<number | null>(null);
+  const organizationRequest = useRef<Promise<number | null> | null>(null);
+
+  const getOrganizationId = useCallback(() => {
+    if (organizationId.current) return Promise.resolve(organizationId.current);
+    if (!organizationRequest.current) {
+      organizationRequest.current = getBusinessMembers().then(result => {
+        organizationId.current = result.organizationId;
+        setOrganizationName(result.organizationName);
+        return result.organizationId;
+      }).finally(() => { organizationRequest.current = null; });
+    }
+    return organizationRequest.current;
+  }, []);
+
+  const loadOrganization = useCallback(() => { void getOrganizationId().catch(() => undefined); }, [getOrganizationId]);
+  const personal = useConversation('personal', getOrganizationId);
+  const business = useConversation('business', getOrganizationId);
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   const downloadReport = useCallback(async () => {
     if (reporting) return;
-    setError('');
+    setReportError('');
     setReporting(true);
     try {
       const { organizationId } = await getBusinessMembers();
@@ -127,7 +167,7 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       link.click();
       URL.revokeObjectURL(url);
     } catch (err) {
-      setError(friendly(err, 'No se pudo generar el informe.'));
+      setReportError(friendly(err, 'No se pudo generar el informe.'));
     } finally {
       setReporting(false);
     }
@@ -138,12 +178,20 @@ export const CoachProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try { window.localStorage.setItem(NOTICE_KEY, '1'); } catch { /* sin almacenamiento */ }
   }, []);
 
-  const value = useMemo<CoachState>(() => ({
-    messages, sending, reporting, error, drawerOpen, noticeAccepted, organizationName, loadOrganization,
-    send, retry, reset, downloadReport, acceptNotice,
-    openDrawer: () => setDrawerOpen(true),
-    closeDrawer: () => setDrawerOpen(false),
-  }), [messages, sending, reporting, error, drawerOpen, noticeAccepted, organizationName, loadOrganization, send, retry, reset, downloadReport, acceptNotice]);
+  const value: CoachContextValue = {
+    conversations: {
+      personal,
+      business: {
+        ...business,
+        error: business.error || reportError,
+        send: (text) => { setReportError(''); return business.send(text); },
+        reset: () => { setReportError(''); business.reset(); },
+        retry: () => business.error ? business.retry() : downloadReport(),
+      },
+    },
+    reporting, drawerOpen, noticeAccepted, organizationName, loadOrganization,
+    downloadReport, acceptNotice, openDrawer, closeDrawer,
+  };
 
   return <CoachContext.Provider value={value}>{children}</CoachContext.Provider>;
 };

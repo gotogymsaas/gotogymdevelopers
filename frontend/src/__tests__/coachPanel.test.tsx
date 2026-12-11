@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CoachProvider } from '../../components/coach/CoachContext';
 import { CoachPanel, firstNameOf } from '../../components/coach/CoachPanel';
@@ -140,5 +140,87 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
     wrap(<CoachPanel variant="page" />);
     fireEvent.click(screen.getByRole('button', { name: 'Reporte de Pausas activas' }));
     expect(await screen.findByText(/Respuesta parcial/)).toHaveTextContent('Sin datos de facturación.');
+  });
+});
+
+describe('Aislamiento visual de conversaciones por espacio', () => {
+  const reply = (text: string): chat.CoachReply => ({
+    text, sessionId: null, recommendations: [], riskFlags: [], partial: false, warnings: [],
+  });
+
+  const Spaces = () => {
+    const [scope, setScope] = React.useState<chat.CoachScope>('personal');
+    return <>
+      <button onClick={() => setScope('personal')}>Personal</button>
+      <button onClick={() => setScope('business')}>Empresarial</button>
+      <CoachPanel variant="page" scope={scope} />
+    </>;
+  };
+
+  it('cambia inmediatamente la vista, conserva cada historial y usa identificadores separados', async () => {
+    const spy = jest.spyOn(chat, 'sendCoachMessage')
+      .mockResolvedValueOnce(reply('Respuesta personal privada'))
+      .mockResolvedValueOnce(reply('Respuesta de empresa'))
+      .mockResolvedValueOnce(reply('Continúa mi conversación'));
+    wrap(<Spaces />);
+    fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
+    await screen.findByText('Respuesta personal privada');
+    fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
+    expect(screen.queryByText('Respuesta personal privada')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' }));
+    await screen.findByText('Respuesta de empresa');
+    fireEvent.click(screen.getByRole('button', { name: 'Personal' }));
+    expect(screen.getByText('Respuesta personal privada')).toBeInTheDocument();
+    expect(screen.queryByText('Respuesta de empresa')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Pregunta a Quantum Coach'), { target: { value: 'Continuemos' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+    await screen.findByText('Continúa mi conversación');
+    const [first, second, third] = spy.mock.calls;
+    expect(first[2]).toBe('personal');
+    expect(first[1].organizationId).toBeNull();
+    expect(second[2]).toBe('business');
+    expect(second[1].organizationId).toBe(7);
+    expect(second[1].conversationId).not.toBe(first[1].conversationId);
+    expect(third[1].conversationId).toBe(first[1].conversationId);
+    fireEvent.click(screen.getByRole('button', { name: 'Empezar una conversación nueva' }));
+    expect(screen.queryByText('Respuesta personal privada')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
+    expect(screen.getByText('Respuesta de empresa')).toBeInTheDocument();
+  });
+
+  it('una respuesta tardía no aparece en el otro espacio y no bloquea su compositor', async () => {
+    let resolvePersonal!: (v: chat.CoachReply) => void;
+    jest.spyOn(chat, 'sendCoachMessage')
+      .mockImplementationOnce(() => new Promise(r => { resolvePersonal = r; }))
+      .mockResolvedValueOnce(reply('Respuesta empresarial inmediata'));
+    wrap(<Spaces />);
+    fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
+    expect(screen.getByText('Quantum Coach está pensando…')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
+    expect(screen.queryByText('Quantum Coach está pensando…')).toBeNull();
+    expect(screen.getByLabelText('Pregunta a Quantum Coach')).not.toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' }));
+    await screen.findByText('Respuesta empresarial inmediata');
+    await act(async () => { resolvePersonal(reply('Respuesta personal tardía')); });
+    expect(screen.queryByText('Respuesta personal tardía')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Personal' }));
+    expect(screen.getByText('Respuesta personal tardía')).toBeInTheDocument();
+    expect(screen.queryByText('Respuesta empresarial inmediata')).toBeNull();
+  });
+
+  it('ignora respuestas de un hilo reiniciado y no arrastra borradores al otro espacio', async () => {
+    let resolve!: (v: chat.CoachReply) => void;
+    jest.spyOn(chat, 'sendCoachMessage').mockImplementationOnce(() => new Promise(r => { resolve = r; }));
+    wrap(<Spaces />);
+    fireEvent.change(screen.getByLabelText('Pregunta a Quantum Coach'), { target: { value: 'Borrador privado' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
+    expect(screen.getByLabelText('Pregunta a Quantum Coach')).toHaveValue('');
+    fireEvent.click(screen.getByRole('button', { name: 'Personal' }));
+    fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Empezar una conversación nueva' }));
+    await act(async () => { resolve(reply('Respuesta de hilo descartado')); });
+    expect(screen.queryByText('Respuesta de hilo descartado')).toBeNull();
+    expect(screen.getByRole('button', { name: '¿Cómo voy esta semana?' })).toBeEnabled();
   });
 });

@@ -48,8 +48,13 @@ interface CoachPanelProps {
   scope?: CoachScope;
 }
 
-export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope = 'business' }) => {
-  const coach = useCoach();
+// Remount only local composer state when switching scope; the provider retains both threads.
+export const CoachPanel: React.FC<CoachPanelProps> = props => (
+  <ScopedCoachPanel key={props.scope ?? 'business'} {...props} />
+);
+
+const ScopedCoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope = 'business' }) => {
+  const coach = useCoach(scope);
   const copy = COPY[scope];
   const [draft, setDraft] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,7 +67,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scop
     const value = text.trim();
     if (!value) return;
     setDraft('');
-    void coach.send(value, scope);
+    void coach.send(value);
   };
 
   return (
