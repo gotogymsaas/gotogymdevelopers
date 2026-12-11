@@ -11,6 +11,7 @@ export type Section =
   | 'coach-rrhh'
   | 'smartwatch'
   | 'app-gotogym'
+  | 'memory'
   | 'cards'
   | 'integrations'
   | 'applications'
@@ -22,7 +23,7 @@ export type Section =
 export type Workspace = 'personal' | 'business';
 
 // Personal: only what a person needs for their own wellbeing. API, applications and docs belong to the business experience.
-const PERSONAL_IDS = ['dashboard', 'app-gotogym', 'smartwatch', 'integrations'];
+const PERSONAL_IDS = ['dashboard', 'app-gotogym', 'smartwatch', 'memory', 'integrations'];
 const BUSINESS_IDS = ['dashboard', 'business-members', 'integrations', 'docs'];
 
 interface AppSidebarProps {
@@ -108,6 +109,13 @@ const IcoConsent = () => (
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
   </svg>
 );
+const IcoMemory = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-2 5.3V15a3 3 0 0 0 3 3h1" />
+    <path d="M12 3a4 4 0 0 1 4 4v1a3 3 0 0 1 2 5.3V15a3 3 0 0 1-3 3h-1" />
+    <path d="M12 3v18" /><path d="M9 21h6" />
+  </svg>
+);
 const IcoUsers = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -164,6 +172,7 @@ const mainNav: NavItem[] = [
   { id: 'business-members', label: 'Mi organización', icon: <IcoTeam />,  section: 'business-members', group: ['business-wellbeing'] },
   { id: 'app-gotogym',      label: 'Mi bienestar',    icon: <IcoGym />,   section: 'app-gotogym' },
   { id: 'smartwatch',       label: 'Smartwatch',      icon: <IcoWatch />, section: 'smartwatch', group: ['cards'] },
+  { id: 'memory',           label: 'Mi memoria',      icon: <IcoMemory />, section: 'memory' },
   { id: 'integrations',     label: 'Conexiones y permisos',   icon: <IcoLink />,  section: 'integrations', group: ['applications', 'consents'] },
   { id: 'docs',             label: 'Documentación',   icon: <IcoBook />,  href: '/docs' },
 ];

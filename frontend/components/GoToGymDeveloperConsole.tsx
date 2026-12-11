@@ -20,6 +20,7 @@ import { CardsSection } from './sections/CardsSection';
 import { IntegrationsMarketplaceSection } from './sections/IntegrationsMarketplaceSection';
 import { ApplicationsSection } from './sections/ApplicationsSection';
 import { ConsentsSection } from './sections/ConsentsSection';
+import { PersonalMemorySection } from './sections/PersonalMemorySection';
 import { ActionsSection } from './sections/ActionsSection';
 import { ResultsPanel } from './sections/ResultsPanel';
 import { NotificationsSection } from './sections/NotificationsSection';
@@ -111,6 +112,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
         ? 'smartwatch'
       : location.pathname === '/app-gotogym'
         ? 'app-gotogym'
+        : location.pathname === '/memory'
+          ? 'memory'
         : location.pathname === '/consents'
           ? 'consents'
         : location.pathname === '/integrations'
@@ -204,6 +207,11 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
       if (section === 'app-gotogym') {
         navigate('/app-gotogym');
+        return;
+      }
+
+      if (section === 'memory') {
+        navigate('/memory');
         return;
       }
 
@@ -386,6 +394,9 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             forbidden={coachForbidden}
           />
         );
+
+      case 'memory':
+        return isUser ? <PersonalMemorySection /> : null;
 
       case 'cards':
         if (isUser) {
