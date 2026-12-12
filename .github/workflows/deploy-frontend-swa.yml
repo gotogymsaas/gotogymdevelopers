@@ -61,7 +61,7 @@ jobs:
           for attempt in $(seq 1 20); do
             ready=true
 
-            for route in directory/ directory/action/ directory/accept/; do
+            for route in directory/ directory/action/ directory/accept/ directory/import/ directory/send/; do
               code=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "$BASE/$route" || true)
               echo "$route: HTTP $code"
               if [ "$code" != "401" ]; then
