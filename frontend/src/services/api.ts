@@ -49,7 +49,8 @@ api.interceptors.response.use(
     const status = error?.response?.status;
     // Un 403 del coach significa "sin permiso de operador", no sesión inválida.
     const isCoachRequest = String(error?.config?.url ?? '').includes('/api/agents/');
-    if (status === 401 || (status === 403 && !isCoachRequest)) {
+    const isTeamDirectory = String(error?.config?.url ?? '').includes('/api/business/team/directory/');
+    if (status === 401 || (status === 403 && !isCoachRequest && !isTeamDirectory)) {
       clearStoredSession();
       if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
         window.location.assign('/login');

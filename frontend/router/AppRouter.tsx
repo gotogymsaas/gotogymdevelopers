@@ -16,6 +16,7 @@ import ConsentsPage from '../pages/ConsentsPage';
 import DocsPage from '../pages/DocsPage';
 import AuthorizePage, { PENDING_AUTHORIZE_KEY } from '../pages/AuthorizePage';
 import ProtectedRoute from './ProtectedRoute';
+import TeamInvitationPage,{PENDING_TEAM_INVITE} from '../pages/TeamInvitationPage';
 
 /** After a login that started from an OAuth authorization request, return to it. */
 const ResumePendingAuthorize: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -24,6 +25,7 @@ const ResumePendingAuthorize: React.FC<{ children: React.ReactElement }> = ({ ch
     sessionStorage.removeItem(PENDING_AUTHORIZE_KEY);
     return <Navigate to={pending} replace />;
   }
+  if (sessionStorage.getItem(PENDING_TEAM_INVITE)) return <Navigate to="/team-invitation" replace />;
   return children;
 };
 
@@ -39,6 +41,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route path="/" element={<Home />} />
       <Route path="/docs" element={<DocsPage />} />
       <Route path="/authorize" element={<AuthorizePage />} />
+      <Route path="/team-invitation" element={<TeamInvitationPage isAuthenticated={isAuthenticated} />} />
       <Route
         path="/login"
         element={<Login isAuthenticated={isAuthenticated} onLogin={onLogin} />}
