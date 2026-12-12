@@ -26,7 +26,7 @@ describe('AuthorizePage', () => {
     rbac.getNodeToken.mockReturnValue('tok');
     const spy = jest.spyOn(service, 'requestAuthorization');
     renderPage();
-    expect(screen.getByText('Solicitud inválida')).toBeInTheDocument();
+    expect(screen.getByText('No pudimos verificar la solicitud')).toBeInTheDocument();
     expect(spy).not.toHaveBeenCalled();
   });
 

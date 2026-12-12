@@ -34,7 +34,7 @@ it('revokes only after confirmation, displays the server history without interna
   (api.listConsents as jest.Mock).mockResolvedValue([base]);
   (api.revokeConsent as jest.Mock).mockResolvedValue(withHistory({...base,status:'revoked',revokedAt:'2026-12-11'}));
   render(<ConsentsSection/>);await screen.findByText('Aplicación A');click('Retirar acceso');
-  expect(api.revokeConsent).not.toHaveBeenCalled();expect(screen.getByText(/podría conservar información/)).toBeInTheDocument();
+  expect(api.revokeConsent).not.toHaveBeenCalled();expect(screen.getByText(/Puede conservar información/)).toBeInTheDocument();
   click('Confirmar retirar acceso');await screen.findByText('Revocado');
   expect(api.revokeConsent).toHaveBeenCalledTimes(1);expect(screen.getByText('Historial de decisiones')).toBeInTheDocument();
   expect(document.body.textContent).not.toContain('PRIVATE_ACTOR');

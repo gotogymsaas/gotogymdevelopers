@@ -72,7 +72,7 @@ it('lets an unlinked collaborator correct the invitation email and confirms pers
  expect(email.readOnly).toBe(false);
  fireEvent.change(email,{target:{value:'new@example.test'}});
  fireEvent.click(screen.getByRole('button',{name:'Guardar cambios'}));
- await screen.findByText('Cambio guardado en GoToGym.');
+ await screen.findByText('Cambios guardados.');
  await waitFor(()=>expect(screen.queryByRole('button',{name:'Guardar cambios'})).toBeNull());
  expect((api.post as jest.Mock).mock.calls.slice(-1)[0][1]).toMatchObject({id:'e:1',email:'new@example.test'});
 });

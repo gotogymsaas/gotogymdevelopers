@@ -24,7 +24,7 @@ function mount() {
 test('universal button starts the real server flow even if advisory status is unavailable', async () => {
   available.mockResolvedValue(false);
   mount();
-  await screen.findByText(/Pulsa Continuar con GoToGym/);
+  await screen.findByText(/Puedes intentar continuar con GoToGym/);
   expect(screen.getByRole('button',{name:'Continuar con GoToGym'})).toBeEnabled();
   fireEvent.click(screen.getByRole('button',{name:'Usar correo y contraseña'}));
   expect(screen.getByRole('button',{name:'Iniciar sesión'})).toBeEnabled();
@@ -47,7 +47,7 @@ test('failed universal start restores habitual access and reports an actionable 
   const button = screen.getByRole('button',{name:'Continuar con GoToGym'});
   await waitFor(()=>expect(button).toBeEnabled());
   fireEvent.click(button);
-  await screen.findByText(/No se pudo iniciar el acceso con GoToGym/);
+  await screen.findByText(/No pudimos iniciar sesión con GoToGym/);
   fireEvent.click(screen.getByRole('button',{name:'Usar correo y contraseña'}));
   expect(screen.getByRole('button',{name:'Iniciar sesión'})).toBeEnabled();
 });
