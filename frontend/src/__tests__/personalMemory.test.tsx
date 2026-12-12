@@ -15,9 +15,11 @@ describe('Mi conocimiento', () => {
     render(<PersonalMemorySection />);
     await screen.findByText('por las mañanas');
     expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByText('Declarado en conversación')).toBeNull();
+    expect(screen.getByRole('button',{name:'Ver evidencia'})).toHaveAttribute('aria-expanded','false');
+    open('Ver evidencia');
     expect(screen.getByText('Declarado en conversación')).toBeInTheDocument();
     expect(screen.getByText('Vigente hasta')).toBeInTheDocument();
-    expect(screen.getByText('Evidencia del recuerdo').closest('details')).not.toHaveAttribute('open');
   });
   it('enables preferences only, not global memory', async () => {
     (service.getPersonalMemory as jest.Mock).mockResolvedValue(off);
@@ -35,10 +37,11 @@ describe('Mi conocimiento', () => {
     (service.saveMemoryFact as jest.Mock).mockResolvedValue(withTime);
     (service.forgetMemoryFact as jest.Mock).mockResolvedValue({...on,version:3});
     render(<PersonalMemorySection />);
-    fireEvent.click((await screen.findAllByRole('button',{name:'Añadir'}))[0]);
+    fireEvent.click((await screen.findAllByRole('button',{name:/^Añadir /}))[0]);
     fireEvent.change(screen.getByLabelText('Horario preferido para entrenar'),{target:{value:'por las mañanas'}});
     open('Guardar'); await screen.findByText('por las mañanas');
     expect(service.saveMemoryFact).toHaveBeenCalledWith('training_time','por las mañanas',1);
+    open('Ver evidencia');
     open('Olvidar horario preferido para entrenar');
     expect(service.forgetMemoryFact).not.toHaveBeenCalled();
     open('Confirmar olvido');
@@ -59,7 +62,7 @@ describe('Mi conocimiento', () => {
     (service.getPersonalMemory as jest.Mock).mockResolvedValueOnce(on).mockResolvedValueOnce(withTime);
     (service.saveMemoryFact as jest.Mock).mockRejectedValue({response:{status:409}});
     render(<PersonalMemorySection />);
-    fireEvent.click((await screen.findAllByRole('button',{name:'Añadir'}))[0]);
+    fireEvent.click((await screen.findAllByRole('button',{name:/^Añadir /}))[0]);
     fireEvent.change(screen.getByLabelText('Horario preferido para entrenar'),{target:{value:'de noche'}});
     open('Guardar'); expect(await screen.findByRole('alert')).toHaveTextContent('cambió en otra pantalla');
     await screen.findByText('por las mañanas');
@@ -71,11 +74,18 @@ describe('Mi conocimiento', () => {
   });
   it('only exposes known personal results, real history and counts; hides raw data and unavailable context', async () => {
     (service.getMemoryConversations as jest.Mock).mockResolvedValue([{id:'a',title:'Mi conversación',updatedAt:'2026-12-11'}]);
-    const context = {profile:{coach_state:{qaf_experiences:{'exp-014_tennis_intelligence':{latest_result:{raw:'PRIVADO',mini_saper_interpretation:{status:'interpreted',experience_id:'exp-014_tennis_intelligence',run_id:'run'}},latest_run_id:'run'},'exp-015_swimming_intelligence':{latest_result:{}},unknown:{latest_result:{secret:'PRIVADO'}}}}},business:{name:'EMPRESA_PRIVADA'},documents:{count:2,summary:[{extracted_text:'DOCUMENTO_PRIVADO'}]},wellbeing_experience_value_v1:{if_variable_payload:{answered_questions:16},experience_value_pack:[{experience_id:'exp-002_goal_coherence',updated_at:'2026-12-11'}]}};
+    const context = {profile:{coach_state:{qaf_experiences:{'exp-014_tennis_intelligence':{latest_result:{raw:'PRIVADO',mini_saper_interpretation:{schema:'mini_saper_result_receipt.v1',status:'interpreted',experience_id:'exp-014_tennis_intelligence',run_id:'run',result_sha256:'a'.repeat(64)}},latest_run_id:'run',latest_summary:'Resumen guardado de tenis.'},'exp-015_swimming_intelligence':{latest_result:{}},unknown:{latest_result:{secret:'PRIVADO'}}}}},business:{name:'EMPRESA_PRIVADA'},documents:{count:2,summary:[{extracted_text:'DOCUMENTO_PRIVADO'}]},wellbeing_experience_value_v1:{if_variable_payload:{answered_questions:16},experience_value_pack:[{experience_id:'exp-002_goal_coherence',updated_at:'2026-12-11'}]}};
     const {rerender}=render(<PersonalMemorySection context={context} />);
     open('Evidencias'); await screen.findByText('Mi conversación');
     expect(screen.getByText('Tenis')).toBeInTheDocument();
-    expect(screen.getByText(/Interpretación registrada/)).toBeInTheDocument();
+    expect(screen.getByText('Interpretación registrada')).toBeInTheDocument();
+    expect(screen.queryByText('Resumen guardado de tenis.')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:/Tenis.*Interpretación registrada/}));
+    expect(screen.getByText('Resumen guardado de tenis.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Filtrar experiencias'),{target:{value:'Nutrición'}});
+    expect(screen.queryByText('Tenis')).toBeNull();
+    expect(screen.getByText('Coherencia Nutricional')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Filtrar experiencias'),{target:{value:'all'}});
     expect(screen.getByText('Coherencia Nutricional')).toBeInTheDocument();
     expect(screen.queryByText('Natación')).toBeNull();
     expect(document.body.textContent).not.toMatch(/PRIVADO|exp-014/);
@@ -97,4 +107,20 @@ describe('memory service', () => {
   });
   it('translates errors',()=>{expect(memoryErrorMessage({response:{status:409}})).toMatch(/cambió/);expect(memoryErrorMessage({response:{status:401}})).toMatch(/sesión/);});
   it('does not claim interpretation without matching receipt',()=>{expect(personalExperienceEvidence({profile:{coach_state:{qaf_experiences:{'exp-006_posture':{latest_result:{mini_saper_interpretation:{status:'interpreted',run_id:'old'}},latest_run_id:'new'}}}}})[0].interpreted).toBe(false);});
+});
+
+it('opens only one preference evidence at a time and keeps destructive actions hidden until requested', async () => {
+  (service.getPersonalMemory as jest.Mock).mockResolvedValue({...withTime, facts:[...withTime.facts,{factId:'f2',predicate:'training_goal',label:'Meta',value:'Correr',sourceType:'user_explicit'}]});
+  render(<PersonalMemorySection />);
+  await screen.findByText('Correr');
+  expect(screen.queryByRole('button',{name:/Olvidar horario/})).toBeNull();
+  fireEvent.click(screen.getAllByRole('button',{name:'Ver evidencia'})[0]);
+  expect(screen.getByText('Declarado en conversación')).toBeInTheDocument();
+  open('Ver evidencia');
+  expect(screen.queryByText('Declarado en conversación')).toBeNull();
+  expect(screen.getByText('Declarado por ti')).toBeInTheDocument();
+});
+it('preserves calendar-only dates without shifting to the previous day', () => {
+  const r=personalExperienceEvidence({wellbeing_experience_value_v1:{experience_value_pack:[{experience_id:'exp-002_goal_coherence',updated_at:'2026-12-11'}]}});
+  expect(r[0].updated).toBe('2026-12-11');
 });
