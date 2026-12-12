@@ -16,9 +16,9 @@ const COPY: Record<CoachScope, { suggestions: Suggestion[]; intro: string; notic
       { label: 'Reporte Bienestar empresarial', prompt: 'Muéstrame el reporte de bienestar empresarial' },
       { label: 'Facturación', prompt: 'Muéstrame el estado de facturación de mi empresa' },
     ],
-    intro: 'Veamos cómo está el bienestar de tu equipo. También puedo preparar un informe o explicarte cómo integrar GoToGym con tu ERP.',
-    notice: 'Solo uso información agregada y autorizada de tu empresa.',
-    hint: 'Solo consulta: no ejecuto cambios en tu organización.',
+    intro: 'Conozcamos cómo participa tu equipo y qué podemos fortalecer. También puedo ayudarte a interpretar indicadores y preparar informes autorizados.',
+    notice: 'En este espacio consulto información empresarial según tus permisos.',
+    hint: 'Puedo orientarte y generar informes autorizados; no modifico tu organización.',
   },
   personal: {
     suggestions: [
@@ -26,8 +26,8 @@ const COPY: Record<CoachScope, { suggestions: Suggestion[]; intro: string; notic
       plain('¿Qué debería priorizar hoy?'),
       plain('Ayúdame a ajustar mi plan'),
     ],
-    intro: 'Hablemos de tu bienestar: tu progreso, tus hábitos y lo que sigue. Usaré solo la información de tu cuenta.',
-    notice: 'Solo uso la información de tu propia cuenta.',
+    intro: 'Cada día es una oportunidad para conocerte mejor. Hablemos de tus hábitos, tus avances y el siguiente paso que tú elijas.',
+    notice: 'En este espacio consulto información autorizada de tu propia cuenta.',
     hint: 'No sustituyo a un profesional de la salud.',
   },
 };
@@ -83,7 +83,7 @@ const ScopedCoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope
 
       {!coach.noticeAccepted && (
         <div className="gtg-coach__notice">
-          <p>Soy una IA y puedo equivocarme: contrasta las decisiones importantes. {copy.notice} <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
+          <p>Soy una inteligencia artificial. Puedo equivocarme; verifica la información antes de tomar decisiones importantes. {copy.notice} <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
           <button type="button" className="gtg-coach__quiet" onClick={coach.acceptNotice}>Entendido</button>
         </div>
       )}
@@ -113,7 +113,7 @@ const ScopedCoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope
               <RichText text={message.text} />
               {(message.partial || (message.warnings && message.warnings.length > 0)) && (
                 <p className="gtg-coach__partial" role="note">
-                  {message.partial ? 'Respuesta parcial: falta información de alguna fuente.' : 'Ten en cuenta:'}{' '}{(message.warnings ?? []).join(' ')}
+                  {message.partial ? 'Esta respuesta es parcial: no pude consultar toda la información.' : 'Ten en cuenta:'}{' '}{(message.warnings ?? []).join(' ')}
                 </p>
               )}
               {message.riskFlags && message.riskFlags.length > 0 && (
@@ -132,7 +132,7 @@ const ScopedCoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope
       </div>
 
       {coach.sending && (
-        <p className="gtg-coach__status" role="status"><Orb busy /><span>Quantum Coach está pensando…</span></p>
+        <p className="gtg-coach__status" role="status"><Orb busy /><span>Estoy preparando una respuesta…</span></p>
       )}
 
       {coach.error && (

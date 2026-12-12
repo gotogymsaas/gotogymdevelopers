@@ -83,7 +83,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
       // feature flag, provider configuration and persistent PKCE flow.
       await startIdentity();
     } catch {
-      setErrorMessage('No se pudo iniciar el acceso con GoToGym. Inténtalo nuevamente o utiliza tu acceso habitual.');
+      setErrorMessage('No pudimos iniciar sesión con GoToGym. Inténtalo de nuevo o usa tu correo y contraseña.');
       setIdentityStarting(false);
     }
   };
@@ -118,7 +118,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     try {
       const session = await loginWithApi(email, password);
       if (!session) {
-        setErrorMessage('Credenciales inválidas o servicio no disponible.');
+        setErrorMessage('No pudimos iniciar sesión. Revisa tu correo y contraseña o inténtalo de nuevo.');
         return;
       }
 
@@ -167,7 +167,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             fontWeight: 900,
           }}
         >
-          Bienvenido a GoToGym Developers
+          Tu bienestar empieza contigo
         </h1>
         <p
           style={{
@@ -179,10 +179,10 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             maxWidth: '500px',
           }}
         >
-          La plataforma inteligente para construir, integrar y evolucionar soluciones digitales de bienestar y salud.
+          Continúa a tu espacio personal o al de tu organización con la misma cuenta GoToGym.
         </p>
         <p style={{ margin: '0 0 34px', color: '#929292', textAlign: 'center', fontSize: '0.94rem' }}>
-          Accede con tu cuenta GoToGym para comenzar.
+          Tu cuenta, tus decisiones.
         </p>
 
         <div style={{ width: '100%', maxWidth: '420px' }}>
@@ -199,10 +199,10 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
               background: 'rgba(15, 191, 176, 0.09)',
             }}
           >
-            {identityStarting ? 'Conectando...' : 'Continuar con GoToGym'}
+            {identityStarting ? 'Conectando…' : 'Continuar con GoToGym'}
           </button>
           <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
-            {identityEnabled === null ? 'Verificando el acceso universal…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Pulsa Continuar con GoToGym para intentar el acceso universal. También puedes usar tu acceso habitual.'}
+            {identityEnabled === null ? 'Comprobando las opciones de acceso…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Puedes intentar continuar con GoToGym o usar tu correo y contraseña.'}
           </p>
           <button
             type="button"
@@ -258,20 +258,20 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
               boxShadow: '0 0 18px rgba(212, 180, 106, 0.22)',
             }}
           >
-            {isSubmitting ? 'Iniciando...' : 'Iniciar sesión'}
+            {isSubmitting ? 'Iniciando sesión…' : 'Iniciar sesión'}
           </button>
           </div>
           )}
 
           {errorMessage && (
-            <p style={{ color: '#ff6b6b', marginTop: '16px', fontSize: '0.88rem', textAlign: 'center' }}>
+            <p role="alert" style={{ color: '#ff6b6b', marginTop: '16px', fontSize: '0.88rem', textAlign: 'center' }}>
               {errorMessage}
             </p>
           )}
 
           {needsLinking && provisionOffer && (
             <div id="create-account" style={{ marginTop: '12px', textAlign: 'center', color: '#c7c7c7', fontSize: '0.88rem' }}>
-              <p style={{ margin: '0 0 10px' }}>Si es tu primera vez en GoToGym, crea tu cuenta con este mismo acceso.</p>
+              <p style={{ margin: '0 0 10px' }}>¿Es tu primera vez? Puedes crear tu cuenta con este acceso.</p>
               <label style={{ display: 'inline-flex', gap: '8px', alignItems: 'flex-start', textAlign: 'left' }}>
                 <input type="checkbox" checked={acceptedTerms} onChange={event => setAcceptedTerms(event.target.checked)} />
                 <span>Acepto los <a href={provisionOffer.termsUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0fbfb0' }}>términos y condiciones</a> de GoToGym.</span>
@@ -286,7 +286,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
 
           {needsLinking && (
             <p style={{ marginTop: '8px', fontSize: '0.88rem', textAlign: 'center', color: '#c7c7c7' }}>
-              Entra una vez a la app de GoToGym con el mismo correo para vincularla y vuelve aquí.{' '}
+              Abre la app de GoToGym para vincular tu cuenta y regresa aquí.{' '}
               <a id="link-account" href={LINK_ACCOUNT_URL} style={{ color: '#0fbfb0' }}>Vincular mi cuenta</a>
             </p>
           )}

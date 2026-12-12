@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts && npm test -- --runInBand && npm run build
+      - run: npm ci --ignore-scripts && npm run editorial:check && npm test -- --runInBand && npm run build
         working-directory: frontend

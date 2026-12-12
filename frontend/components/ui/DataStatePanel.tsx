@@ -1,4 +1,5 @@
 import React from 'react';
+import { EDITORIAL } from '../../src/content/editorial';
 
 interface DataStatePanelProps {
   title: string;
@@ -18,9 +19,9 @@ export const DataStatePanel: React.FC<DataStatePanelProps> = ({
   loading,
   forbidden,
   error,
-  loadingMessage = 'Cargando...',
-  forbiddenMessage = 'Acceso prohibido. Verifica tu sesión o token de autorización.',
-  emptyMessage = 'No hay datos disponibles.',
+  loadingMessage = EDITORIAL.state.loading,
+  forbiddenMessage = EDITORIAL.state.forbidden,
+  emptyMessage = EDITORIAL.state.empty,
   children,
 }) => {
   return (
@@ -31,14 +32,14 @@ export const DataStatePanel: React.FC<DataStatePanelProps> = ({
       </div>
 
       <div className="gtg-panel-card">
-        {loading && <p>{loadingMessage}</p>}
+        {loading && <p role="status">{loadingMessage}</p>}
         {!loading && forbidden && (
-          <p className="gtg-section-desc" style={{ color: '#c0392b' }}>
+          <p role="alert" className="gtg-section-desc" style={{ color: '#c0392b' }}>
             {forbiddenMessage}
           </p>
         )}
         {!loading && !forbidden && error && (
-          <p className="gtg-section-desc" style={{ color: '#c0392b' }}>
+          <p role="alert" className="gtg-section-desc" style={{ color: '#c0392b' }}>
             {error}
           </p>
         )}
