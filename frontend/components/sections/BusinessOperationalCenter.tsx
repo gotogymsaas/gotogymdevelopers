@@ -3,8 +3,6 @@ import {Link} from 'react-router-dom';
 import {api} from '../../src/services/api';
 import {listApplicationAccess,disableApplication,type ApplicationAccess} from '../../src/services/applicationsService';
 import {listConsents} from '../../src/services/consentsService';
-import {getTenantContext} from '../../auth/rbac';
-import type {IntegrationConsent} from '../../types/types';
 type Row=Record<string,unknown>;
 const record=(v:unknown):Row=>v&&typeof v==='object'&&!Array.isArray(v)?v as Row:{};
 const rows=(v:unknown):Row[]=>Array.isArray(v)?v.map(record):[];
@@ -24,7 +22,7 @@ const central=async(path:string,contract?:string)=>{
 const loadBreaks=()=>central('/api/business/program/active-breaks/','business_program_breaks_v1');
 const loadDevices=()=>central('/api/business/program/device-adoption/','business_device_adoption_v1');
 const loadSharing=()=>central('/api/business/program/device-sharing/');
-const loadBilling=()=>central('/api/business/billing/summary/');
+const loadBilling=()=>central('/api/business/program/billing/','business_program_billing_v1');
 const Metric:React.FC<{label:string;value:unknown;suffix?:string}>=({label,value,suffix})=><article className="gtg-wb-card gtg-wb-metric"><h3>{label}</h3><strong>{fmt(value,suffix)}</strong></article>;
 const State:React.FC<{loading:boolean;error:boolean;reload:()=>void}>=({loading,error,reload})=>loading?<p role="status">Consultando la fuente autorizada…</p>:error?<div role="alert" className="gtg-wb-card">No pudimos consultar la información. <button className="gtg-btn gtg-btn-secondary" onClick={reload}>Reintentar</button></div>:null;
 const routineNames:Record<string,string>={mobility:'Movilidad',stretch:'Estiramiento',stretching:'Estiramiento',visual:'Descanso visual',breath:'Respiración',selfmassage:'Automasaje',neck:'Cuello',back:'Espalda',hands:'Manos',legs:'Piernas'};
@@ -46,7 +44,7 @@ export const BusinessProgramSection:React.FC<{kind:'breaks'|'billing'}>=({kind})
  <div className="gtg-wb-card"><h2>Calidad de evidencia</h2><p>Completitud semanal: {fmt(k.avg_legal_event_completeness_pct,'%')} · Duración mensual dentro del rango del programa: {fmt(k.avg_month_duration_in_range_pct,'%')}.</p><p>Se ocultan grupos pequeños; mínimo {fmt(policy.minimum_cohort_size)}. Sin actividad suficiente no se interpreta un porcentaje. No certifica cumplimiento normativo.</p></div>
  <div className="gtg-wb-card"><h2>Calendario del mes</h2>{rows(data.calendar).length?<div className="gtg-team-table-wrap"><table><thead><tr><th>Fecha</th><th>Completadas</th><th>Omitidas</th></tr></thead><tbody>{rows(data.calendar).map(r=><tr key={String(r.date)}><td>{String(r.date)}</td><td>{fmt(r.done)}</td><td>{fmt(r.skipped)}</td></tr>)}</tbody></table></div>:<p>No hay días con muestra suficiente para mostrar.</p>}</div>
  <div className="gtg-wb-card"><h2>Rutinas de eventos recientes</h2>{rows(data.routines).length?rows(data.routines).map(r=><p key={String(r.routine)}>{routineNames[String(r.routine)]||'Otra rutina'} · {fmt(r.count)}</p>):<p>No hay rutinas con muestra suficiente.</p>}</div>
- </>:<div className="gtg-wb-card"><h2>Facturación registrada</h2><p>La consulta central respondió. Los importes y estados se gestionan desde el portal de facturación de GoToGym.</p><a href="https://app.gotogym.store/pages/business/DashboardEmployees.html">Abrir administración empresarial</a><p>Contratación de MCP y API: catálogo comercial aún no configurado.</p></div>)}
+ </>:<div className="gtg-wb-card"><h2>Facturación registrada · {String(record(data.summary).period_month||"Periodo no disponible")}</h2><p>{String(workspace.organization_name||"Tu organización")} · Cálculo central por uso del periodo.</p><div className="gtg-wb-metrics"><Metric label="Usuarios facturables" value={record(data.summary).active_users}/><Metric label="Tarifa por usuario" value={record(data.summary).variable_per_active_cop} suffix=" COP"/><Metric label="IVA" value={record(data.summary).iva_amount_cop} suffix=" COP"/><Metric label="Total del periodo" value={record(data.summary).total_amount_cop} suffix=" COP"/></div><p>Este resumen no es un comprobante de pago.</p><a href="https://app.gotogym.store/pages/business/DashboardEmployees.html">Abrir administración empresarial</a><p>Contratación de MCP y API: catálogo comercial aún no configurado.</p></div>)}
  </section>;
 };
 export const DeviceAdoptionPanel:React.FC=()=>{

@@ -66,7 +66,9 @@ mcpRouter.post('/mcp', async (req, res) => {
   const context: McpContext = token.active ? { token, bearer } : { bearer };
   // An OAuth token with wellbeing.read may also use the central tools: the person's own central session is derived
   // server-side and the central API still authorizes every call (membership, role, organization).
-  const bridged = (tool: McpTool): boolean => Boolean(token.active && tool.oauthBridge && identity.centralEnabled() && scopesOf(token).includes('wellbeing.read'));
+  const corporateTool=(tool:McpTool)=>tool.central && tool.name!=='get_my_coach_context';
+  const boundOrg=token.active && typeof token.organization_id==='string'?/^org-(\d+)$/.exec(token.organization_id)?.[1]:undefined;
+  const bridged = (tool: McpTool): boolean => Boolean(token.active && tool.oauthBridge && identity.centralEnabled() && scopesOf(token).includes('wellbeing.read') && (!corporateTool(tool)||(tool.name!=='query_quantum_coach_rrhh'&&boundOrg&&scopesOf(token).includes('organization.read'))));
   const available = (tool: McpTool): boolean => token.active
     ? Boolean((tool.requiredScope && scopesOf(token).includes(tool.requiredScope)) || bridged(tool))
     : Boolean(tool.central || tool.requiredScope === 'profile.read');
@@ -120,6 +122,7 @@ mcpRouter.post('/mcp', async (req, res) => {
         if (token.active && tool.central) {
           const subject = identity.subjectOfUserId(String(token.sub ?? ''));
           if (!subject) throw new Error('No se pudo asociar este acceso con tu cuenta GoToGym.');
+          if(corporateTool(tool)){if(!boundOrg||!scopesOf(token).includes('organization.read'))throw new Error('Acceso empresarial no autorizado.');if(args.org!==undefined&&String(args.org)!==boundOrg)throw new Error('La organización no coincide.');args.org=boundOrg;}
           runContext = { token, bearer: await centralAccessFor(subject) };
         }
         return res.json(rpcResult(id, toolText(await tool.run(runContext, args))));

@@ -86,7 +86,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   const roleAccess = getRoleAccess(role);
   const isAdmin = roleAccess.canViewSidebar;
   const showSidebar = isAdmin || isUser || isGym;
-  const brandedSections: Section[] = ['dashboard', 'smartwatch', 'app-gotogym', 'business-wellbeing', 'business-members', 'coach-rrhh'];
+  const brandedSections: Section[] = ['business-active-breaks','business-billing','dashboard', 'smartwatch', 'app-gotogym', 'business-wellbeing', 'business-members', 'coach-rrhh'];
 
   const {
     data: coachContext,
@@ -363,14 +363,14 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
         return <><BusinessWellbeingSection /><DeviceAdoptionPanel/></>;
 
       case 'business-members':
-        if (!hasBusinessWorkspace) {
+        if (!hasBusinessWorkspace || !isBusinessContext) {
           return null;
         }
 
         return <BusinessMembersSection />;
 
       case 'coach-rrhh':
-        if (!hasBusinessWorkspace) {
+        if (!hasBusinessWorkspace || !isBusinessContext) {
           return null;
         }
 

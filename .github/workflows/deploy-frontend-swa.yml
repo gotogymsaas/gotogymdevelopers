@@ -73,6 +73,11 @@ jobs:
 
             summary=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "https://api.gotogym.store/api/business/wellbeing/corporate/summary/" || true)
             echo "wellbeing summary: HTTP $summary"
+            for route in active-breaks/ device-adoption/ device-sharing/ billing/; do
+              code=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "https://api.gotogym.store/api/business/program/$route" || true)
+              echo "program/$route: HTTP $code"
+              if [ "$code" != 401 ]; then ready=false; fi
+            done
             if [ "$ready" = true ] && [ "$missing" = 404 ] && [ "$summary" = 401 ]; then
               echo "Central protected routes verified."
               exit 0

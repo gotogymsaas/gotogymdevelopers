@@ -509,6 +509,8 @@ export async function rotateRefreshToken(input: {
   }
 
   await assertClientScopes(storedRefreshToken.clientId,storedRefreshToken.scopes);
+  const currentConsent=await consentRepo.findAuthorizedForClient(storedRefreshToken.userId,storedRefreshToken.clientId);
+  if(!currentConsent||!storedRefreshToken.scopes.every(s=>expandDeveloperScopes(currentConsent.requestedScopes).includes(s)))throw badRequest('Consent scopes changed');
   const response = await issueTokenResponse({
     clientId: storedRefreshToken.clientId,
     userId: storedRefreshToken.userId,
