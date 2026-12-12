@@ -11,9 +11,23 @@ export async function getTeamDirectory(org:number|null,q:string,status:string,pa
  if(org&&data.organization_id!==org)throw new Error('La organización no coincide.');
  return data;
 }
+export function teamEditPayload(row:TeamRow,draft:TeamDraft):Record<string,unknown>{
+ const {email,...fields}=draft;
+ return {action:'edit',id:row.id,revision:row.revision,updated_at:row.updated_at,...fields,...(row.membership_id==null?{email}: {})};
+}
 export async function teamAction(org:number,payload:Record<string,unknown>){
  const {data}=await api.post('/api/business/team/directory/action/',{...payload,org});
  if(data?.success!==true||data.organization_id!==org)throw new Error('No pudimos confirmar el cambio.');
+ if(payload.action==='edit'){
+  const row=data.row;
+  if(!row||row.id!==payload.id||!Number.isInteger(row.revision)||row.revision<=Number(payload.revision))throw new Error('No pudimos confirmar el cambio.');
+  for(const key of ['name','email','contact_email','job_title','department','phone','role']){
+   if(typeof payload[key]!=='string')continue;
+   const v=String(payload[key]).trim();
+   const expected=key==='phone'?normalizeTeamPhone(v):key.includes('email')?v.toLowerCase():v;
+   if(row[key]!==expected)throw new Error('El servidor no confirmó todos los datos guardados.');
+  }
+ }
  return data;
 }
 export async function previewTeamInvitation(token:string){
