@@ -1,10 +1,10 @@
 import { api } from './api';
-export type TeamRow={id:string;membership_id:number|null;name:string;email:string;contact_email:string;job_title:string;department:string;role:string;status:string;revision:number;updated_at:string;can_manage:boolean;invitation_status:string};
-export type TeamDraft={name:string;email:string;job_title:string;department:string;contact_email:string;role:string};
+export type TeamRow={id:string;membership_id:number|null;name:string;email:string;contact_email:string;phone?:string;email_delivery?:string;job_title:string;department:string;role:string;status:string;revision:number;updated_at:string;can_manage:boolean;invitation_status:string};
+export type TeamDraft={name:string;email:string;job_title:string;department:string;contact_email:string;phone?:string;role:string};
 export type TeamDirectory={success:true;organization_id:number;organization_name:string;role:string;allowed_roles:string[];contact_authorized:boolean;counts:Record<'total'|'active'|'saved'|'pending'|'inactive',number>;rows:TeamRow[];page:number;page_size:number;total:number};
 export const roleLabel=(role:string)=>({business_owner:'Propietario',business_admin:'Administrador',business_hr:'Recursos Humanos',business_viewer:'Colaborador',business_analyst:'Analista',business_marketing:'Mercadeo',partner_manager:'Aliado'} as Record<string,string>)[role]||'Otro rol';
 export const teamStatus=(status:string)=>({active:'Activo',saved:'Guardado',not_invited:'Por invitar',invited:'Invitado',pending_activation:'Por activar',suspended:'Suspendido',archived:'Archivado',revoked:'Revocado'} as Record<string,string>)[status]||'Estado no reconocido';
-export const blankDraft=():TeamDraft=>({name:'',email:'',job_title:'',department:'',contact_email:'',role:'business_viewer'});
+export const blankDraft=():TeamDraft=>({name:'',email:'',job_title:'',department:'',contact_email:'',phone:'',role:'business_viewer'});
 export async function getTeamDirectory(org:number|null,q:string,status:string,page:number):Promise<TeamDirectory>{
  const {data}=await api.get('/api/business/team/directory/',{params:{...(org?{org}:{}),q,status,page}});
  if(data?.success!==true||!Array.isArray(data.rows)||!Number.isInteger(data.organization_id)||!data.counts||!Array.isArray(data.allowed_roles)||!Number.isInteger(data.total))throw new Error('No pudimos confirmar el directorio.');
@@ -45,5 +45,33 @@ export function parseTeamCsv(raw:string):TeamDraft[]{
 }
 export function draftErrors(rows:TeamDraft[],roles:string[]):string[]{
  const seen=new Set<string>();return rows.map(r=>{const email=r.email.trim().toLowerCase();const duplicate=seen.has(email);seen.add(email);
- return !r.name.trim()?'Falta el nombre':!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)?'Correo inválido':duplicate?'Correo duplicado':!roles.includes(r.role)?'Rol no permitido':'';});
+ return !r.name.trim()?'Falta el nombre':r.name.trim().length>160?'Nombre demasiado largo':!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)?'Correo inválido':duplicate?'Correo duplicado':!roles.includes(r.role)?'Rol no permitido':r.contact_email&&!/^\S+@[^\s@]+\.[^\s@]+$/.test(r.contact_email.trim())?'Correo alternativo inválido':(r.job_title||'').length>120||(r.department||'').length>120?'Cargo o departamento demasiado largo':!validTeamPhone(r.phone||'')?'Teléfono inválido':'';});
 }
+
+export type ImportRow={line:number;status:'valid'|'existing'|'duplicate'|'invalid';errors:string[];warnings:string[];member:TeamDraft};
+export type ImportPreview={organization_id:number;rows:ImportRow[];counts:Record<ImportRow['status'],number>};
+export async function previewTeamFile(org:number,file:File):Promise<ImportPreview>{
+ const form=new FormData();form.append('org',String(org));form.append('file',file);
+ const {data}=await api.post('/api/business/team/directory/import/',form,{headers:{'Content-Type':'multipart/form-data'}});
+ if(data?.success!==true||data.organization_id!==org||!Array.isArray(data.rows)||!data.counts)throw new Error('No pudimos verificar el archivo.');
+ return data;
+}
+export async function sendTeamInvite(org:number,row:TeamRow){
+ const {data}=await api.post('/api/business/team/directory/send/',{org,id:row.id,revision:row.revision,updated_at:row.updated_at,confirmed:true,resend:row.status==='invited'});
+ if(data?.success!==true||data.organization_id!==org||!['accepted','failed','unknown'].includes(data.delivery))throw new Error('Envío no confirmado.');
+ return data.delivery as 'accepted'|'failed'|'unknown';
+}
+export const normalizeTeamPhone=(value:string)=>{
+ let v=value.trim().replace(/[\s().-]/g,'');if(!v)return '';
+ if(v.startsWith('00'))v='+'+v.slice(2);
+ if(/^3\d{9}$/.test(v))v='+57'+v;
+ if(/^573\d{9}$/.test(v))v='+'+v;
+ return v;
+};
+export const validTeamPhone=(value:string)=>!value.trim()||/^\+[1-9]\d{7,14}$/.test(normalizeTeamPhone(value));
+export function templateCsv(){return '\uFEFFNombre completo;Correo electrónico;Teléfono;Cargo;Departamento;Correo de contacto;Rol\r\n';}
+export function downloadTeamFile(filename:string,content:string){
+ const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+export const safeCsvCell=(value:unknown)=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
