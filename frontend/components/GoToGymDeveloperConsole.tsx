@@ -168,8 +168,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     metrics: smartwatchMetrics,
     loading: smartwatchLoading,
     error: smartwatchError,
-    reloadMetrics,
-  } = useSmartwatchMetrics({ enabled: isUser });
+    reloadMetrics, connections: deviceConnections, connectedProvider, errorKind: deviceErrorKind,
+  } = useSmartwatchMetrics({ enabled: isUser && !isBusinessContext && ['smartwatch','cards'].includes(currentSection) });
 
   useEffect(() => {
     if (isGym) {
@@ -187,7 +187,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     error,
     handleSync,
     syncIntegration,
-    syncingId,
+    syncingId, devicesLoading, devicesError, deviceNotice, deviceActionError, manageDevice, refreshDevices,
   } = useDeveloperDashboard();
 
   const activeIntegrations = integrations.filter(i => i.status === 'connected').length;
@@ -333,6 +333,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
                 loading={smartwatchLoading}
                 error={smartwatchError}
                 onRetry={reloadMetrics}
+            connections={deviceConnections} connectedProvider={connectedProvider} errorKind={deviceErrorKind}
                 preferredMetricId={initialUserMetricId}
               />
               <AppGoToGymWidgetsSection
@@ -379,6 +380,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             loading={smartwatchLoading}
             error={smartwatchError}
             onRetry={reloadMetrics}
+            connections={deviceConnections} connectedProvider={connectedProvider} errorKind={deviceErrorKind}
             preferredMetricId={initialUserMetricId}
           />
         );
@@ -410,6 +412,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
               loading={smartwatchLoading}
               error={smartwatchError}
               onRetry={reloadMetrics}
+            connections={deviceConnections} connectedProvider={connectedProvider} errorKind={deviceErrorKind}
               preferredMetricId={initialUserMetricId}
             />
           );
@@ -434,6 +437,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
             notice={error}
             syncingId={syncingId}
             highlightedId={highlightedIntegrationId}
+            devicesLoading={devicesLoading} devicesError={devicesError} deviceNotice={deviceNotice} deviceActionError={deviceActionError} onRefresh={refreshDevices} onManage={manageDevice}
             experience={experience}
           />
         );

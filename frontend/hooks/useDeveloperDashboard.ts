@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import type { Integration, BodyGraphData, IntegrationStatus } from '../types/types';
-import { DeviceError, connectDevice, listDevices, syncDevice, toIntegrations, type DevicesState } from '../src/services/devicesService';
+import { DeviceError, connectDevice, disconnectDevice, listDevices, syncDevice, toIntegrations, type DevicesState } from '../src/services/devicesService';
 
 const API_URL = import.meta.env.VITE_API_URL ?? '';
 
@@ -40,35 +40,44 @@ export function useDeveloperDashboard() {
 
   const [devices, setDevices] = useState<DevicesState | null>(null);
 
-  const loadDevices = () => listDevices()
-    .then(state => { setDevices(state); setIntegrations(toIntegrations(state)); })
-    .catch(e => setError(e instanceof DeviceError ? e.message : 'Error al cargar integraciones.'));
-
-  useEffect(() => { void loadDevices(); }, []);
-
+  const [devicesLoading,setDevicesLoading] = useState(true);
+  const [devicesError,setDevicesError] = useState<string|null>(null);
+  const [deviceNotice,setDeviceNotice] = useState<string|null>(null);
+  const [deviceActionError,setDeviceActionError] = useState<string|null>(null);
+  const actionLock = useRef(false);
+  const loadGeneration = useRef(0);
+  const loadDevices = useCallback(async () => {
+    const generation=++loadGeneration.current;
+    setDevicesLoading(true);setDevicesError(null);
+    try {
+      const state=await listDevices();
+      if(generation!==loadGeneration.current)return false;
+      setDevices(state);setIntegrations(toIntegrations(state));return true;
+    } catch {
+      if(generation===loadGeneration.current){setDevices(null);setIntegrations([]);setDevicesError('No pudimos consultar tus conexiones.');setError('No pudimos consultar tus conexiones.');}
+      return false;
+    } finally {if(generation===loadGeneration.current)setDevicesLoading(false);}
+  }, []);
+  useEffect(() => {void loadDevices(); return ()=>{loadGeneration.current++;};}, [loadDevices]);
   const handleSelectSource = (id: string) => setSelectedSource(id);
-
-  /**
-   * Connects the provider through its real OAuth flow, or syncs it when it is already connected.
-   * Providers the central API has not enabled explain why instead of failing silently.
-   */
-  const syncIntegration = (id: string) => {
-    setSelectedSource(id);
-    setError(null);
-    const provider = devices?.providers.find(item => item.provider === id);
-    if (provider && !provider.enabled) {
-      setError(provider.disabledReason || 'Este proveedor aún no está disponible.');
-      return;
-    }
-    const connected = integrations.find(item => item.id === id)?.status === 'connected';
-    setSyncingId(id);
-    const run = connected
-      ? syncDevice(id).then(() => loadDevices())
-      : connectDevice(id).then(url => { window.location.assign(url); });
-    run
-      .catch(e => setError(e instanceof DeviceError ? e.message : 'No se pudo completar la acción.'))
-      .finally(() => setSyncingId(null));
+  const manageDevice = async (id:string,action:'connect'|'sync'|'disconnect') => {
+    if(actionLock.current || devicesLoading || devicesError)return false;
+    const provider=devices?.providers.find(p=>p.provider===id);
+    const connected=devices?.connected.some(p=>p.provider===id&&p.status==='connected');
+    if(!provider || (action!=='disconnect'&&!provider.enabled) || (action!=='connect'&&!connected))return false;
+    actionLock.current=true;setSelectedSource(id);setSyncingId(id);setError(null);setDeviceNotice(null);setDeviceActionError(null);
+    try {
+      if(action==='connect'){const url=await connectDevice(id);window.location.assign(url);return true;}
+      if(action==='disconnect'){await disconnectDevice(id);setDeviceNotice('Conexión retirada de GoToGym.');}
+      else {const readings=await syncDevice(id);setDeviceNotice(readings.length?'Sincronización completada. Consulta tus indicadores en Mis dispositivos.':'Sincronización completada sin indicadores disponibles.');}
+      await loadDevices();return true;
+    } catch(e) {
+      const message=e instanceof DeviceError && e.status===402?'La sincronización requiere Premium o un periodo de prueba activo.':e instanceof DeviceError && e.code==='google_health_reauthentication_required'?'Renueva el permiso de Google Health con Volver a conectar.':'No pudimos confirmar la operación. Actualiza las conexiones y vuelve a intentarlo.';
+      setError(message);setDeviceActionError(message);return false;
+    } finally {actionLock.current=false;setSyncingId(null);}
   };
+  const syncIntegration = (id:string) => {void manageDevice(id,integrations.some(p=>p.id===id&&p.status==='connected')?'sync':'connect');};
+  const refreshDevices = async () => {if(actionLock.current)return;setDeviceActionError(null);setDeviceNotice(null);setError(null);await loadDevices();};
 
   const handleSync = async () => {
     if (!selectedSource) return;
@@ -94,6 +103,6 @@ export function useDeveloperDashboard() {
     error,
     handleSync,
     syncIntegration,
-    syncingId,
+    syncingId, devicesLoading, devicesError, deviceNotice, deviceActionError, manageDevice, refreshDevices,
   };
 }
