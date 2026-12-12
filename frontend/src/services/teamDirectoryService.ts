@@ -16,6 +16,11 @@ export async function teamAction(org:number,payload:Record<string,unknown>){
  if(data?.success!==true||data.organization_id!==org)throw new Error('No pudimos confirmar el cambio.');
  return data;
 }
+export async function previewTeamInvitation(token:string){
+ const {data}=await api.post('/api/business/team/directory/accept/',{token,preview:true});
+ if(data?.success!==true||typeof data.organization_name!=='string'||typeof data.role!=='string')throw new Error('No pudimos verificar la invitación.');
+ return {name:data.organization_name as string,role:data.role as string};
+}
 export async function acceptTeamInvitation(token:string){
  const {data}=await api.post('/api/business/team/directory/accept/',{token,confirmed:true});
  if(data?.success!==true||typeof data.organization_name!=='string')throw new Error('No pudimos confirmar la vinculación.');
