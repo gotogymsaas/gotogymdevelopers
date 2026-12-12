@@ -13,6 +13,8 @@ const requireActor = (req: Request) => {
   return req.authUser;
 };
 
+export async function getApplicationAccess(req:Request,res:Response,next:NextFunction){try{res.set('Cache-Control','private, no-store').json({success:true,data:await ApplicationService.listApplicationAccess(requireActor(req))});}catch(err){next(err);}}
+
 export async function getApplications(req: Request, res: Response, next: NextFunction) {
   try {
     const data = await ApplicationService.listApplications(requireActor(req));

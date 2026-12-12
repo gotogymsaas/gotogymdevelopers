@@ -29,7 +29,7 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
     : json as T;
 }
 
-export function useDeveloperDashboard() {
+export function useDeveloperDashboard(enabled=true) {
   const [integrations, setIntegrations] = useState<Integration[]>([]);
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const [uiState, setUiState] = useState<UIState>('initial');
@@ -48,6 +48,7 @@ export function useDeveloperDashboard() {
   const loadGeneration = useRef(0);
   const loadDevices = useCallback(async () => {
     const generation=++loadGeneration.current;
+    if(!enabled){setDevices(null);setIntegrations([]);setDevicesLoading(false);setDevicesError(null);return false;}
     setDevicesLoading(true);setDevicesError(null);
     try {
       const state=await listDevices();
@@ -57,11 +58,11 @@ export function useDeveloperDashboard() {
       if(generation===loadGeneration.current){setDevices(null);setIntegrations([]);setDevicesError('No pudimos consultar tus conexiones.');setError('No pudimos consultar tus conexiones.');}
       return false;
     } finally {if(generation===loadGeneration.current)setDevicesLoading(false);}
-  }, []);
+  }, [enabled]);
   useEffect(() => {void loadDevices(); return ()=>{loadGeneration.current++;};}, [loadDevices]);
   const handleSelectSource = (id: string) => setSelectedSource(id);
   const manageDevice = async (id:string,action:'connect'|'sync'|'disconnect') => {
-    if(actionLock.current || devicesLoading || devicesError)return false;
+    if(!enabled || actionLock.current || devicesLoading || devicesError)return false;
     const provider=devices?.providers.find(p=>p.provider===id);
     const connected=devices?.connected.some(p=>p.provider===id&&p.status==='connected');
     if(!provider || (action!=='disconnect'&&!provider.enabled) || (action!=='connect'&&!connected))return false;
@@ -80,7 +81,7 @@ export function useDeveloperDashboard() {
   const refreshDevices = async () => {if(actionLock.current)return;setDeviceActionError(null);setDeviceNotice(null);setError(null);await loadDevices();};
 
   const handleSync = async () => {
-    if (!selectedSource) return;
+    if (!enabled || !selectedSource) return;
     setUiState('loading');
     setError(null);
     try {

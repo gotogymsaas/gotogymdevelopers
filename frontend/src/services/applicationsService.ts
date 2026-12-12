@@ -37,6 +37,8 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
     : payload as T;
 };
 
+export interface ApplicationAccess {id:string;name:string;status:string;authorizedScopes:string[];authorized:number;pending:number;revoked:number;rejected:number;}
+export const listApplicationAccess = (): Promise<ApplicationAccess[]> => request<ApplicationAccess[]>(`${APPLICATIONS_PATH}/access-summary`);
 export const listApplications = (): Promise<DeveloperApplication[]> =>
   request<DeveloperApplication[]>(APPLICATIONS_PATH);
 

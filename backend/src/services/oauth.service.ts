@@ -508,6 +508,7 @@ export async function rotateRefreshToken(input: {
     throw badRequest('Consent is no longer authorized');
   }
 
+  await assertClientScopes(storedRefreshToken.clientId,storedRefreshToken.scopes);
   const response = await issueTokenResponse({
     clientId: storedRefreshToken.clientId,
     userId: storedRefreshToken.userId,
@@ -552,6 +553,12 @@ export async function introspectToken(token: string): Promise<OAuthIntrospection
       return { active: false };
     }
 
+    const consent=await consentRepo.findAuthorizedForClient(claims.sub,claims.client_id);
+    const requested=typeof claims.scope==='string'?claims.scope.split(' ').filter(s=>s&&s!=='openid'):[];
+    if(!consent||!requested.every(isDeveloperScope))return {active:false};
+    await assertClientScopes(claims.client_id,requested as DeveloperScope[]);
+    const approved=expandDeveloperScopes(consent.requestedScopes);
+    if(!requested.every(s=>approved.includes(s as DeveloperScope)))return {active:false};
     return {
       active: true,
       iss: claims.iss,

@@ -8,6 +8,8 @@ export type Experience = 'personal' | 'business';
 
 export type SectionKey =
   | 'dashboard'
+  | 'business-active-breaks'
+  | 'business-billing'
   | 'business-wellbeing'
   | 'business-members'
   | 'coach-rrhh'
@@ -69,6 +71,8 @@ export const EXPERIENCE_COPY: Record<Experience, ExperienceCopy> = {
     sections: {
       dashboard: { title: 'Inicio', desc: 'Consulta el bienestar de tu organización con Quantum Coach' },
       'coach-rrhh': { title: 'Inicio', desc: 'Consulta el bienestar de tu organización con Quantum Coach' },
+      'business-active-breaks': { title:'Mi organización', desc:'Seguimiento agregado del programa de pausas activas' },
+      'business-billing': { title:'Mi organización', desc:'Consulta la facturación central de tu organización' },
       'business-wellbeing': { title: 'Mi organización', desc: 'Bienestar agregado de tu equipo, sin datos individuales' },
       'business-members': { title: 'Mi organización', desc: 'Tu equipo y su bienestar agregado' },
       integrations: { title: 'Integraciones y API', desc: 'Conecta tus sistemas, ERP y asistentes de IA con GoToGym' },

@@ -1,5 +1,5 @@
 import { RetryNotice } from '../RetryNotice';
-import React from 'react';
+import React,{useState} from 'react';
 import type { ApplicationScope, DeveloperApplication } from '../../types/types';
 import { APPLICATION_SCOPE_OPTIONS, useApplications } from '../../hooks/useApplications';
 
@@ -39,7 +39,7 @@ const ApplicationRow: React.FC<ApplicationRowProps> = ({
         <div className="gtg-application-title-row">
           <h3>{application.name}</h3>
           <span className={`gtg-badge ${application.status === 'active' ? 'connected' : 'disconnected'}`}>
-            {application.status === 'active' ? 'Activa' : 'Desactivada'}
+            {application.status === 'active' ? 'Habilitada' : 'Desactivada'}
           </span>
         </div>
         <p>{application.description || 'Sin descripción'}</p>
@@ -101,24 +101,27 @@ export const ApplicationsSection: React.FC = () => {
     regenerateSecret,
   } = useApplications();
 
+  const [showForm,setShowForm]=useState(false);
   return (
     <section className="gtg-applications-section">
       <div className="gtg-section-header gtg-applications-header">
         <div>
           <p className="gtg-section-kicker">Empresa y Administración</p>
-          <h2 className="gtg-section-title">Mis Aplicaciones</h2>
+          <h2 className="gtg-section-title">Mis integraciones</h2>
           <p className="gtg-section-desc">
-            Administra credenciales OAuth, scopes autorizados y ciclo de vida de aplicaciones conectadas.
+            Administra clientes técnicos registrados en el espacio autorizado. Una aplicación habilitada no implica una conexión probada ni una suscripción pagada.
           </p>
         </div>
         <div className="gtg-integrations-summary">
-          <span>{activeCount} activas</span>
-          <span>{applications.length} registradas</span>
+          <span>{loading||error?'—':activeCount} habilitadas</span>
+          <span>{loading||error?'—':applications.length} registradas</span>
         </div>
       </div>
 
+      <div className="gtg-team-actions"><button className="gtg-btn gtg-btn-primary" onClick={()=>{resetForm();setShowForm(v=>!v);}}>{showForm?'Cerrar configuración':'Registrar integración técnica'}</button><a href="/docs">Guía para desarrolladores</a><button className="gtg-btn gtg-btn-secondary" onClick={reload} disabled={loading}>Actualizar</button></div>
+      {error&&<RetryNotice message={error} onRetry={reload} busy={loading}/>}
       <div className="gtg-applications-layout">
-        <div className="gtg-application-form">
+        {(showForm||editingId||latestSecret)&&<div className="gtg-application-form">
           <div className="gtg-application-form-head">
             <h3>{editingId ? 'Editar aplicación' : 'Crear aplicación'}</h3>
             {editingId && (
@@ -187,17 +190,18 @@ export const ApplicationsSection: React.FC = () => {
           >
             {saving ? 'Guardando...' : editingId ? 'Guardar cambios' : 'Crear aplicación'}
           </button>
-        </div>
+        </div>}
 
         <div className="gtg-applications-list">
           {loading && <p className="gtg-cell-muted">Cargando aplicaciones...</p>}
-          {!loading && applications.map(application => (
+          {!loading&&!error&&!applications.length&&<p>No hay clientes técnicos registrados. Las autorizaciones personales de asistentes MCP se consultan en Personal.</p>}
+          {!loading&&!error && applications.map(application => (
             <ApplicationRow
               key={application.id}
               application={application}
-              onEdit={startEdit}
-              onDisable={disable}
-              onRegenerateSecret={regenerateSecret}
+              onEdit={app=>{startEdit(app);setShowForm(true);}}
+              onDisable={id=>{if(window.confirm('¿Retirar el acceso de este cliente y sus tokens?'))void disable(id);}}
+              onRegenerateSecret={id=>{if(window.confirm('¿Generar una nueva credencial? Actualiza el sistema que utiliza la anterior.'))void regenerateSecret(id);}}
             />
           ))}
         </div>

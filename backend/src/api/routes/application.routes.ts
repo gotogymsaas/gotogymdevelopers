@@ -3,6 +3,7 @@ import {
   createApplication,
   disableApplication,
   getApplications,
+  getApplicationAccess,
   regenerateClientSecret,
   updateApplication,
 } from '../../controllers/application.controller';
@@ -22,6 +23,7 @@ router.use(
 );
 
 router.get('/', getApplications);
+router.get('/access-summary',getApplicationAccess);
 router.post('/', validateRequestedDeveloperScopes(req => req.body.authorizedScopes), createApplication);
 router.put('/:id', validateRequestedDeveloperScopes(req => req.body.authorizedScopes), updateApplication);
 router.post('/:id/disable', disableApplication);

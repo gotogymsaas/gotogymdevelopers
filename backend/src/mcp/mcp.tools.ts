@@ -139,7 +139,7 @@ export const MCP_TOOLS: McpTool[] = [
     run: async (context, args) => {
       const query = buildCorporateWellbeingQuery(args);
       const search = new URLSearchParams({ days: String(query.days ?? 30), ...(query.org ? { org: query.org } : {}) });
-      return centralGetJson(context.bearer, `/api/business/wellbeing/corporate/?${search}`);
+      return centralGetJson(context.bearer, `/api/business/wellbeing/corporate/summary/?${search}`);
     },
   },
   // Focused views over the same real endpoint. They project sections of the central answer and never compute or invent values.
@@ -172,7 +172,7 @@ export const MCP_TOOLS: McpTool[] = [
     run: async (context: McpContext, args: Record<string, unknown>) => {
       const query = buildCorporateWellbeingQuery(args);
       const search = new URLSearchParams({ days: String(query.days ?? 30), ...(query.org ? { org: query.org } : {}) });
-      const full = await centralGetJson(context.bearer, `/api/business/wellbeing/corporate/?${search}`) as Record<string, unknown>;
+      const full = await centralGetJson(context.bearer, `/api/business/wellbeing/corporate/summary/?${search}`) as Record<string, unknown>;
       return pickSections(full, [...focused.sections]);
     },
   })),

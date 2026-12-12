@@ -8,6 +8,7 @@ import type { UserRole } from '../auth/rbac';
 import { getRoleAccess, getRoleDisplayName, getStoredSession } from '../auth/rbac';
 import { DashboardWelcomeSection } from './sections/DashboardWelcomeSection';
 import { BusinessWellbeingSection } from './sections/BusinessWellbeingSection';
+import { BusinessProgramSection, BusinessMarketplace, BusinessAccessSection, DeviceSharingSection, DeviceAdoptionPanel } from './sections/BusinessOperationalCenter';
 import { BusinessMembersSection } from './sections/BusinessMembersSection';
 import { CoachRRHHSection } from './sections/CoachRRHHSection';
 import { CoachProvider, useCoach } from './coach/CoachContext';
@@ -109,7 +110,9 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       )
     ),
   );
-  const currentSection: Section = isUser
+  const programPath = location.pathname === '/business-active-breaks' || location.pathname === '/business-billing';
+  const currentSection: Section = programPath && hasBusinessWorkspace && (isGym || isAdmin || workspace==='business')
+    ? (location.pathname === '/business-active-breaks' ? 'business-active-breaks' : 'business-billing') : isUser
       ? location.pathname === '/smartwatch' || location.pathname === '/cards'
         ? 'smartwatch'
       : location.pathname === '/app-gotogym'
@@ -122,6 +125,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           ? 'integrations'
         : location.pathname === '/applications'
           ? 'applications'
+        : location.pathname === '/business-wellbeing' && hasBusinessWorkspace && workspace==='business'
+          ? 'business-wellbeing'
         : location.pathname === '/business-members' && hasBusinessWorkspace
           ? 'business-members'
           : location.pathname === '/coach-rrhh' && hasBusinessWorkspace
@@ -188,7 +193,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     handleSync,
     syncIntegration,
     syncingId, devicesLoading, devicesError, deviceNotice, deviceActionError, manageDevice, refreshDevices,
-  } = useDeveloperDashboard();
+  } = useDeveloperDashboard(!isBusinessContext);
 
   const activeIntegrations = integrations.filter(i => i.status === 'connected').length;
   const connectedSources = integrations.filter(i => i.status !== 'disconnected').length;
@@ -346,12 +351,16 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
         return <DashboardWelcomeSection />;
 
+      case 'business-active-breaks':
+        return isBusinessContext ? <BusinessProgramSection kind="breaks"/> : null;
+      case 'business-billing':
+        return isBusinessContext ? <BusinessProgramSection kind="billing"/> : null;
       case 'business-wellbeing':
-        if (!isGym && !isAdmin) {
+        if (!isBusinessContext) {
           return null;
         }
 
-        return <BusinessWellbeingSection />;
+        return <><BusinessWellbeingSection /><DeviceAdoptionPanel/></>;
 
       case 'business-members':
         if (!hasBusinessWorkspace) {
@@ -425,6 +434,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
         );
 
       case 'integrations':
+        if(isBusinessContext)return <BusinessMarketplace/>;
         return (
           <IntegrationsMarketplaceSection
             integrations={integrations}
@@ -441,10 +451,10 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
         );
 
       case 'applications':
-        return <ApplicationsSection />;
+        return isBusinessContext ? <ApplicationsSection /> : <ConsentsSection/>;
 
       case 'consents':
-        return <ConsentsSection />;
+        return isBusinessContext ? <BusinessAccessSection/> : <><ConsentsSection/><DeviceSharingSection/></>;
 
       case 'actions':
         return (
@@ -479,7 +489,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
   const renderSection = () => {
     const body = renderSectionBody();
-    const tabs = tabsForSection(currentSection, isGym || isAdmin || isBusinessContext, experience);
+    const tabs = tabsForSection(currentSection, isBusinessContext, experience);
     if (!tabs) return body;
     return (
       <>

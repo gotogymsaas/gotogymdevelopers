@@ -7,6 +7,8 @@ import { EXPERIENCE_COPY, navLabelFor, type Experience } from './experience';
 
 export type Section =
   | 'dashboard'
+  | 'business-active-breaks'
+  | 'business-billing'
   | 'business-wellbeing'
   | 'business-members'
   | 'coach-rrhh'
@@ -171,7 +173,7 @@ interface NavItem { id: Section | string; label: string; icon: React.ReactNode; 
 /** Cinco entradas como maximo: lo demas vive como pestanas dentro de cada seccion. */
 const mainNav: NavItem[] = [
   { id: 'dashboard',        label: 'Inicio',          icon: <IcoGrid />,  section: 'dashboard', group: ['coach-rrhh'] },
-  { id: 'business-members', label: 'Mi organización', icon: <IcoTeam />,  section: 'business-members', group: ['business-wellbeing'] },
+  { id: 'business-members', label: 'Mi organización', icon: <IcoTeam />,  section: 'business-members', group: ['business-wellbeing','business-active-breaks','business-billing'] },
   { id: 'app-gotogym',      label: 'Mi bienestar',    icon: <IcoGym />,   section: 'app-gotogym' },
   { id: 'smartwatch',       label: 'Smartwatch',      icon: <IcoWatch />, section: 'smartwatch', group: ['cards'] },
   { id: 'memory',           label: 'Mi memoria',      icon: <IcoMemory />, section: 'memory' },
