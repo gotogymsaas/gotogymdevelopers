@@ -1,53 +1,26 @@
 import React from 'react';
 import type { SmartwatchMetric, SmartwatchMetricId } from '../../types/types';
 import { SmartwatchGrid } from './SmartwatchGrid';
-
+import { deviceProviderName, deviceSyncDate, type DeviceConnection } from '../../src/services/devicesService';
 interface SmartwatchSectionProps {
-  metrics: SmartwatchMetric[];
-  loading?: boolean;
-  error?: string | null;
-  onRetry?: () => void;
-  preferredMetricId?: SmartwatchMetricId | null;
+  metrics: SmartwatchMetric[]; loading?: boolean; error?: string|null; onRetry?: (provider?:string)=>void;
+  preferredMetricId?: SmartwatchMetricId|null; connections?:DeviceConnection[]|null; connectedProvider?:string|null;
+  errorKind?:'premium'|'reauth'|'list'|'sync'|null;
 }
-
-export const SmartwatchSection: React.FC<SmartwatchSectionProps> = ({
-  metrics,
-  loading = false,
-  error = null,
-  onRetry,
-  preferredMetricId = null,
-}) => {
-  return (
-    <section className="gtg-smartwatch-section">
-      <div className="gtg-section-header">
-        <h2 className="gtg-section-title">
-          <span className="gtg-section-title-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="7" y="2" width="10" height="20" rx="3" />
-              <line x1="9" y1="6" x2="15" y2="6" />
-            </svg>
-          </span>
-          Smartwatch
-        </h2>
-        <p className="gtg-section-desc">Tus métricas de salud y actividad, tal como las reporta tu dispositivo conectado.</p>
-        <div className="gtg-smartwatch-status-row">
-          {loading && <span className="gtg-smartwatch-loading">Actualizando métricas...</span>}
-          {!loading && onRetry && (
-            <button type="button" className="gtg-table-action-btn" onClick={onRetry}>
-              Actualizar
-            </button>
-          )}
-        </div>
-        {error && <p className="gtg-smartwatch-error">{error}</p>}
-      </div>
-
-      {!loading && !error && metrics.length === 0 ? (
-        <p className="gtg-smartwatch-empty" role="status">
-          Aún no tienes un dispositivo conectado. Conéctalo desde Integraciones y, al volver, tus métricas reales aparecerán aquí.
-        </p>
-      ) : (
-        <SmartwatchGrid metrics={metrics} detailsByMetric={{}} preferredMetricId={preferredMetricId} />
-      )}
-    </section>
-  );
+export const SmartwatchSection:React.FC<SmartwatchSectionProps>=({metrics,loading=false,error=null,onRetry,preferredMetricId=null,connections=null,connectedProvider=null,errorKind=null})=>{
+  const active=connections?.find(p=>p.provider===connectedProvider);
+  const premium=errorKind==='premium'||Boolean(error&&/requiere premium/i.test(error));
+  return <section className="gtg-device-center" aria-labelledby="device-title">
+    <header className="gtg-device-header"><div><h2 id="device-title">Mis dispositivos</h2><p>Comprende tu actividad, descanso y bienestar con los datos que comparten tus dispositivos.</p></div><a className="gtg-btn gtg-btn-secondary" href="/integrations">Gestionar conexiones</a></header>
+    {active&&<article className="gtg-device-source"><div><span className="gtg-device-kicker">Fuente de información</span><h3>{deviceProviderName(active.provider)}</h3><p>Conexión registrada · Última sincronización registrada: {deviceSyncDate(active.lastSyncAt)}</p></div>
+      {connections&&connections.length>1&&<label>Elegir fuente <select value={connectedProvider??''} disabled={loading} onChange={e=>onRetry?.(e.target.value)}>{connections.map(p=><option key={p.provider} value={p.provider}>{deviceProviderName(p.provider)}</option>)}</select></label>}
+      {onRetry&&!premium&&<button type="button" className="gtg-btn gtg-btn-secondary" disabled={loading} onClick={()=>onRetry(connectedProvider??undefined)}>{loading?'Sincronizando…':'Sincronizar ahora'}</button>}
+    </article>}
+    {loading&&<p role="status" className="gtg-device-state">Consultando tus dispositivos e indicadores…</p>}
+    {!loading&&premium&&<article className="gtg-device-state"><h3>Sincronización con Premium</h3><p>{active?'Tu dispositivo está conectado.':'La sincronización está restringida.'} Para consultar nuevos datos de tu dispositivo necesitas Premium o un periodo de prueba activo. Tus conexiones se administran por separado.</p><div className="gtg-device-actions"><a className="gtg-btn gtg-btn-primary" href="https://app.gotogym.store/pages/plans/Planes.html">Ver planes GoToGym</a><button type="button" className="gtg-btn gtg-btn-secondary" onClick={()=>onRetry?.(connectedProvider??undefined)}>Comprobar nuevamente</button></div></article>}
+    {!loading&&error&&!premium&&<article className="gtg-device-state" role="alert"><h3>{errorKind==='reauth'?'Renueva la conexión':errorKind==='list'?'No pudimos consultar tus dispositivos':'No pudimos sincronizar tus datos'}</h3><p>{errorKind==='reauth'?'Vuelve a conectar el dispositivo desde Mis conexiones.':'Intenta nuevamente. No mostraremos indicadores que no hayamos recibido.'}</p><div className="gtg-device-actions">{onRetry&&<button type="button" className="gtg-btn gtg-btn-secondary" onClick={()=>onRetry(connectedProvider??undefined)}>Reintentar</button>}<a href="/integrations" className="gtg-btn gtg-btn-secondary">Mis conexiones</a></div></article>}
+    {!loading&&!error&&metrics.length===0&&<article className="gtg-device-state"><h3>{active?'Aún no recibimos indicadores':'Aún no tienes dispositivos conectados'}</h3><p>{active?'La fuente está conectada, pero esta consulta no devolvió indicadores disponibles.':'Conecta un servicio de salud disponible para compartir información con GoToGym.'}</p><a className="gtg-btn gtg-btn-primary" href="/integrations">{active?'Revisar conexión':'Explorar conexiones'}</a></article>}
+    {!loading&&!error&&metrics.length>0&&<><h3>Mis indicadores</h3><SmartwatchGrid metrics={metrics} detailsByMetric={{}} preferredMetricId={preferredMetricId}/></>}
+    <details className="gtg-device-help"><summary>¿Qué información puedo consultar?</summary><p>Según el proveedor y los permisos que concedas, GoToGym puede recibir datos de actividad, sueño, frecuencia cardiaca y recuperación. No todos los dispositivos ofrecen todos los indicadores. Estos datos no sustituyen una valoración médica.</p><a href="/consents">Consultar permisos de aplicaciones</a></details>
+  </section>;
 };

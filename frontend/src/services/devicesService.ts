@@ -74,6 +74,8 @@ export const toIntegrations = (state: DevicesState): Integration[] =>
         : (provider.disabledReason || 'Este proveedor aún no está disponible.'),
       providerKey: provider.provider,
       configurable: false,
+      available: provider.enabled,
+      disabledReason: provider.disabledReason,
     };
   });
 
@@ -118,16 +120,21 @@ export const metricsFromSync = (payload: unknown): SmartwatchMetric[] => {
   return result;
 };
 
-export class DeviceError extends Error {}
+export class DeviceError extends Error {
+  constructor(message: string, public readonly status?: number, public readonly code?: string) { super(message); }
+}
 
 const friendlyError = (error: unknown, fallback: string): DeviceError => {
   const data = record(record(record(error).response).data);
-  return new DeviceError(text(data.error) || text(data.detail) || fallback);
+  const status = record(record(error).response).status;
+  return new DeviceError(text(data.error) || text(data.detail) || fallback, typeof status === 'number' ? status : undefined, text(data.error));
 };
 
 export const listDevices = async (): Promise<DevicesState> => {
   try {
-    return parseDevices((await api.get('/api/devices/')).data);
+    const data = (await api.get('/api/devices/')).data;
+    if (!Array.isArray(data?.providers) || !Array.isArray(data?.connected)) throw new Error('Invalid devices response');
+    return parseDevices(data);
   } catch (error) {
     throw friendlyError(error, 'No se pudieron cargar tus dispositivos en este momento.');
   }
@@ -135,8 +142,11 @@ export const listDevices = async (): Promise<DevicesState> => {
 
 export const syncDevice = async (provider: string): Promise<SmartwatchMetric[]> => {
   try {
-    return metricsFromSync((await api.post(`/api/devices/${encodeURIComponent(provider)}/sync/`)).data);
+    const data = (await api.post(`/api/devices/${encodeURIComponent(provider)}/sync/`)).data;
+    if (data?.ok === false) throw new DeviceError('El proveedor no completó la sincronización.');
+    return metricsFromSync(data);
   } catch (error) {
+    if (error instanceof DeviceError) throw error;
     throw friendlyError(error, 'No se pudo sincronizar el dispositivo.');
   }
 };
@@ -157,3 +167,16 @@ export const connectDevice = async (provider: string): Promise<string> => {
     throw friendlyError(error, 'No se pudo iniciar la conexión.');
   }
 };
+
+/** Disconnects only the selected provider in the authenticated central account. */
+export const disconnectDevice = async (provider: string): Promise<void> => {
+  try {
+    const data = record((await api.post(`/api/devices/${encodeURIComponent(provider)}/disconnect/`)).data);
+    if (data.status !== 'disconnected' || data.provider !== provider) throw new DeviceError('No pudimos confirmar la desconexión.');
+  } catch (error) {
+    if (error instanceof DeviceError) throw error;
+    throw friendlyError(error, 'No se pudo desconectar el dispositivo.');
+  }
+};
+export const deviceProviderName = (provider: string) => ({apple_health:'Apple Health',google_health:'Google Health',garmin:'Garmin',whoop:'WHOOP',fitbit:'Fitbit'} as Record<string,string>)[provider] || 'Dispositivo conectado';
+export const deviceSyncDate = (value?: string | null) => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bogota'}).format(new Date(value)) : 'Sin fecha registrada';

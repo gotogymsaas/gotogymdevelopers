@@ -25,6 +25,8 @@ export interface Integration {
   description?: string;
   providerKey?: string;
   configurable?: boolean;
+  available?: boolean;
+  disabledReason?: string;
 }
 
 export type DeveloperApplicationStatus = 'active' | 'disabled';
