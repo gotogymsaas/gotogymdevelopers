@@ -45,7 +45,7 @@ export function parseTeamCsv(raw:string):TeamDraft[]{
 }
 export function draftErrors(rows:TeamDraft[],roles:string[]):string[]{
  const seen=new Set<string>();return rows.map(r=>{const email=r.email.trim().toLowerCase();const duplicate=seen.has(email);seen.add(email);
- return !r.name.trim()?'Falta el nombre':!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)?'Correo inválido':duplicate?'Correo duplicado':!roles.includes(r.role)?'Rol no permitido':!validTeamPhone(r.phone||'')?'Teléfono inválido':'';});
+ return !r.name.trim()?'Falta el nombre':r.name.trim().length>160?'Nombre demasiado largo':!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)?'Correo inválido':duplicate?'Correo duplicado':!roles.includes(r.role)?'Rol no permitido':r.contact_email&&!/^\S+@[^\s@]+\.[^\s@]+$/.test(r.contact_email.trim())?'Correo alternativo inválido':(r.job_title||'').length>120||(r.department||'').length>120?'Cargo o departamento demasiado largo':!validTeamPhone(r.phone||'')?'Teléfono inválido':'';});
 }
 
 export type ImportRow={line:number;status:'valid'|'existing'|'duplicate'|'invalid';errors:string[];warnings:string[];member:TeamDraft};
