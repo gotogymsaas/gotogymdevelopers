@@ -43,7 +43,7 @@ export const ConsentsSection: React.FC = () => {
   };
   return <section className="gtg-consents-section gtg-permission-center" aria-labelledby="permissions-title">
     <header className="gtg-permission-header">
-      <div><h2 id="permissions-title">Mis permisos</h2><p>Tú decides qué aplicaciones pueden consultar tu información. Revisa o retira sus permisos cuando quieras.</p></div>
+      <div><h2 id="permissions-title">Mis permisos</h2><p>Tu información te pertenece. Decide qué aplicaciones pueden consultarla y revisa o retira sus permisos cuando quieras.</p></div>
       <button type="button" className="gtg-btn gtg-btn-secondary" disabled={loading || Boolean(savingId)} onClick={refresh}><span aria-hidden="true">↻</span><span>{loading?' Consultando…':' Actualizar permisos'}</span></button>
     </header>
     {loading && <p role="status">Consultando tus permisos…</p>}

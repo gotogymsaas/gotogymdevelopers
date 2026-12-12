@@ -10,7 +10,7 @@ const BLOCKS: DocBlock[] = [
     id: 'overview',
     title: 'Qué puedes integrar',
     lines: [
-      'Integra las capacidades de GoToGym en tus productos y sistemas, con acceso personal o empresarial autorizado.',
+      'Acerca el bienestar a las herramientas que las personas ya utilizan. Integra las capacidades de GoToGym en tus productos y sistemas con acceso personal o empresarial autorizado.',
       'Distingue los datos de la persona, los datos agregados de la organización y los permisos de la aplicación externa.',
     ],
   },
@@ -109,7 +109,7 @@ const DocsPage: React.FC = () => {
         <main className="gtg-docs-main">
           <p className="gtg-home-kicker">Integra GoToGym en tu producto</p>
           <h1>Documentación</h1>
-          <p className="gtg-docs-lead">Encuentra cómo autenticar tu aplicación, solicitar permisos y consultar las capacidades de la API y del servidor MCP. No necesitas iniciar sesión para leer esta guía.</p>
+          <p className="gtg-docs-lead">De una idea a una integración: esta guía te acompaña desde la autenticación y los permisos hasta el uso de la API y MCP. Puedes consultarla sin iniciar sesión.</p>
           {BLOCKS.map(block => (
             <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`} className="gtg-docs-card">
               <h2 id={`${block.id}-t`}>{block.title}</h2>

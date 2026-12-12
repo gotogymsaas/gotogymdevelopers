@@ -1,0 +1,277 @@
+[
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "Con Quantum Coach, comprende tus hábitos y encuentra tu siguiente paso. Si acompañas a un equipo, consulta su bienestar e integra GoToGym con tus herramientas, según tus permisos.",
+    "next": "Entre el trabajo, el descanso y tus planes, cuidar de ti no siempre es sencillo. Quantum Coach te ayuda a comprender tus hábitos y encontrar tu siguiente paso. Si acompañas a un equipo, descubre cómo cuidar su bienestar con información autorizada."
+  },
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "El bienestar se construye cada día.",
+    "next": "El bienestar también nace de los pequeños momentos."
+  },
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "A tu ritmo, con información que te ayuda a decidir.",
+    "next": "Conoce lo que te ayuda a avanzar, a tu ritmo."
+  },
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "Queremos que más personas encuentren su forma de cuidar el bienestar, con ciencia, diseño e inteligencia artificial.",
+    "next": "Queremos que cuidar de ti sea parte de tu día. Acercamos la ciencia, el diseño y la inteligencia artificial a tus decisiones cotidianas."
+  },
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "Investigamos cómo la ciencia y la inteligencia artificial pueden ayudar a comprender el bienestar y acompañar decisiones responsables.",
+    "next": "De una pregunta científica a una acción cotidiana: investigamos cómo la inteligencia artificial puede ayudarte a comprender tu bienestar y decidir con mayor claridad."
+  },
+  {
+    "path": "frontend/pages/Home.tsx",
+    "old": "Escríbenos o llámanos. Nuestro equipo revisa tus consultas en días hábiles.",
+    "next": "Si necesitas ayuda para avanzar, escríbenos o llámanos. Nuestro equipo revisa tus consultas en días hábiles."
+  },
+  {
+    "path": "frontend/pages/Login.tsx",
+    "old": "Continúa a tu espacio personal o al de tu organización con la misma cuenta GoToGym.",
+    "next": "Hoy puedes dar un nuevo paso en tu bienestar. Entra a tu espacio personal o al de tu organización con la misma cuenta GoToGym."
+  },
+  {
+    "path": "frontend/pages/Login.tsx",
+    "old": "Una cuenta para todo el ecosistema GoToGym.",
+    "next": "Tu cuenta te acompaña en el ecosistema GoToGym."
+  },
+  {
+    "path": "frontend/pages/Login.tsx",
+    "old": "Debes ingresar email y password.",
+    "next": "Escribe tu correo y contraseña para entrar."
+  },
+  {
+    "path": "frontend/pages/Login.tsx",
+    "old": "No se pudo crear tu cuenta.",
+    "next": "No pudimos crear tu cuenta. Revisa los datos antes de intentarlo de nuevo."
+  },
+  {
+    "path": "frontend/pages/AuthorizePage.tsx",
+    "old": "Esta aplicación externa solicita los siguientes permisos. Tú decides si quieres concederlos:",
+    "next": "Antes de conectar una aplicación, conoce qué información solicita. Tú decides si quieres conceder estos permisos:"
+  },
+  {
+    "path": "frontend/pages/TeamInvitationPage.tsx",
+    "old": "Ya formas parte de {accepted}.",
+    "next": "Ya formas parte de {accepted}. Ahora puedes entrar a tu espacio GoToGym."
+  },
+  {
+    "path": "frontend/pages/TeamInvitationPage.tsx",
+    "old": "Entra con el correo al que llegó la invitación. Si aún no tienes una cuenta, créala y vuelve a abrir este enlace.",
+    "next": "Tu organización te invita a formar parte de su programa. Entra con el correo de la invitación. Si aún no tienes una cuenta, créala y vuelve a abrir este enlace."
+  },
+  {
+    "path": "frontend/pages/DocsPage.tsx",
+    "old": "Integra las capacidades de GoToGym en tus productos y sistemas, con acceso personal o empresarial autorizado.",
+    "next": "Acerca el bienestar a las herramientas que las personas ya utilizan. Integra las capacidades de GoToGym en tus productos y sistemas con acceso personal o empresarial autorizado."
+  },
+  {
+    "path": "frontend/pages/DocsPage.tsx",
+    "old": "Encuentra cómo autenticar tu aplicación, solicitar permisos y consultar las capacidades de la API y del servidor MCP. No necesitas iniciar sesión para leer esta guía.",
+    "next": "De una idea a una integración: esta guía te acompaña desde la autenticación y los permisos hasta el uso de la API y MCP. Puedes consultarla sin iniciar sesión."
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Conversemos sobre tu bienestar",
+    "next": "Cuéntame cómo estás y encontremos tu siguiente paso"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Consulta y controla lo que has compartido con Quantum Coach",
+    "next": "Tu historia ayuda a dar contexto a tus conversaciones"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Reconoce tus avances y encuentra tu siguiente paso",
+    "next": "Comprende tus hábitos y descubre qué puedes cuidar hoy"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Comprende tu actividad y descanso con tus conexiones",
+    "next": "Descubre qué te cuentan tus registros de actividad y descanso"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Elige qué información compartes y con quién",
+    "next": "Conecta tus herramientas sin perder el control de tu información"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Autoriza o revoca el acceso a tu información cuando quieras",
+    "next": "Tú decides qué información compartir y cuándo retirar el acceso"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Lo que necesita tu atención",
+    "next": "Revisa si alguna conexión necesita tu atención"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Comprende el bienestar de tu equipo con Quantum Coach",
+    "next": "Acompaña a tu equipo con información que te ayuda a decidir"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Acompaña la participación en las pausas activas",
+    "next": "Crea espacio para el bienestar durante la jornada"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Comprende los cargos de tu organización",
+    "next": "Conoce los cargos de tu organización con claridad"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Comprende el bienestar del equipo sin exponer datos individuales",
+    "next": "Descubre oportunidades para cuidar al equipo sin exponer datos individuales"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Organiza tu equipo y acompaña su bienestar",
+    "next": "Cada incorporación abre una oportunidad para cuidar al equipo"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Amplía las capacidades de GoToGym con tus herramientas",
+    "next": "Acerca el bienestar a las herramientas de tu organización"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Administra las aplicaciones registradas de tu organización",
+    "next": "Gestiona las aplicaciones que amplían tu espacio de trabajo"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Revisa y controla los accesos de las aplicaciones registradas",
+    "next": "Conoce quién puede acceder y conserva el control"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Ejecuta operaciones y gestiona conexiones manualmente",
+    "next": "Consulta y sincroniza tus conexiones"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Respuestas del sistema y datos sincronizados",
+    "next": "Revisa qué información llegó de tus conexiones"
+  },
+  {
+    "path": "frontend/components/layout/experience.ts",
+    "old": "Conexiones caídas y eventos críticos",
+    "next": "Revisa las conexiones que necesitan atención"
+  },
+  {
+    "path": "frontend/components/coach/CoachPanel.tsx",
+    "old": "Conozcamos cómo participa tu equipo y qué podemos fortalecer. También puedo ayudarte a interpretar indicadores y preparar informes autorizados.",
+    "next": "Cada equipo tiene su propio ritmo. Puedo ayudarte a comprender cómo participa el tuyo, encontrar oportunidades para acompañarlo y preparar informes autorizados. ¿Por dónde empezamos?"
+  },
+  {
+    "path": "frontend/components/coach/CoachPanel.tsx",
+    "old": "Cada día es una oportunidad para conocerte mejor. Hablemos de tus hábitos, tus avances y el siguiente paso que tú elijas.",
+    "next": "Hay días con más energía y otros con menos. Cuéntame cómo estás. Podemos explorar tus hábitos, comprender tus registros y encontrar un siguiente paso que tenga sentido para ti."
+  },
+  {
+    "path": "frontend/components/sections/AppGoToGymSection.tsx",
+    "old": "Reconoce tus avances y descubre qué puedes hacer hoy por tu bienestar.",
+    "next": "No todos los días se sienten igual. Tus registros te ayudan a reconocer patrones y elegir qué cuidar hoy."
+  },
+  {
+    "path": "frontend/components/sections/AppGoToGymSection.tsx",
+    "old": "Aún no hay suficientes registros para mostrar tu progreso. Puedes empezar con una evaluación de bienestar en GoToGym.",
+    "next": "Aún no hay suficientes registros para mostrar tu progreso. No necesitas tener todo resuelto para empezar: registra cómo te sientes en GoToGym."
+  },
+  {
+    "path": "frontend/components/sections/AppGoToGymSection.tsx",
+    "old": "Conversemos sobre tu bienestar, tus hábitos y el siguiente paso que quieres dar.",
+    "next": "Un dato puede abrir una pregunta. Conversemos sobre tus hábitos y lo que quieres cuidar a partir de tus registros."
+  },
+  {
+    "path": "frontend/components/sections/AppGoToGymSection.tsx",
+    "old": "Aspectos que puedes explorar a tu ritmo. No son un diagnóstico.",
+    "next": "Son aspectos que puedes explorar a tu ritmo, sin compararte con otras personas. No son un diagnóstico."
+  },
+  {
+    "path": "frontend/components/sections/PersonalMemorySection.tsx",
+    "old": "Conoce lo que has compartido con Quantum Coach y decide qué preferencias quieres conservar.",
+    "next": "Tu historia es tuya. Revisa lo que has compartido con Quantum Coach y elige qué preferencias quieres conservar."
+  },
+  {
+    "path": "frontend/components/sections/PersonalMemorySection.tsx",
+    "old": "Consulta los resultados y fuentes de tu bienestar.",
+    "next": "Vuelve a tus resultados y descubre qué preguntas quieres explorar con tu Coach."
+  },
+  {
+    "path": "frontend/components/sections/PersonalMemorySection.tsx",
+    "old": "Consulta el último resultado disponible de cada experiencia.",
+    "next": "Cada experiencia puede aportar una perspectiva. Aquí encuentras su último resultado disponible."
+  },
+  {
+    "path": "frontend/components/sections/SmartwatchSection.tsx",
+    "old": "Conoce tu actividad y descanso a partir de la información que autorizas compartir.",
+    "next": "Tu actividad y tu descanso cuentan parte de tu historia. Explora los indicadores que has autorizado compartir."
+  },
+  {
+    "path": "frontend/components/sections/SmartwatchSection.tsx",
+    "old": "Conecta un servicio de salud disponible para compartir información con GoToGym.",
+    "next": "Si quieres conocer más sobre tu actividad y descanso, puedes conectar un servicio de salud disponible."
+  },
+  {
+    "path": "frontend/components/sections/BusinessMembersSection.tsx",
+    "old": "Organiza tus colaboradores y acompaña su incorporación al programa de bienestar.",
+    "next": "Cada persona cuenta. Organiza tu equipo y facilita su incorporación al programa de bienestar."
+  },
+  {
+    "path": "frontend/components/sections/BusinessMembersSection.tsx",
+    "old": "Consulta los indicadores del equipo en Bienestar. Aquí solo administras datos laborales.",
+    "next": "Aquí organizas los datos laborales de tu equipo. En Bienestar puedes comprender sus indicadores agregados."
+  },
+  {
+    "path": "frontend/components/sections/BusinessWellbeingSection.tsx",
+    "old": "Conoce los avances de tu equipo y encuentra oportunidades para fortalecer su bienestar.",
+    "next": "Cuidar de un equipo empieza por comprenderlo. Explora sus indicadores agregados y encuentra oportunidades para acompañarlo."
+  },
+  {
+    "path": "frontend/components/sections/BusinessWellbeingSection.tsx",
+    "old": "Ideas basadas en los indicadores del programa. Tú decides cuáles aplicar; no son diagnósticos.",
+    "next": "Cada indicador puede abrir una conversación. Estas ideas se basan en el programa; tú decides cuáles aplicar. No son diagnósticos."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Conoce cómo participa tu equipo en las pausas activas y reúne evidencia complementaria para el SG-SST.",
+    "next": "Un momento para moverse también es una forma de cuidarnos. Conoce la participación de tu equipo y reúne evidencia complementaria para el SG-SST."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Conoce cuánto corresponde al uso de GoToGym de tu equipo. Aquí solo consultas la facturación existente.",
+    "next": "Conoce los cargos de tu equipo y el periodo al que corresponden. Aquí solo consultas la facturación existente."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Conoce las herramientas que puedes integrar con GoToGym. Revisa su autorización, disponibilidad comercial y estado de funcionamiento por separado.",
+    "next": "El bienestar puede acompañar al equipo en sus herramientas de todos los días. Explora las integraciones y revisa por separado sus permisos, contratación y funcionamiento."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Revisa las aplicaciones registradas en tu espacio autorizado y sus permisos. Cada persona controla sus autorizaciones personales.",
+    "next": "La confianza empieza por saber quién tiene acceso. Revisa las aplicaciones registradas y sus permisos. Cada persona controla sus autorizaciones personales."
+  },
+  {
+    "path": "frontend/components/sections/ApplicationsSection.tsx",
+    "old": "Administra las aplicaciones registradas de tu espacio. Habilitada no significa conectada ni pagada.",
+    "next": "Lleva GoToGym a tus sistemas con aplicaciones registradas en tu espacio. Una aplicación habilitada no significa conectada ni pagada."
+  },
+  {
+    "path": "frontend/components/sections/ConsentsSection.tsx",
+    "old": "Tú decides qué aplicaciones pueden consultar tu información. Revisa o retira sus permisos cuando quieras.",
+    "next": "Tu información te pertenece. Decide qué aplicaciones pueden consultarla y revisa o retira sus permisos cuando quieras."
+  },
+  {
+    "path": "frontend/components/sections/IntegrationsMarketplaceSection.tsx",
+    "old": "Decide qué aplicaciones comparten información con GoToGym. Consulta tus indicadores en Mis dispositivos.",
+    "next": "Conecta las herramientas que te ayudan a conocerte mejor. Tú decides qué información comparten con GoToGym; consulta tus indicadores en Mis dispositivos."
+  }
+]

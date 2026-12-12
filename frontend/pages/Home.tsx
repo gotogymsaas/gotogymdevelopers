@@ -16,7 +16,7 @@ const focusContent: Record<FocusKey, { label: string; title: string; body: strin
     label: 'Misión',
     title: 'Bienestar personalizado para más personas',
     body:
-      'Queremos que más personas encuentren su forma de cuidar el bienestar, con ciencia, diseño e inteligencia artificial.',
+      'Queremos que cuidar de ti sea parte de tu día. Acercamos la ciencia, el diseño y la inteligencia artificial a tus decisiones cotidianas.',
   },
   quantum: {
     label: 'Quantum Research',
@@ -73,7 +73,7 @@ const Home: React.FC = () => {
           <div className="gtg-home-kicker">GoToGym Developers</div>
           <h1>{EDITORIAL.brand.promise}</h1>
           <p>
-            Con Quantum Coach, comprende tus hábitos y encuentra tu siguiente paso. Si acompañas a un equipo, consulta su bienestar e integra GoToGym con tus herramientas, según tus permisos.
+            Entre el trabajo, el descanso y tus planes, cuidar de ti no siempre es sencillo. Quantum Coach te ayuda a comprender tus hábitos y encontrar tu siguiente paso. Si acompañas a un equipo, descubre cómo cuidar su bienestar con información autorizada.
           </p>
           <div className="gtg-home-hero-actions">
             <Link to="/login" className="gtg-home-primary-action">
@@ -89,8 +89,8 @@ const Home: React.FC = () => {
           <img src={logoUrl} alt="" aria-hidden="true" />
           <div className="gtg-home-signal-line" />
           <div className="gtg-home-signal-copy">
-            <strong>El bienestar se construye cada día.</strong>
-            <span>A tu ritmo, con información que te ayuda a decidir.</span>
+            <strong>El bienestar también nace de los pequeños momentos.</strong>
+            <span>Conoce lo que te ayuda a avanzar, a tu ritmo.</span>
           </div>
         </aside>
       </section>
@@ -135,7 +135,7 @@ const Home: React.FC = () => {
           <span className="gtg-home-section-label">Investigación y tecnología</span>
           <h2>Quantum Research</h2>
           <p>
-            Investigamos cómo la ciencia y la inteligencia artificial pueden ayudar a comprender el bienestar y acompañar decisiones responsables.
+            De una pregunta científica a una acción cotidiana: investigamos cómo la inteligencia artificial puede ayudarte a comprender tu bienestar y decidir con mayor claridad.
           </p>
         </div>
 
@@ -157,7 +157,7 @@ const Home: React.FC = () => {
           <span className="gtg-home-section-label">Soporte GoToGym</span>
           <h2>¿Cómo podemos ayudarte?</h2>
           <p>
-            Escríbenos o llámanos. Nuestro equipo revisa tus consultas en días hábiles.
+            Si necesitas ayuda para avanzar, escríbenos o llámanos. Nuestro equipo revisa tus consultas en días hábiles.
           </p>
           <div className="gtg-home-contact-actions">
             <a href="mailto:contacto@gotogym.com">contacto@gotogym.com</a>
