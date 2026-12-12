@@ -7,6 +7,7 @@
 export type Experience = 'personal' | 'business';
 
 export type SectionKey =
+  | 'docs'
   | 'dashboard'
   | 'business-active-breaks'
   | 'business-billing'
@@ -47,6 +48,7 @@ export const EXPERIENCE_COPY: Record<Experience, ExperienceCopy> = {
       integrations: 'Mis conexiones',
     },
     sections: {
+      docs: { title:'Documentación', desc:'Encuentra la guía que necesitas para conectar tus herramientas con confianza' },
       dashboard: { title: 'Inicio', desc: 'Cuéntame cómo estás y encontremos tu siguiente paso' },
       memory: { title: 'Mi memoria', desc: 'Tu historia ayuda a dar contexto a tus conversaciones' },
       'app-gotogym': { title: 'Mi progreso', desc: 'Comprende tus hábitos y descubre qué puedes cuidar hoy' },
@@ -69,6 +71,7 @@ export const EXPERIENCE_COPY: Record<Experience, ExperienceCopy> = {
       docs: 'Documentación',
     },
     sections: {
+      docs: { title:'Documentación', desc:'Encuentra la guía que necesitas para conectar tus herramientas con confianza' },
       dashboard: { title: 'Inicio', desc: 'Acompaña a tu equipo con información que te ayuda a decidir' },
       'coach-rrhh': { title: 'Inicio', desc: 'Acompaña a tu equipo con información que te ayuda a decidir' },
       'business-active-breaks': { title:'Mi organización', desc:'Crea espacio para el bienestar durante la jornada' },

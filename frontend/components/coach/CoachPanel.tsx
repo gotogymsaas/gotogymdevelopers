@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { DocsLink } from '../layout/DocsLink';
 import { useCoach } from './CoachContext';
 import { RichText } from './RichText';
 import type { CoachScope } from '../../src/services/coachChatService';
@@ -83,7 +83,7 @@ const ScopedCoachPanel: React.FC<CoachPanelProps> = ({ variant, firstName, scope
 
       {!coach.noticeAccepted && (
         <div className="gtg-coach__notice">
-          <p>Soy una inteligencia artificial. Puedo equivocarme; verifica la información antes de tomar decisiones importantes. {copy.notice} <Link to="/docs">Cómo tratamos tus datos</Link>.</p>
+          <p>Soy una inteligencia artificial. Puedo equivocarme; verifica la información antes de tomar decisiones importantes. {copy.notice} <DocsLink hash="#data-status">Cómo tratamos tus datos</DocsLink>.</p>
           <button type="button" className="gtg-coach__quiet" onClick={coach.acceptNotice}>Entendido</button>
         </div>
       )}

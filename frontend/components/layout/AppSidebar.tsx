@@ -6,6 +6,7 @@ import type { UserRole } from '../../auth/rbac';
 import { EXPERIENCE_COPY, navLabelFor, type Experience } from './experience';
 
 export type Section =
+  | 'docs'
   | 'dashboard'
   | 'business-active-breaks'
   | 'business-billing'
@@ -168,7 +169,7 @@ const IcoSettings = () => (
   </svg>
 );
 
-interface NavItem { id: Section | string; label: string; icon: React.ReactNode; section?: Section; href?: string; group?: Section[]; }
+interface NavItem { id: Section | string; label: string; icon: React.ReactNode; section?: Section; group?: Section[]; }
 
 /** Cinco entradas como maximo: lo demas vive como pestanas dentro de cada seccion. */
 const mainNav: NavItem[] = [
@@ -178,7 +179,7 @@ const mainNav: NavItem[] = [
   { id: 'smartwatch',       label: 'Smartwatch',      icon: <IcoWatch />, section: 'smartwatch', group: ['cards'] },
   { id: 'memory',           label: 'Mi memoria',      icon: <IcoMemory />, section: 'memory' },
   { id: 'integrations',     label: 'Conexiones y permisos',   icon: <IcoLink />,  section: 'integrations', group: ['applications', 'consents'] },
-  { id: 'docs',             label: 'Documentación',   icon: <IcoBook />,  href: '/docs' },
+  { id: 'docs',             label: 'Documentación',   icon: <IcoBook />,  section: 'docs' },
 ];
 
 const adminToolsNav: NavItem[] = [
@@ -217,7 +218,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   const businessNav = isGym || isAdmin || (isUser && hasBusinessAccess && workspace === 'business');
   const experience: Experience = businessNav ? 'business' : 'personal';
   const copy = EXPERIENCE_COPY[experience];
-  const allowedIds = businessNav ? BUSINESS_IDS : PERSONAL_IDS;
+  const allowedIds = businessNav ? BUSINESS_IDS : active==='docs' ? [...PERSONAL_IDS,'docs'] : PERSONAL_IDS;
   const visibleMainNav = mainNav.filter(item => allowedIds.includes(item.id));
   const visibleAdminTools = isAdmin ? adminToolsNav : [];
 
@@ -258,7 +259,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
             <button
               key={item.id}
               className={`gtg-nav-item${active === item.id || item.group?.includes(active) ? ' active' : ''}`}
-              onClick={() => (item.href ? window.location.assign(item.href) : item.section && onNavigate(item.section))}
+              onClick={() => item.section && onNavigate(item.section)}
               data-label={label}
               title={isCollapsed ? label : undefined}
               aria-label={label}
