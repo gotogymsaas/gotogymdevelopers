@@ -1,3 +1,4 @@
+import {DocsLink} from '../layout/DocsLink';
 import { RetryNotice } from '../RetryNotice';
 import React,{useState} from 'react';
 import type { ApplicationScope, DeveloperApplication } from '../../types/types';
@@ -118,7 +119,7 @@ export const ApplicationsSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="gtg-team-actions"><button className="gtg-btn gtg-btn-primary" onClick={()=>{resetForm();setShowForm(v=>!v);}}>{showForm?'Cerrar configuración':'Registrar integración técnica'}</button><a href="/docs">Guía para desarrolladores</a><button className="gtg-btn gtg-btn-secondary" onClick={reload} disabled={loading}>Actualizar</button></div>
+      <div className="gtg-team-actions"><button className="gtg-btn gtg-btn-primary" onClick={()=>{resetForm();setShowForm(v=>!v);}}>{showForm?'Cerrar configuración':'Registrar integración técnica'}</button><DocsLink>Guía para desarrolladores</DocsLink><button className="gtg-btn gtg-btn-secondary" onClick={reload} disabled={loading}>Actualizar</button></div>
       {error&&<RetryNotice message={error} onRetry={reload} busy={loading}/>}
       <div className="gtg-applications-layout">
         {(showForm||editingId||latestSecret)&&<div className="gtg-application-form">

@@ -124,3 +124,18 @@ describe('una cuenta de empresa también tiene su espacio personal', () => {
     expect(screen.queryByRole('group', { name: 'Espacio de trabajo' })).toBeNull();
   });
 });
+
+it('documentación usa navegación de la consola y conserva el menú de cada espacio',()=>{
+ const onNavigate=jest.fn();
+ const base={active:'docs' as const,onNavigate,isCollapsed:false,onToggle:jest.fn(),adminModules:[],roleLabel:'Cuenta'};
+ const {rerender}=render(<AppSidebar {...base} role="gym" workspace="business"/>);
+ const docs=screen.getByRole('button',{name:'Documentación'});
+ expect(docs).toHaveAttribute('aria-current','page');
+ fireEvent.click(docs);
+ expect(onNavigate).toHaveBeenCalledWith('docs');
+ expect(screen.getByRole('button',{name:'Mi organización'})).toBeInTheDocument();
+ rerender(<AppSidebar {...base} role="user" workspace="personal"/>);
+ expect(screen.getByRole('button',{name:'Documentación'})).toHaveAttribute('aria-current','page');
+ expect(screen.getByRole('button',{name:'Mis dispositivos'})).toBeInTheDocument();
+ expect(screen.queryByRole('button',{name:'Mi organización'})).toBeNull();
+});

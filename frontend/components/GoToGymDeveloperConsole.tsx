@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDeveloperDashboard } from '../hooks/useDeveloperDashboard';
 import { AppHeader } from './layout/AppHeader';
+import {DocsContent} from '../pages/DocsPage';
+import {docsOrigin} from './layout/DocsLink';
 import { AppSidebar } from './layout/AppSidebar';
 import type { Section, Workspace } from './layout/AppSidebar';
 import type { UserRole } from '../auth/rbac';
@@ -111,7 +113,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
     ),
   );
   const programPath = location.pathname === '/business-active-breaks' || location.pathname === '/business-billing';
-  const currentSection: Section = programPath && hasBusinessWorkspace && (isGym || isAdmin || workspace==='business')
+  const currentSection: Section = location.pathname === '/docs' ? 'docs' : programPath && hasBusinessWorkspace && (isGym || isAdmin || workspace==='business')
     ? (location.pathname === '/business-active-breaks' ? 'business-active-breaks' : 'business-billing') : isUser
       ? location.pathname === '/smartwatch' || location.pathname === '/cards'
         ? 'smartwatch'
@@ -206,6 +208,10 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
   const handleSidebarNavigate = (section: Section) => {
     setMobileNavOpen(false);
+    if (section==='docs') {
+      if(location.pathname!=='/docs')navigate('/docs',{state:docsOrigin(location.pathname)});
+      return;
+    }
     if (isUser) {
       if (section === 'smartwatch') {
         navigate('/smartwatch');
@@ -317,6 +323,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
 
   const renderSectionBody = () => {
     switch (currentSection) {
+      case 'docs':
+        return <DocsContent embedded/>;
       case 'dashboard':
         if (isCoachHome) {
           return <CoachRRHHSection />;

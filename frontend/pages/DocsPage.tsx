@@ -1,5 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React,{useEffect} from 'react';
+import { Link,useLocation } from 'react-router-dom';
+import {docsReturn} from '../components/layout/DocsLink';
 import logoUrl from '../assets/gotogym-logo.jpg';
 import { isAuthenticated } from '../auth/rbac';
 
@@ -85,6 +86,51 @@ const renderLine = (line: string) => {
   );
 };
 
+export const DocsContent: React.FC<{embedded?:boolean}> = ({embedded=false}) => {
+  const location=useLocation();
+  const back=docsReturn(location.state,embedded);
+  const section=BLOCKS.find(b=>'#'+b.id===location.hash)?.id;
+  useEffect(()=>{
+    if(section){
+      const target=document.getElementById(section);
+      target?.scrollIntoView?.({block:'start'});
+      document.getElementById(section+'-t')?.focus({preventScroll:true});
+    }
+  },[section]);
+  return (
+    <div className={`gtg-docs-shell${embedded?' gtg-docs-shell--embedded':''}`}>
+      <div className="gtg-docs-toolbar">
+        <Link className="gtg-docs-back" to={back} replace={embedded}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          {embedded?(back==='/dashboard'?'Volver a mi espacio':'Volver a la sección anterior'):'Volver al inicio'}
+        </Link>
+        {embedded&&<Link className="gtg-docs-home-link" to="/dashboard">Ir a mi espacio</Link>}
+      </div>
+      <aside className="gtg-docs-aside">
+        <nav aria-label="Contenido de la documentación" className="gtg-docs-nav">
+          <p className="gtg-docs-nav__title">En esta página</p>
+          <ul>{BLOCKS.map(block=><li key={block.id}><Link to={{pathname:'/docs',hash:'#'+block.id}} state={location.state} replace aria-current={section===block.id?'location':undefined}>{block.title}</Link></li>)}</ul>
+        </nav>
+      </aside>
+      <div className="gtg-docs-main">
+        <p className="gtg-home-kicker">Integra GoToGym en tu producto</p>
+        <h1 id="docs-top" tabIndex={-1}>Documentación</h1>
+        <p className="gtg-docs-lead">De una idea a una integración: esta guía te acompaña desde la autenticación y los permisos hasta el uso de la API y MCP.{!embedded&&' Puedes consultarla sin iniciar sesión.'}</p>
+        {BLOCKS.map(block=>(
+          <section key={block.id} id={block.id} aria-labelledby={block.id+'-t'} className="gtg-docs-card">
+            <h2 id={block.id+'-t'} tabIndex={-1}>{block.title}</h2>
+            {block.lines.map(renderLine)}
+          </section>
+        ))}
+        <div className="gtg-docs-footer">
+          <button type="button" className="gtg-docs-back" onClick={()=>{const heading=document.getElementById('docs-top');heading?.scrollIntoView?.({block:'start'});heading?.focus({preventScroll:true});}}>Volver arriba</button>
+          <Link className="gtg-docs-back" to={back} replace={embedded}>{embedded?'Volver a mi espacio de trabajo':'Volver al inicio'}</Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const DocsPage: React.FC = () => {
   const signedIn = isAuthenticated();
   return (
@@ -96,30 +142,11 @@ const DocsPage: React.FC = () => {
         </Link>
         <nav className="gtg-home-nav-links" aria-label="Accesos">
           <Link to="/">Inicio</Link>
-          <Link className="gtg-home-login" to={signedIn ? '/dashboard' : '/login'}>{signedIn ? 'Ir a mi espacio' : 'Iniciar sesión'}</Link>
+          <Link className="gtg-home-login" to={signedIn?'/dashboard':'/login'}>{signedIn?'Ir a mi espacio':'Iniciar sesión'}</Link>
         </nav>
       </header>
-      <div className="gtg-docs-shell">
-        <aside className="gtg-docs-aside">
-          <nav aria-label="Contenido" className="gtg-docs-nav">
-            <p className="gtg-docs-nav__title">En esta página</p>
-            <ul>{BLOCKS.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>
-          </nav>
-        </aside>
-        <main className="gtg-docs-main">
-          <p className="gtg-home-kicker">Integra GoToGym en tu producto</p>
-          <h1>Documentación</h1>
-          <p className="gtg-docs-lead">De una idea a una integración: esta guía te acompaña desde la autenticación y los permisos hasta el uso de la API y MCP. Puedes consultarla sin iniciar sesión.</p>
-          {BLOCKS.map(block => (
-            <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`} className="gtg-docs-card">
-              <h2 id={`${block.id}-t`}>{block.title}</h2>
-              {block.lines.map(renderLine)}
-            </section>
-          ))}
-        </main>
-      </div>
+      <main><DocsContent/></main>
     </div>
   );
 };
-
 export default DocsPage;

@@ -1,3 +1,4 @@
+import {DocsLink} from '../layout/DocsLink';
 import React,{useEffect,useState} from 'react';
 import { EDITORIAL } from '../../src/content/editorial';
 import {Link} from 'react-router-dom';
@@ -60,9 +61,9 @@ export const DeviceSharingSection:React.FC=()=>{
 export const BusinessMarketplace:React.FC=()=>{
  const personal=useLoad(listConsents);const apps=useLoad(listApplicationAccess);
  return <section className="gtg-wb-center"><header className="gtg-wb-hero"><div><small>Integraciones empresariales</small><h1>Marketplace</h1><p>El bienestar puede acompañar al equipo en sus herramientas de todos los días. Explora las integraciones y revisa por separado sus permisos, contratación y funcionamiento.</p></div></header>
- <div className="gtg-wb-grid"><article className="gtg-wb-card"><h2>Asistentes de IA · MCP</h2><p>Acerca Quantum Coach a asistentes compatibles mediante MCP. Cada persona autoriza su acceso; las consultas corporativas requieren permisos empresariales adicionales.</p><State {...personal}/>{personal.data&&<><p>Autorizaciones de tu cuenta: {personal.data.filter(c=>c.status==='authorized').length}.</p>{personal.data.filter(c=>c.status==='authorized').map(c=><p key={c.id}>{c.integrationName} · autorización registrada; uso no verificado</p>)}</>}<a href="/docs">Consultar configuración MCP</a></article>
+ <div className="gtg-wb-grid"><article className="gtg-wb-card"><h2>Asistentes de IA · MCP</h2><p>Acerca Quantum Coach a asistentes compatibles mediante MCP. Cada persona autoriza su acceso; las consultas corporativas requieren permisos empresariales adicionales.</p><State {...personal}/>{personal.data&&<><p>Autorizaciones de tu cuenta: {personal.data.filter(c=>c.status==='authorized').length}.</p>{personal.data.filter(c=>c.status==='authorized').map(c=><p key={c.id}>{c.integrationName} · autorización registrada; uso no verificado</p>)}</>}<DocsLink hash="#mcp">Consultar configuración MCP</DocsLink></article>
  <article className="gtg-wb-card"><h2>API y sistemas empresariales</h2><p>Registra una aplicación para integrar tus sistemas y configura sus permisos. El registro no confirma una contratación ni una prueba de funcionamiento.</p><State {...apps}/>{apps.data&&<p>Clientes técnicos habilitados: {apps.data.filter(a=>a.status==='active').length}</p>}<Link to="/applications">Administrar integraciones</Link></article>
- <article className="gtg-wb-card"><h2>ERP y sistemas de RR. HH.</h2><p>Integración personalizada mediante API o MCP. Conectores nativos no certificados.</p><a href="/docs">Ver opciones técnicas</a></article>
+ <article className="gtg-wb-card"><h2>ERP y sistemas de RR. HH.</h2><p>Integración personalizada mediante API o MCP. Conectores nativos no certificados.</p><DocsLink hash="#erp">Ver opciones técnicas</DocsLink></article>
  <article className="gtg-wb-card"><h2>Contratación de servicios</h2><p>{EDITORIAL.state.paidUnknown}</p><Link to="/business-billing">Consultar facturación existente</Link></article></div></section>;
 };
 export const BusinessAccessSection:React.FC=()=>{

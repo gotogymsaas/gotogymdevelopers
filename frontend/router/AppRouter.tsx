@@ -42,7 +42,7 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/docs" element={<DocsPage />} />
+      <Route path="/docs" element={isAuthenticated ? <ProtectedRoute><Dashboard onLogout={onLogout}/></ProtectedRoute> : <DocsPage />} />
       <Route path="/authorize" element={<AuthorizePage />} />
       <Route path="/team-invitation" element={<TeamInvitationPage isAuthenticated={isAuthenticated} />} />
       <Route
