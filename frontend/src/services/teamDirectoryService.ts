@@ -54,7 +54,7 @@ export function parseTeamCsv(raw:string):TeamDraft[]{
  if(quoted)throw new Error('Hay una comilla sin cerrar.');finish();if(row.some(Boolean))rows.push(row);
  const headers=(rows.shift()||[]).map(v=>v.replace(/^\uFEFF/,'').toLowerCase());
  if(!headers.includes('name')||!headers.includes('email')||new Set(headers).size!==headers.length)throw new Error('El archivo debe incluir las columnas name y email.');
- if(!rows.length||rows.length>100)throw new Error('Carga entre 1 y 100 filas por archivo.');
+ if(!rows.length||rows.length>10000)throw new Error('Carga entre 1 y 10000 filas por archivo.');
  return rows.map(cells=>{if(cells.length!==headers.length)throw new Error('Las columnas no coinciden con el encabezado.');const draft=blankDraft();for(const key of Object.keys(draft) as (keyof TeamDraft)[]){const value=cells[headers.indexOf(key)];if(value)draft[key]=value;}return draft;});
 }
 export function draftErrors(rows:TeamDraft[],roles:string[]):string[]{
@@ -62,12 +62,29 @@ export function draftErrors(rows:TeamDraft[],roles:string[]):string[]{
  return !r.name.trim()?'Falta el nombre':r.name.trim().length>160?'Nombre demasiado largo':!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)?'Correo inválido':duplicate?'Correo duplicado':!roles.includes(r.role)?'Rol no permitido':r.contact_email&&!/^\S+@[^\s@]+\.[^\s@]+$/.test(r.contact_email.trim())?'Correo alternativo inválido':(r.job_title||'').length>120||(r.department||'').length>120?'Cargo o departamento demasiado largo':!validTeamPhone(r.phone||'')?'Teléfono inválido':'';});
 }
 
-export type ImportRow={line:number;status:'valid'|'existing'|'duplicate'|'invalid';errors:string[];warnings:string[];member:TeamDraft};
+export const MAX_TEAM_IMPORT_ROWS=10000;
+export const MAX_TEAM_IMPORT_BYTES=20*1024*1024;
+export const TEAM_IMPORT_ACCEPT='.xlsx,.csv,.pdf,.png,.jpg,.jpeg,.webp';
+export type ImportRow={source?:{page:number;line:number;method:'pdf_text'|'ocr'};review_required?:boolean;line:number;status:'valid'|'existing'|'duplicate'|'invalid';errors:string[];warnings:string[];member:TeamDraft};
 export type ImportPreview={organization_id:number;rows:ImportRow[];counts:Record<ImportRow['status'],number>};
 export async function previewTeamFile(org:number,file:File):Promise<ImportPreview>{
  const form=new FormData();form.append('org',String(org));form.append('file',file);
- const {data}=await api.post('/api/business/team/directory/import/',form,{headers:{'Content-Type':'multipart/form-data'}});
- if(data?.success!==true||data.organization_id!==org||!Array.isArray(data.rows)||!data.counts)throw new Error('No pudimos verificar el archivo.');
+ const {data}=await api.post('/api/business/team/directory/import/',form,{headers:{'Content-Type':'multipart/form-data'},timeout:110000});
+ if(data?.success!==true||data.organization_id!==org||!Array.isArray(data.rows)||data.rows.length>MAX_TEAM_IMPORT_ROWS||!data.counts)throw new Error('No pudimos verificar el archivo.');
+ return data;
+}
+export function initialImportSelection(rows:ImportRow[]):number[]{
+ return rows.filter(r=>r.status==='valid'&&!r.review_required&&!r.source).map(r=>r.line);
+}
+export async function commitTeamImport(org:number,members:TeamDraft[]){
+ if(!members.length||members.length>MAX_TEAM_IMPORT_ROWS)throw new Error('Selecciona entre 1 y 10000 contactos.');
+ const form=new FormData();
+ form.append('org',String(org));form.append('action','import');
+ const blob=new Blob([JSON.stringify(members)],{type:'application/json'});
+ if(blob.size>16*1024*1024)throw new Error('El lote supera 16 MB. Divide los contactos en dos lotes.');
+ form.append('members_file',blob,'members.json');
+ const {data}=await api.post('/api/business/team/directory/action/',form,{headers:{'Content-Type':'multipart/form-data'},timeout:110000});
+ if(data?.success!==true||data.organization_id!==org||data.created!==members.length||!Array.isArray(data.ids)||data.ids.length!==members.length||new Set(data.ids).size!==members.length)throw new Error('No pudimos confirmar todos los contactos guardados. Actualiza el directorio antes de reintentar.');
  return data;
 }
 export async function sendTeamInvite(org:number,row:TeamRow){
