@@ -1,148 +1,56 @@
-import { RetryNotice } from '../RetryNotice';
-import React, { useEffect, useMemo, useState } from 'react';
-import { useCorporateWellbeing } from '../../hooks/useCorporateWellbeing';
-import { getBusinessMembers, type BusinessMembersResult, type MemberStatus } from '../../src/services/businessMembersService';
+import React,{useEffect,useRef,useState} from 'react';
+import {getTeamDirectory,teamAction,teamError,roleLabel,teamStatus,blankDraft,parseTeamCsv,draftErrors,type TeamDraft,type TeamRow,type TeamDirectory} from '../../src/services/teamDirectoryService';
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-
-const formatPercent = (value: unknown): string => {
-  const number = typeof value === 'number' ? value : Number(value);
-  return Number.isFinite(number) ? `${Math.round(number)}%` : '--';
-};
-
-const formatDate = (value: string): string => {
-  if (!value) return 'Sin actividad';
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('es-CO', { month: 'short', day: 'numeric', year: 'numeric' });
-};
-
-const statusLabel: Record<MemberStatus, string> = { active: 'Activo', invited: 'Invitado', inactive: 'Inactivo' };
-
-export const BusinessMembersSection: React.FC = () => {
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState<'all' | MemberStatus>('all');
-  const [result, setResult] = useState<BusinessMembersResult | null>(null);
-  const [membersLoading, setMembersLoading] = useState(true);
-  const [membersError, setMembersError] = useState('');
-  const { data, loading } = useCorporateWellbeing({ days: 30 });
-
-  const [membersReload, setMembersReload] = useState(0);
-  useEffect(() => {
-    let active = true;
-    setMembersLoading(true);
-    setMembersError('');
-    getBusinessMembers()
-      .then(value => { if (active) setResult(value); })
-      .catch(() => { if (active) setMembersError('No se pudo consultar el equipo de tu empresa. Verifica que tu cuenta sea operadora de una organización.'); })
-      .finally(() => { if (active) setMembersLoading(false); });
-    return () => { active = false; };
-  }, [membersReload]);
-
-  const workspace = data?.workspace ?? {};
-  const sharingPolicy = data?.sharing_policy ?? {};
-  const globalWellbeing = data?.global_wellbeing ?? {};
-  const activeBreaks = data?.active_breaks_corporate ?? {};
-  const coverage = isRecord(activeBreaks.coverage) ? activeBreaks.coverage : {};
-  const members = result?.members ?? [];
-
-  const filteredMembers = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return members.filter(member => {
-      const matchesStatus = status === 'all' || member.status === status;
-      const matchesQuery = !normalizedQuery
-        || member.fullName.toLowerCase().includes(normalizedQuery)
-        || member.email.toLowerCase().includes(normalizedQuery)
-        || member.jobTitle.toLowerCase().includes(normalizedQuery);
-      return matchesStatus && matchesQuery;
-    });
-  }, [members, query, status]);
-
-  return (
-    <section className="gtg-business-members">
-      <div className="gtg-business-members-hero">
-        <div>
-          <span className="gtg-business-kicker">Equipo empresa</span>
-          <h1>{String(workspace.organization_name ?? 'Miembros empresariales')}</h1>
-          <p>
-            Directorio real de tu organización y lectura agregada de bienestar, sin exponer métricas sensibles individuales.
-          </p>
-          <div className="gtg-business-members-controls">
-            <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar por nombre, correo o cargo..." />
-            <select value={status} onChange={event => setStatus(event.target.value as 'all' | MemberStatus)}>
-              <option value="all">Todos</option>
-              <option value="active">Activos</option>
-              <option value="invited">Invitados</option>
-              <option value="inactive">Inactivos</option>
-            </select>
-          </div>
-        </div>
-        <aside className="gtg-business-command-card">
-          <span>Privacidad</span>
-          <strong>{sharingPolicy.cohort_protected ? 'Cohorte protegida' : 'Datos agregados'}</strong>
-          <p>Directorio y bienestar agregado. Sin detalle clínico individual.</p>
-        </aside>
-      </div>
-
-      {membersError && <RetryNotice message={membersError} onRetry={() => setMembersReload(key => key + 1)} busy={membersLoading} className="gtg-business-state" />}
-
-      <div className="gtg-business-members-metrics">
-        <article className="gtg-business-metric teal">
-          <span>Miembros activos</span>
-          <strong>{membersLoading ? '--' : result?.counts.active ?? '--'}</strong>
-          <small>{result?.counts.total ?? 0} vinculados</small>
-        </article>
-        <article className="gtg-business-metric gold">
-          <span>Invitaciones pendientes</span>
-          <strong>{membersLoading ? '--' : result?.counts.invited ?? '--'}</strong>
-          <small>Invitados o por activar</small>
-        </article>
-        <article className="gtg-business-metric violet">
-          <span>Inactivos</span>
-          <strong>{membersLoading ? '--' : result?.counts.inactive ?? '--'}</strong>
-          <small>Suspendidos o archivados</small>
-        </article>
-        <article className="gtg-business-metric green">
-          <span>Bienestar agregado</span>
-          <strong>{loading ? '--' : formatPercent(globalWellbeing.wellbeing_index_0_100)}</strong>
-          <small>{String(globalWellbeing.samples ?? coverage.members_with_activity_7d ?? '--')} muestras</small>
-        </article>
-      </div>
-
-      <div className="gtg-business-members-layout">
-        <article className="gtg-business-panel">
-          <div className="gtg-business-panel-head"><span>Directorio</span><strong>Equipo</strong></div>
-          <div className="gtg-business-members-table">
-            <div className="gtg-business-members-row is-head">
-              <span>Miembro</span><span>Cargo</span><span>Rol</span><span>Estado</span>
-            </div>
-            {!membersLoading && filteredMembers.length === 0 && !membersError && (
-              <div className="gtg-business-members-row"><span>No hay miembros que coincidan.</span></div>
-            )}
-            {filteredMembers.map(member => (
-              <div className="gtg-business-members-row" key={member.membershipId}>
-                <span><b>{member.fullName}</b><small>{member.email} · último ingreso {formatDate(member.lastLoginAt)}</small></span>
-                <span>{member.jobTitle || '—'}</span>
-                <span>{member.role}</span>
-                <span className={`gtg-business-member-pill is-${member.status}`}>{statusLabel[member.status]}</span>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="gtg-business-panel">
-          <div className="gtg-business-panel-head"><span>Nivel 3</span><strong>Bienestar agregado</strong></div>
-          <div className="gtg-business-impact-grid">
-            <span>Índice organizacional <b>{formatPercent(globalWellbeing.wellbeing_index_0_100)}</b></span>
-            <span>Activación <b>{formatPercent(globalWellbeing.activation_rate_pct)}</b></span>
-            <span>Recurrencia <b>{formatPercent(globalWellbeing.recurrent_rate_pct)}</b></span>
-            <span>Muestra <b>{String(globalWellbeing.samples ?? sharingPolicy.member_sample_size ?? '--')}</b></span>
-          </div>
-          <p className="gtg-business-members-note">
-            Esta zona se mantiene agregada. El detalle individual de salud o bienestar requiere consentimiento explícito, scopes y auditoría.
-          </p>
-        </article>
-      </div>
-    </section>
-  );
+export const BusinessMembersSection:React.FC=()=>{
+ const [org,setOrg]=useState<number|null>(null);
+ const [orgInput,setOrgInput]=useState('');
+ const [query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[page,setPage]=useState(1),[reload,setReload]=useState(0);
+ const [data,setData]=useState<TeamDirectory|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [mode,setMode]=useState<'add'|'edit'|'import'|null>(null),[selected,setSelected]=useState<TeamRow|null>(null),[drafts,setDrafts]=useState<TeamDraft[]>([blankDraft()]);
+ const [confirm,setConfirm]=useState<{row:TeamRow;action:string}|null>(null),[link,setLink]=useState(''),[busy,setBusy]=useState(false),[actionError,setActionError]=useState('');
+ const lock=useRef(false);const generation=useRef(0);
+ useEffect(()=>{const g=++generation.current;setLoading(true);setError('');const timer=setTimeout(()=>{getTeamDirectory(org,query,filter,page).then(v=>{if(g===generation.current){setData(v);setOrgInput(String(v.organization_id));}}).catch(e=>{if(g===generation.current){setData(null);setError(teamError(e));}}).finally(()=>{if(g===generation.current)setLoading(false);});},200);return()=>{clearTimeout(timer);generation.current++;};},[org,query,filter,page,reload]);
+ const reset=()=>{setMode(null);setSelected(null);setConfirm(null);setActionError('');};
+ const changeFilter=(f:string)=>{reset();setFilter(f);setPage(1);};
+ const start=(m:'add'|'import')=>{reset();setLink('');setNotice('');setMode(m);setDrafts([blankDraft()]);};
+ const edit=(r:TeamRow)=>{reset();setLink('');setNotice('');setSelected(r);setMode('edit');setDrafts([{name:r.name,email:r.email,job_title:r.job_title,department:r.department,contact_email:r.contact_email,role:r.role}]);};
+ const update=(i:number,k:keyof TeamDraft,value:string)=>setDrafts(old=>old.map((r,n)=>n===i?{...r,[k]:value}:r));
+ const errors=draftErrors(drafts,data?.allowed_roles||[]);
+ const execute=async(payload:Record<string,unknown>)=>{
+  if(!data||lock.current||loading)return;
+  lock.current=true;setBusy(true);setActionError('');setNotice('');setLink('');
+  try{const result=await teamAction(data.organization_id,payload);if(payload.action==='add'&&result.created!==drafts.length)throw new Error('Guardado no confirmado.');
+    if(result.invite_url){if(typeof result.invite_url!=='string'||!result.invite_url.startsWith('https://developers.gotogym.store/team-invitation#token='))throw new Error('Enlace inválido.');setLink(result.invite_url);setNotice('Enlace creado. Aún no se ha enviado ninguna comunicación.');}
+    else setNotice(payload.action==='add'?'Equipo guardado. No se enviaron invitaciones.':'Cambio guardado en GoToGym.');
+    reset();setReload(n=>n+1);
+  }catch(e){setActionError(teamError(e));setReload(n=>n+1);}
+  finally{lock.current=false;setBusy(false);}
+ };
+ const save=()=>{if(errors.some(Boolean)||!mode)return;void execute(mode==='edit'&&selected?{action:'edit',id:selected.id,revision:selected.revision,...drafts[0]}:{action:'add',members:drafts});};
+ const readFile=async(file?:File)=>{if(!file)return;setActionError('');try{if(file.size>1024*1024)throw new Error('El archivo supera 1 MB.');setDrafts(parseTeamCsv(await file.text()));}catch(e){setActionError(e instanceof Error?e.message:'No pudimos leer el archivo.');}};
+ const actionLabels:Record<string,string>={invite:'Crear enlace de invitación',suspend:'Suspender acceso',archive:'Archivar colaborador',reactivate:'Preparar reactivación'};
+ return <section className="gtg-team-center" aria-labelledby="team-title">
+  <header className="gtg-team-header"><div><span>GoToGym for Business</span><h1 id="team-title">Mi equipo</h1><p>{data?.organization_name||'Administra tu organización'} · Acompaña el crecimiento de tu equipo.</p></div><div className="gtg-team-actions">{data&&!loading&&<><button className="gtg-btn gtg-btn-primary" disabled={busy} onClick={()=>start('add')}>Añadir colaborador</button><button className="gtg-btn gtg-btn-secondary" disabled={busy} onClick={()=>start('import')}>Importar CSV</button></>}</div></header>
+  {loading&&<p role="status">Consultando tu equipo…</p>}
+  {error&&<div role="alert" className="gtg-team-panel"><p>{error}</p><button className="gtg-btn gtg-btn-secondary" onClick={()=>setReload(n=>n+1)}>Reintentar</button></div>}
+  {!loading&&data&&<>
+   <div className="gtg-team-metrics">{([['total','Registrados','all'],['active','Activos','active'],['saved','Por invitar','saved'],['pending','Pendientes','pending'],['inactive','Inactivos','inactive']] as const).map(([key,label,f])=><button type="button" key={key} aria-pressed={filter===f} disabled={busy} onClick={()=>changeFilter(f)}><strong>{data.counts[key]}</strong><span>{label}</span></button>)}</div>
+   <div className="gtg-team-panel"><p>{data.contact_authorized?'Contacto empresarial autorizado.':'Contacto empresarial no autorizado. Puedes guardar el equipo, pero no generar invitaciones.'} Guardar un registro no activa un plan ni envía mensajes.</p><a href="https://app.gotogym.store/pages/business/DashboardEmployees.html">Gestionar autorización de contacto en GoToGym</a></div>
+  </>}
+  {notice&&<p role="status" className="gtg-team-panel">{notice}</p>}
+  {link&&<div className="gtg-team-panel"><label>Enlace individual (7 días)<input readOnly value={link} onFocus={e=>e.target.select()}/></label><button className="gtg-btn gtg-btn-secondary" onClick={()=>{void navigator.clipboard.writeText(link).then(()=>setNotice('Enlace copiado.')).catch(()=>setNotice('Selecciona y copia el enlace manualmente.'));}}>Copiar enlace</button><button className="gtg-btn gtg-btn-secondary" onClick={()=>setLink('')}>Ocultar enlace</button></div>}
+  {actionError&&<p role="alert" className="gtg-team-panel">{actionError}</p>}
+  {mode&&data&&<div className="gtg-team-panel"><h2>{mode==='edit'?'Editar colaborador':mode==='import'?'Revisar importación':'Añadir colaborador'}</h2><p>Datos laborales de esta organización. El correo de identidad no se modifica al editar.</p>
+   {mode==='import'&&<><p>CSV UTF-8 con encabezados name,email,job_title,department,contact_email,role. Hasta 100 filas. Los roles usan los códigos de GoToGym o se omiten para asignar Colaborador.</p><label>Archivo CSV<input type="file" accept=".csv,text/csv" disabled={busy} onChange={e=>void readFile(e.target.files?.[0])}/></label></>}
+   <div className="gtg-team-edit-list">{drafts.map((r,i)=><fieldset key={i} disabled={busy}><legend>{mode==='import'?'Fila '+(i+1):'Datos del colaborador'}</legend><div className="gtg-team-fields">{([['name','Nombre laboral'],['email','Correo de identidad'],['job_title','Cargo'],['department','Área o departamento'],['contact_email','Correo corporativo de contacto']] as const).map(([k,label])=><label key={k}>{label}<input type={k.includes('email')?'email':'text'} value={r[k]} readOnly={mode==='edit'&&k==='email'} onChange={e=>update(i,k,e.target.value)}/></label>)}<label>Rol de acceso<select value={r.role} disabled={mode==='edit'&&data.role==='business_hr'} onChange={e=>update(i,'role',e.target.value)}>{data.allowed_roles.map(role=><option key={role} value={role}>{roleLabel(role)}</option>)}</select></label></div>{errors[i]&&<p>{errors[i]}</p>}{mode==='import'&&drafts.length>1&&<button className="gtg-btn gtg-btn-secondary" onClick={()=>setDrafts(v=>v.filter((_,j)=>i!==j))}>Quitar fila</button>}</fieldset>)}</div>
+   <div className="gtg-team-actions"><button className="gtg-btn gtg-btn-primary" disabled={busy||loading||errors.some(Boolean)} onClick={save}>{busy?'Guardando…':mode==='edit'?'Guardar cambios':'Guardar equipo sin invitar'}</button><button className="gtg-btn gtg-btn-secondary" disabled={busy} onClick={reset}>Cancelar</button></div>
+  </div>}
+  {confirm&&data&&<div className="gtg-team-panel" role="group" aria-label="Confirmar operación"><h2>{actionLabels[confirm.action]}</h2><p>{confirm.row.name} · {confirm.row.email}</p><p>{confirm.action==='invite'?'Se generará un enlace de uso único, válido durante siete días. Compártelo únicamente con la persona indicada.':confirm.action==='reactivate'?'El registro volverá a estar pendiente; no se activará automáticamente.':'Se restringirá el acceso empresarial. No se eliminará la cuenta personal.'}</p><div className="gtg-team-actions"><button className="gtg-btn gtg-btn-primary" disabled={busy||loading} onClick={()=>void execute({action:confirm.action,id:confirm.row.id,revision:confirm.row.revision,confirmed:true})}>Confirmar</button><button className="gtg-btn gtg-btn-secondary" disabled={busy} onClick={reset}>Cancelar</button></div></div>}
+  {data&&!error&&<div className="gtg-team-panel"><div className="gtg-team-actions"><h2>Directorio</h2><label>Buscar<input type="search" value={query} disabled={busy} placeholder="Nombre, correo o cargo" onChange={e=>{reset();setQuery(e.target.value);setPage(1);}}/></label><label>Estado<select value={filter} disabled={busy} onChange={e=>changeFilter(e.target.value)}><option value="all">Todos</option><option value="active">Activos</option><option value="saved">Por invitar</option><option value="pending">Pendientes</option><option value="inactive">Inactivos</option></select></label><button className="gtg-btn gtg-btn-secondary" disabled={busy||loading} onClick={()=>{reset();setReload(n=>n+1);}}>Actualizar</button></div>
+   {!loading&&!data.rows.length&&<p>No hay colaboradores en esta consulta.</p>}
+   {!loading&&<div className="gtg-team-table-wrap"><table><thead><tr><th>Colaborador</th><th>Cargo y área</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>{data.rows.map(r=><tr key={r.id}><td><strong>{r.name}</strong><small>{r.email}</small></td><td>{r.job_title||'Sin cargo'}<small>{r.department}</small></td><td>{roleLabel(r.role)}</td><td>{teamStatus(r.status)}</td><td><div className="gtg-team-actions">{r.can_manage&&!['archived','revoked','suspended'].includes(r.status)&&<button className="gtg-btn gtg-btn-secondary" disabled={busy} onClick={()=>edit(r)}>Editar</button>}{r.can_manage&&<select aria-label={'Acciones para '+r.name} disabled={busy} value="" onChange={e=>{const action=e.target.value;if(action){reset();setConfirm({row:r,action});}}}><option value="">Más acciones</option>{['saved','not_invited','invited','pending_activation'].includes(r.status)&&data.contact_authorized&&<option value="invite">Crear enlace</option>}{r.status==='active'&&<option value="suspend">Suspender</option>}{r.status!=='archived'&&<option value="archive">Archivar</option>}{['archived','revoked','suspended'].includes(r.status)&&<option value="reactivate">Reactivar</option>}</select>}</div></td></tr>)}</tbody></table></div>}
+   <div className="gtg-team-actions"><small>{data.total} resultados · Página {data.page}</small><button className="gtg-btn gtg-btn-secondary" disabled={busy||loading||page===1} onClick={()=>{reset();setPage(p=>p-1);}}>Anterior</button><button className="gtg-btn gtg-btn-secondary" disabled={busy||loading||page*data.page_size>=data.total} onClick={()=>{reset();setPage(p=>p+1);}}>Siguiente</button></div></div>}
+  <details className="gtg-team-panel"><summary>Cambiar organización</summary><p>Usa el identificador de una organización donde tengas permiso de administración. No se cambia el contexto por coincidencia de nombre.</p><label>Identificador de organización<input inputMode="numeric" value={orgInput} onChange={e=>setOrgInput(e.target.value)}/></label><button disabled={busy||!/^\d+$/.test(orgInput)||Number(orgInput)<=0} className="gtg-btn gtg-btn-secondary" onClick={()=>{reset();setLink('');setData(null);setOrg(Number(orgInput));setPage(1);}}>Consultar organización</button></details>
+  <p>El bienestar se consulta por separado en la pestaña Bienestar. Esta sección no muestra datos individuales de salud.</p>
+ </section>;
 };
