@@ -1,4 +1,4 @@
-import {parseTeamCsv,draftErrors,blankDraft,teamStatus,roleLabel,normalizeTeamPhone,validTeamPhone,templateCsv,safeCsvCell,teamAction,previewTeamInvitation,previewTeamFile,sendTeamInvite} from '../services/teamDirectoryService';
+import {parseTeamCsv,draftErrors,blankDraft,teamStatus,roleLabel,normalizeTeamPhone,validTeamPhone,templateCsv,safeCsvCell,teamEditPayload,teamAction,previewTeamInvitation,previewTeamFile,sendTeamInvite} from '../services/teamDirectoryService';
 import {api} from '../services/api';
 jest.mock('../services/api',()=>({api:{get:jest.fn(),post:jest.fn()}}));
 it('parses quoted CSV and preserves contact fields',()=>{const rows=parseTeamCsv('name,email,job_title\n"Ana, María",ana@example.test,Ventas');expect(rows[0].name).toBe('Ana, María');expect(rows[0].role).toBe('business_viewer');expect(draftErrors(rows,['business_viewer'])).toEqual(['']);});
@@ -24,4 +24,19 @@ it('passes a confirmed revision to the invitation endpoint without claiming deli
  const row={id:'e:1',revision:3,updated_at:'2026-12-11',status:'invited'} as Parameters<typeof sendTeamInvite>[1];
  await expect(sendTeamInvite(1,row)).resolves.toBe('unknown');
  expect(api.post).toHaveBeenCalledWith('/api/business/team/directory/send/',{org:1,id:'e:1',revision:3,updated_at:'2026-12-11',confirmed:true,resend:true});
+});
+
+it('edits only the invitation email of an unlinked entry and never posts linked identity',()=>{
+ const draft={...blankDraft(),name:'Ana',email:'new@example.test',contact_email:'work@example.test'};
+ const row={id:'m:1',membership_id:1,revision:2,updated_at:'2026-12-11'} as Parameters<typeof teamEditPayload>[0];
+ expect(teamEditPayload(row,draft)).not.toHaveProperty('email');
+ expect(teamEditPayload(row,draft)).toMatchObject({contact_email:'work@example.test',revision:2});
+ expect(teamEditPayload({...row,id:'e:2',membership_id:null},draft)).toMatchObject({email:'new@example.test',id:'e:2'});
+});
+it('rejects a successful receipt that silently ignores an edited invitation email',async()=>{
+ const payload={action:'edit',id:'e:1',revision:2,email:'new@example.test'};
+ (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,row:{id:'e:1',revision:3,email:'old@example.test'}}});
+ await expect(teamAction(1,payload)).rejects.toThrow('El servidor no confirmó');
+ (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,row:{id:'e:1',revision:3,email:'new@example.test'}}});
+ await expect(teamAction(1,payload)).resolves.toMatchObject({success:true});
 });
