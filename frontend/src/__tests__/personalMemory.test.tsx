@@ -97,7 +97,7 @@ describe('Mi memoria', () => {
     (service.getMemoryConversations as jest.Mock).mockRejectedValue(new Error('red'));
     render(<PersonalMemorySection />); open('Evidencias');
     await screen.findByText('No pudimos consultar el historial.');
-    expect(screen.queryByText('No hay conversaciones en el historial consultado.')).toBeNull();
+    expect(screen.queryByText('No encontramos conversaciones en el historial consultado. Puedes iniciar una cuando quieras.')).toBeNull();
   });
 });
 describe('memory service', () => {
