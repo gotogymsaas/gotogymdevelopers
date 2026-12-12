@@ -1,7 +1,8 @@
 import React from 'react';
 import type { SmartwatchMetric, SmartwatchMetricId } from '../../types/types';
 import { SmartwatchGrid } from './SmartwatchGrid';
-import { deviceProviderName, deviceSyncDate, type DeviceConnection } from '../../src/services/devicesService';
+import type { DeviceConnection } from '../../src/services/devicesService';
+import { deviceProviderName, deviceSyncDate } from '../../src/services/devicePresentation';
 interface SmartwatchSectionProps {
   metrics: SmartwatchMetric[]; loading?: boolean; error?: string|null; onRetry?: (provider?:string)=>void;
   preferredMetricId?: SmartwatchMetricId|null; connections?:DeviceConnection[]|null; connectedProvider?:string|null;

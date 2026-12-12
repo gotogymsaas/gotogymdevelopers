@@ -1,6 +1,6 @@
 import { ServiceStatusPanel } from './ServiceStatusPanel';
 import React, { useEffect, useRef, useState } from 'react';
-import { deviceSyncDate } from '../../src/services/devicesService';
+import { deviceSyncDate } from '../../src/services/devicePresentation';
 import type { Integration } from '../../types/types';
 import { useIntegrationsMarketplace } from '../../hooks/useIntegrationsMarketplace';
 

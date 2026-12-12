@@ -1,0 +1,2 @@
+export const deviceProviderName = (provider: string) => ({apple_health:'Apple Health',google_health:'Google Health',garmin:'Garmin',whoop:'WHOOP',fitbit:'Fitbit'} as Record<string,string>)[provider] || 'Dispositivo conectado';
+export const deviceSyncDate = (value?: string | null) => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bogota'}).format(new Date(value)) : 'Sin fecha registrada';

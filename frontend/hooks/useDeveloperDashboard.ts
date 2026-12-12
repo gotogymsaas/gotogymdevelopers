@@ -54,7 +54,7 @@ export function useDeveloperDashboard() {
       if(generation!==loadGeneration.current)return false;
       setDevices(state);setIntegrations(toIntegrations(state));return true;
     } catch {
-      if(generation===loadGeneration.current){setDevices(null);setIntegrations([]);setDevicesError('No pudimos consultar tus conexiones.');}
+      if(generation===loadGeneration.current){setDevices(null);setIntegrations([]);setDevicesError('No pudimos consultar tus conexiones.');setError('No pudimos consultar tus conexiones.');}
       return false;
     } finally {if(generation===loadGeneration.current)setDevicesLoading(false);}
   }, []);
