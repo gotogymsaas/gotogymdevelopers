@@ -1,6 +1,6 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { AppHeader } from '../../components/layout/AppHeader';
 import { AppSidebar } from '../../components/layout/AppSidebar';
 import { SectionTabs, tabsForSection } from '../../components/layout/SectionTabs';
@@ -15,7 +15,7 @@ describe('experiencias separadas: Personal y Business', () => {
     header('personal');
     expect(screen.getByText('Mi bienestar')).toBeInTheDocument();
     expect(screen.queryByText(/Developer/i)).toBeNull();
-    screen.getByRole('button',{name:'Mi cuenta'}).click();
+    fireEvent.click(screen.getByRole('button',{name:'Mi cuenta'}));
     expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument();
   });
 
