@@ -273,5 +273,75 @@
     "path": "frontend/components/sections/IntegrationsMarketplaceSection.tsx",
     "old": "Decide qué aplicaciones comparten información con GoToGym. Consulta tus indicadores en Mis dispositivos.",
     "next": "Conecta las herramientas que te ayudan a conocerte mejor. Tú decides qué información comparten con GoToGym; consulta tus indicadores en Mis dispositivos."
+  },
+  {
+    "path": "frontend/components/sections/DashboardWelcomeSection.tsx",
+    "old": "Un espacio para revisar contexto, datos de bienestar e integraciones con el mismo\n            criterio visual de GoToGym: claro, humano y enfocado en acción.",
+    "next": "Hay muchas formas de cuidar tu bienestar. Aquí puedes consultar tus registros y herramientas para elegir qué quieres explorar hoy."
+  },
+  {
+    "path": "frontend/components/sections/DashboardWelcomeSection.tsx",
+    "old": "Los modulos actuales siguen disponibles debajo de esta bienvenida, con una superficie\n            más cercana al Home público y preparada para crecer.",
+    "next": "Explora las herramientas disponibles y encuentra información que te ayuda a comprender tus hábitos."
+  },
+  {
+    "path": "frontend/components/sections/DashboardWelcomeSection.tsx",
+    "old": "Integraciones, smartwatch y App GoToGym mantienen su comportamiento; solo cambia la\n            presentación del dashboard inicial.",
+    "next": "Consulta tus conexiones, tus dispositivos y tus registros de GoToGym, según la información disponible."
+  },
+  {
+    "path": "frontend/components/sections/DashboardWelcomeSection.tsx",
+    "old": "Claridad, constancia y bienestar sostenible.",
+    "next": "Pequeños pasos, a tu ritmo."
+  },
+  {
+    "path": "frontend/components/sections/WellbeingContextSection.tsx",
+    "old": "Consulta la información de bienestar disponible para tu cuenta.",
+    "next": "Explora la información de bienestar disponible para tu cuenta y encuentra preguntas que quieras llevar a tu Coach."
+  },
+  {
+    "path": "frontend/components/sections/NotificationsSection.tsx",
+    "old": "No encontramos conexiones que requieran atención.",
+    "next": "No encontramos conexiones que requieran atención en la información consultada."
+  },
+  {
+    "path": "frontend/components/sections/ActionsSection.tsx",
+    "old": "Elige una fuente para consultar o sincronizar sus datos.",
+    "next": "Elige una conexión para consultar o actualizar la información disponible."
+  },
+  {
+    "path": "frontend/components/sections/ResultsPanel.tsx",
+    "old": "Consulta las respuestas de tus sincronizaciones",
+    "next": "Comprueba qué información recibiste al sincronizar tus conexiones"
+  },
+  {
+    "path": "frontend/components/sections/CardsSection.tsx",
+    "old": "Consulta el estado de tus conexiones",
+    "next": "Conoce el estado de las conexiones que aportan información a tu bienestar"
+  },
+  {
+    "path": "frontend/components/notifications/NotificationBell.tsx",
+    "old": "Los avisos empresariales aún no están disponibles. Consulta los avisos de tus dispositivos en Personal.",
+    "next": "Los avisos empresariales aún no están disponibles. Puedes consultar los avisos de tus dispositivos desde Personal."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Consulta las estadísticas de colaboradores activos que decidieron compartirlas. Una conexión puede ser una aplicación de salud, no necesariamente un reloj.",
+    "next": "Conoce cómo se conectan al programa los colaboradores activos que autorizaron compartir estadísticas. Una conexión puede ser una aplicación de salud, no necesariamente un reloj."
+  },
+  {
+    "path": "frontend/components/sections/BusinessOperationalCenter.tsx",
+    "old": "Lleva Quantum Coach a asistentes compatibles mediante MCP. Cada persona autoriza su acceso; las consultas corporativas requieren permisos empresariales adicionales.",
+    "next": "Acerca Quantum Coach a asistentes compatibles mediante MCP. Cada persona autoriza su acceso; las consultas corporativas requieren permisos empresariales adicionales."
+  },
+  {
+    "path": "frontend/components/sections/BusinessMembersSection.tsx",
+    "old": "Puedes guardar colaboradores. Para invitarlos, autoriza primero el contacto empresarial.",
+    "next": "Puedes empezar guardando los datos laborales de tu equipo. Antes de enviar invitaciones, autoriza el contacto empresarial."
+  },
+  {
+    "path": "frontend/components/sections/PersonalMemorySection.tsx",
+    "old": "No hay conversaciones en el historial consultado.",
+    "next": "No encontramos conversaciones en el historial consultado. Puedes iniciar una cuando quieras."
   }
 ]

@@ -31,7 +31,7 @@ export const WellbeingContextSection: React.FC<WellbeingContextSectionProps> = (
   return (
     <DataStatePanel
       title="Contexto de Bienestar"
-      description="Consulta la información de bienestar disponible para tu cuenta."
+      description="Explora la información de bienestar disponible para tu cuenta y encuentra preguntas que quieras llevar a tu Coach."
       loading={loading}
       forbidden={forbidden}
       error={error}

@@ -70,7 +70,7 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
           </span>
           Cards
         </h2>
-        <p className="gtg-section-desc">Consulta el estado de tus conexiones</p>
+        <p className="gtg-section-desc">Conoce el estado de las conexiones que aportan información a tu bienestar</p>
       </div>
 
       <div className="gtg-cards-grid">

@@ -50,7 +50,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
           </span>
           Panel de Resultados
         </h2>
-        <p className="gtg-section-desc">Consulta las respuestas de tus sincronizaciones</p>
+        <p className="gtg-section-desc">Comprueba qué información recibiste al sincronizar tus conexiones</p>
       </div>
 
       <div className="gtg-results-layout">

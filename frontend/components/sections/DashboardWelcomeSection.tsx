@@ -9,8 +9,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <span className="gtg-dashboard-home-kicker">GoToGym Developers</span>
           <h1>Tu bienestar, un paso a la vez.</h1>
           <p>
-            Un espacio para revisar contexto, datos de bienestar e integraciones con el mismo
-            criterio visual de GoToGym: claro, humano y enfocado en acción.
+            Hay muchas formas de cuidar tu bienestar. Aquí puedes consultar tus registros y herramientas para elegir qué quieres explorar hoy.
           </p>
         </div>
 
@@ -18,7 +17,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <img src={logoUrl} alt="" aria-hidden="true" />
           <div className="gtg-dashboard-home-signal-line" />
           <div className="gtg-dashboard-home-signal-copy">
-            <strong>Claridad, constancia y bienestar sostenible.</strong>
+            <strong>Pequeños pasos, a tu ritmo.</strong>
             <span>Consulta tus herramientas y encuentra la información que necesitas.</span>
           </div>
         </aside>
@@ -29,8 +28,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <span className="gtg-dashboard-home-label">Vista general</span>
           <h2>Tu espacio GoToGym</h2>
           <p>
-            Los modulos actuales siguen disponibles debajo de esta bienvenida, con una superficie
-            más cercana al Home público y preparada para crecer.
+            Explora las herramientas disponibles y encuentra información que te ayuda a comprender tus hábitos.
           </p>
         </article>
 
@@ -38,8 +36,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <span className="gtg-dashboard-home-label">Prioridad</span>
           <h2>Información útil, lectura clara</h2>
           <p>
-            Integraciones, smartwatch y App GoToGym mantienen su comportamiento; solo cambia la
-            presentación del dashboard inicial.
+            Consulta tus conexiones, tus dispositivos y tus registros de GoToGym, según la información disponible.
           </p>
         </article>
       </div>

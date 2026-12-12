@@ -76,7 +76,7 @@ export const NotificationsSection: React.FC<NotificationsSectionProps> = ({
           <div className="gtg-notif-page-empty-icon"><IcoBell /></div>
           <div className="gtg-notif-page-empty-title">Sin notificaciones</div>
           <div className="gtg-notif-page-empty-desc">
-            {state==='unavailable'?'Los avisos empresariales aún no están disponibles.':state==='loading'?'Consultando conexiones…':state==='error'?'No pudimos consultar las conexiones.':'No encontramos conexiones que requieran atención.'}
+            {state==='unavailable'?'Los avisos empresariales aún no están disponibles.':state==='loading'?'Consultando conexiones…':state==='error'?'No pudimos consultar las conexiones.':'No encontramos conexiones que requieran atención en la información consultada.'}
           </div>
         </div>
       ) : (
