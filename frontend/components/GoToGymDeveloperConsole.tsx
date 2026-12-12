@@ -400,7 +400,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
         );
 
       case 'memory':
-        return isUser ? <PersonalMemorySection /> : null;
+        return isUser ? <PersonalMemorySection context={coachContext} contextLoading={coachLoading} contextError={coachError} contextForbidden={coachForbidden} onRefreshContext={() => { void reloadCoachContext(); }} onOpenCoach={() => changeWorkspace('personal')} /> : null;
 
       case 'cards':
         if (isUser) {

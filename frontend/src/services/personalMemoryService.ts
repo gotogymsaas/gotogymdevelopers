@@ -1,6 +1,6 @@
 import { api } from './api';
 
-/** Los cinco datos de entrenamiento que Quantum Coach puede recordar (el servidor no guarda nada más). */
+/** Preferencias prácticas gestionadas por el registro personal; no representa toda la memoria del Coach. */
 export type MemoryPredicate = 'training_time' | 'available_days' | 'preferred_activity' | 'training_goal' | 'training_barrier';
 
 export interface MemoryFact {
@@ -8,13 +8,36 @@ export interface MemoryFact {
   predicate: MemoryPredicate;
   label: string;
   value: string;
+  sourceType?: string;
+  observedAt?: string;
+  recordedAt?: string;
+  expiresAt?: string;
+  corrected?: boolean;
 }
 
 export interface PersonalMemory {
   enabled: boolean;
   version: number;
   facts: MemoryFact[];
+  featureMode?: string;
+  observationCount?: number;
+  observations?: MemoryObservation[];
 }
+
+export interface MemoryObservation {
+  id: string;
+  occurredOn: string;
+  completed: boolean;
+}
+const record = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
+const str = (v: unknown): string => typeof v === 'string' ? v : '';
+export interface MemoryConversation { id: string; title: string; updatedAt: string; }
+export const getMemoryConversations = async (): Promise<MemoryConversation[]> => {
+  const data = record((await api.get('/api/chat-conversations/')).data);
+  if (!Array.isArray(data.conversations)) throw new Error('Historial no disponible');
+  return data.conversations.map(record).filter(row => str(row.id)).slice(0, 80)
+    .map(row => ({ id: str(row.id), title: str(row.title).slice(0, 160) || 'Conversación sin título', updatedAt: str(row.updated_at) }));
+};
 
 export const MEMORY_FIELDS: ReadonlyArray<{ predicate: MemoryPredicate; label: string; placeholder: string }> = [
   { predicate: 'training_time', label: 'Horario preferido para entrenar', placeholder: 'Por las mañanas' },
@@ -38,11 +61,16 @@ export const parseMemory = (payload: unknown): PersonalMemory => {
       predicate: row.predicate as MemoryPredicate,
       label: typeof row.label === 'string' ? row.label : '',
       value: row.value as string,
+      sourceType: str(row.source_type), observedAt: str(row.observed_at), recordedAt: str(row.recorded_at),
+      expiresAt: str(row.expires_at), corrected: Boolean(row.supersedes),
     }));
   return {
     enabled: data.enabled === true,
     version: typeof data.state_version === 'number' ? data.state_version : 0,
     facts,
+    featureMode: str(data.feature_mode),
+    observationCount: Array.isArray(data.observations) ? data.observations.length : undefined,
+    observations: Array.isArray(data.observations) ? data.observations.map(record).filter(row => typeof row.completed === 'boolean' && str(row.occurred_on)).map(row => ({ id: str(row.observation_id), occurredOn: str(row.occurred_on), completed: row.completed as boolean })) : undefined,
   };
 };
 
