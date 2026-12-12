@@ -1,188 +1,177 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RetryNotice } from '../RetryNotice';
 import {
-  MEMORY_FIELDS,
-  forgetAllMemory,
-  forgetMemoryFact,
-  getPersonalMemory,
-  memoryErrorMessage,
-  saveMemoryFact,
-  setMemoryConsent,
-  type MemoryPredicate,
-  type PersonalMemory,
+  MEMORY_FIELDS, forgetAllMemory, forgetMemoryFact, getPersonalMemory, getMemoryConversations,
+  memoryErrorMessage, saveMemoryFact, setMemoryConsent,
+  type MemoryPredicate, type PersonalMemory, type MemoryConversation,
 } from '../../src/services/personalMemoryService';
+import type { CoachContextResponse } from '../../src/services/wellbeingService';
 
-/** "Mi memoria": la persona decide si Quantum Coach recuerda sus datos de entrenamiento, los corrige y los borra. */
-export const PersonalMemorySection: React.FC = () => {
+type View = 'knowledge' | 'evidence' | 'privacy';
+type Props = { context?: CoachContextResponse | null; contextLoading?: boolean; contextError?: string | null; contextForbidden?: boolean; onRefreshContext?: () => void; onOpenCoach?: () => void };
+const obj = (v: unknown): Record<string, unknown> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
+const str = (v: unknown) => typeof v === 'string' ? v : '';
+const arr = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
+const date = (v: unknown) => {
+  const text = str(v);
+  if (!text || !Number.isFinite(Date.parse(text))) return 'No disponible';
+  return new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeZone: 'America/Bogota' }).format(new Date(text));
+};
+const names: Record<string, string> = {
+  'exp-001_calories':'Calorías Inteligentes', 'exp-002_meal_coherence':'Coherencia Nutricional',
+  'exp-002_goal_coherence':'Coherencia Nutricional', 'exp-003_metabolic_profile':'Perfil Metabólico',
+  'exp-004_meal_plan':'Menú Semanal', 'exp-005_body_trend':'Tendencia corporal',
+  'exp-006_posture':'Corrección de postura', 'exp-007_lifestyle':'Estado de Hoy',
+  'exp-007_lifestyle_intelligence':'Estado de Hoy', 'exp-008_motivation':'Motivación',
+  'exp-009_progression':'Evolución de entrenamiento', 'exp-010_muscle_measure':'Progreso muscular',
+  'exp-011_skin_health':'Vitalidad de la piel', 'exp-012_shape_presence':'Alta Costura Inteligente',
+  'exp-013_body_architecture':'Arquitectura Corporal', 'exp-014_work_productivity':'Productividad laboral',
+  'exp-015_hypertension':'Presión Inteligente', 'exp-014_tennis_intelligence':'Tenis',
+  'exp-015_swimming_intelligence':'Natación', 'exp-016_cycling_intelligence':'Ciclismo',
+  'exp-017_running_intelligence':'Running', 'exp-018_football_intelligence':'Fútbol',
+  'exp-020_squash_intelligence':'Squash',
+};
+const own = (o: object, key: string) => Object.prototype.hasOwnProperty.call(o, key);
+export function personalExperienceEvidence(context: CoachContextResponse | null | undefined) {
+  const results = new Map<string, { label: string; updated: string; interpreted: boolean }>();
+  for (const raw of arr(context?.wellbeing_experience_value_v1?.experience_value_pack)) {
+    const row = obj(raw), id = str(row.experience_id);
+    if (own(names, id)) results.set(names[id], { label: names[id], updated: str(row.updated_at), interpreted: false });
+  }
+  // Only known personal experiences with actual persisted result objects. Never dump coach_state.
+  const state = obj(obj(context?.profile).coach_state);
+  for (const [id, raw] of Object.entries(obj(state.qaf_experiences))) {
+    const row = obj(raw), result = obj(row.latest_result);
+    if (!own(names, id) || !Object.keys(result).length) continue;
+    const receipt = obj(result.mini_saper_interpretation);
+    const latestRun = str(row.latest_run_id);
+    const previous = results.get(names[id]);
+    const saved = arr(row.history).map(obj).find(entry => str(entry.run_id) === latestRun);
+    results.set(names[id], { label: names[id], updated: str(row.updated_at) || str(saved?.saved_at) || previous?.updated || '', interpreted: Boolean(latestRun && receipt.status === 'interpreted' && receipt.experience_id === id && receipt.run_id === latestRun) });
+  }
+  return Array.from(results.values()).sort((a,b) => b.updated.localeCompare(a.updated) || a.label.localeCompare(b.label));
+}
+const amount = (v: unknown) => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? String(v) : 'Sin información';
+const source = (v?: string) => v === 'conversation_explicit' ? 'Declarado en conversación' : v === 'user_explicit' ? 'Declarado por ti' : 'Origen no detallado';
+
+/** A read-only personal knowledge overview plus the existing scoped preference controls. */
+export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading, contextError, contextForbidden, onRefreshContext, onOpenCoach }) => {
+  const [view, setView] = useState<View>('knowledge');
   const [memory, setMemory] = useState<PersonalMemory | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [drafts, setDrafts] = useState<Partial<Record<MemoryPredicate, string>>>({});
-  const [confirmingForgetAll, setConfirmingForgetAll] = useState(false);
-
+  const locked = useRef(false);
+  const [editing, setEditing] = useState<MemoryPredicate | null>(null);
+  const [draft, setDraft] = useState('');
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [history, setHistory] = useState<MemoryConversation[] | null>(null);
+  const [historyError, setHistoryError] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const load = useCallback(async () => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      setMemory(await getPersonalMemory());
-    } catch (error) {
-      setLoadError(memoryErrorMessage(error));
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true); setLoadError(null);
+    try { setMemory(await getPersonalMemory()); }
+    catch (error) { setMemory(null); setLoadError(memoryErrorMessage(error)); }
+    finally { setLoading(false); }
   }, []);
-
+  const loadHistory = useCallback(async () => {
+    setHistoryLoading(true); setHistoryError(false);
+    try { setHistory(await getMemoryConversations()); }
+    catch { setHistory(null); setHistoryError(true); }
+    finally { setHistoryLoading(false); }
+  }, []);
   useEffect(() => { void load(); }, [load]);
-
-  /** Ejecuta un cambio; ante un conflicto de versión recarga para que la persona vea el estado real. */
+  useEffect(() => { if (view === 'evidence') void loadHistory(); }, [view, loadHistory]);
   const run = async (action: (current: PersonalMemory) => Promise<PersonalMemory>, success: string) => {
-    if (!memory || busy) return;
-    setBusy(true);
-    setActionError(null);
-    setNotice(null);
-    try {
-      setMemory(await action(memory));
-      setNotice(success);
-    } catch (error) {
+    if (!memory || locked.current || loadError || loading) return;
+    locked.current = true; setBusy(true); setActionError(null); setNotice(null);
+    try { setMemory(await action(memory)); setNotice(success); setEditing(null); setDraft(''); setConfirming(null); }
+    catch (error) {
       setActionError(memoryErrorMessage(error));
       if ((error as { response?: { status?: number } })?.response?.status === 409) {
-        try { setMemory(await getPersonalMemory()); } catch { /* el aviso ya explica el conflicto */ }
+        setEditing(null); setDraft(''); setConfirming(null); await load();
       }
-    } finally {
-      setBusy(false);
-    }
+    } finally { locked.current = false; setBusy(false); }
   };
-
-  if (loading && !memory) {
-    return <section className="gtg-memory" aria-busy="true"><p className="gtg-section-desc">Cargando tu memoria…</p></section>;
-  }
-
-  if (!memory) {
-    return (
-      <section className="gtg-memory">
-        <RetryNotice message={loadError ?? 'No pude cargar tu memoria.'} onRetry={() => void load()} busy={loading} />
-      </section>
-    );
-  }
-
-  const valueOf = (predicate: MemoryPredicate) => memory.facts.find(fact => fact.predicate === predicate);
-
-  return (
-    <section className="gtg-memory">
-      <div className="gtg-section-header">
-        <div>
-          <p className="gtg-section-kicker">Privacidad y personalización</p>
-          <h2 className="gtg-section-title">Mi memoria</h2>
-          <p className="gtg-section-desc">
-            Si lo activas, Quantum Coach recuerda estos cinco datos de entrenamiento entre conversaciones. Tú decides qué se guarda y puedes cambiarlo o borrarlo cuando quieras.
-          </p>
+  const disabled = busy || loading || Boolean(loadError);
+  const available = memory?.enabled && (!memory.featureMode || memory.featureMode === 'active');
+  const usable = Boolean(context && !contextLoading && !contextError && !contextForbidden);
+  const experiences = usable ? personalExperienceEvidence(context) : [];
+  const variables = obj(context?.wellbeing_experience_value_v1?.if_variable_payload);
+  const changeView = (next: View) => { setView(next); setEditing(null); setDraft(''); setConfirming(null); };
+  const factRows = memory?.facts ?? [];
+  return <section className="gtg-memory gtg-knowledge" aria-labelledby="knowledge-title">
+    <header className="gtg-knowledge-header">
+      <p className="gtg-section-kicker">Mi conocimiento</p>
+      <h1 id="knowledge-title">Cada experiencia nos ayuda a conocerte.</h1>
+      <p>Descubre lo que has compartido, de dónde viene tu información y qué puedes controlar.</p>
+    </header>
+    <nav className="gtg-knowledge-nav" aria-label="Secciones de mi memoria">
+      {([['knowledge','Conocimiento'],['evidence','Evidencias'],['privacy','Privacidad']] as const).map(([id,label]) =>
+        <button type="button" key={id} aria-pressed={view === id} onClick={() => changeView(id)}>{label}</button>)}
+    </nav>
+    {actionError && <div className="gtg-retry" role="alert">{actionError}</div>}
+    {notice && <p className="gtg-memory__notice" role="status">{notice}</p>}
+    {loading && <p role="status">Consultando tus preferencias…</p>}
+    {loadError && <RetryNotice message={loadError} onRetry={() => void load()} busy={loading} />}
+    {view === 'knowledge' && <>
+      {memory && <>
+        <div className="gtg-memory__consent">
+          <div><h3>Lo que me has contado</h3><p>{factRows.length} de 5 preferencias prácticas guardadas. {available ? 'Disponibles para personalizar tu entrenamiento.' : 'No están habilitadas para personalización en este momento.'}</p></div>
+          <button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('privacy')}>Gestionar preferencias</button>
         </div>
-      </div>
-
-      {loadError && <RetryNotice message={loadError} onRetry={() => void load()} busy={loading} />}
-      {actionError && <div className="gtg-retry" role="alert"><span>{actionError}</span></div>}
-      {notice && <p className="gtg-memory__notice" role="status">{notice}</p>}
-
-      <div className={`gtg-memory__consent${memory.enabled ? ' is-on' : ''}`}>
-        <div>
-          <h3>{memory.enabled ? 'La memoria está activada' : 'La memoria está desactivada'}</h3>
-          <p>
-            {memory.enabled
-              ? 'Quantum Coach guarda lo que le cuentes con frases como «Recuerda que prefiero entrenar por la mañana» y lo usa para adaptarse a ti.'
-              : 'Mientras esté desactivada, Quantum Coach no guarda nada de lo que le cuentes y empieza cada conversación desde cero.'}
-          </p>
-        </div>
-        <button
-          type="button"
-          className={`gtg-btn ${memory.enabled ? 'gtg-btn-secondary' : 'gtg-btn-primary'}`}
-          disabled={busy}
-          onClick={() => void run(current => setMemoryConsent(!current.enabled, current.version), memory.enabled ? 'Memoria desactivada. Tus datos siguen guardados hasta que los borres.' : 'Memoria activada.')}
-        >
-          {memory.enabled ? 'Desactivar memoria' : 'Activar memoria'}
-        </button>
-      </div>
-
-      <ul className="gtg-memory__list" aria-label="Datos que Quantum Coach recuerda">
-        {MEMORY_FIELDS.map(field => {
-          const fact = valueOf(field.predicate);
-          const draft = drafts[field.predicate] ?? '';
-          const inputId = `memory-${field.predicate}`;
-          return (
-            <li key={field.predicate} className="gtg-memory__item">
-              <label htmlFor={inputId} className="gtg-memory__label">{field.label}</label>
-              <p className={`gtg-memory__value${fact ? '' : ' is-empty'}`}>{fact ? fact.value : 'Sin dato guardado'}</p>
-              <div className="gtg-memory__edit">
-                <input
-                  id={inputId}
-                  type="text"
-                  maxLength={240}
-                  value={draft}
-                  placeholder={fact ? 'Escribe el nuevo valor' : field.placeholder}
-                  disabled={busy || !memory.enabled}
-                  onChange={event => setDrafts(previous => ({ ...previous, [field.predicate]: event.target.value }))}
-                />
-                <button
-                  type="button"
-                  className="gtg-btn gtg-btn-primary"
-                  disabled={busy || !memory.enabled || draft.trim().length < 2}
-                  onClick={() => void run(
-                    async current => {
-                      const next = await saveMemoryFact(field.predicate, draft.trim(), current.version);
-                      setDrafts(previous => ({ ...previous, [field.predicate]: '' }));
-                      return next;
-                    },
-                    fact ? 'Dato actualizado.' : 'Dato guardado.',
-                  )}
-                >
-                  {fact ? 'Actualizar' : 'Guardar'}
-                </button>
-                {fact && (
-                  <button
-                    type="button"
-                    className="gtg-btn gtg-btn-danger"
-                    disabled={busy}
-                    aria-label={`Olvidar ${field.label.toLowerCase()}`}
-                    onClick={() => void run(current => forgetMemoryFact(fact.factId, current.version), 'Dato olvidado.')}
-                  >
-                    Olvidar
-                  </button>
-                )}
+        <ul className="gtg-memory__list" aria-label="Preferencias de entrenamiento">
+          {MEMORY_FIELDS.map(field => {
+            const fact = factRows.find(row => row.predicate === field.predicate);
+            const inputId = 'memory-' + field.predicate;
+            return <li className="gtg-memory__item" key={field.predicate}>
+              <div className="gtg-knowledge-row"><div><h3>{field.label}</h3><p className="gtg-memory__value">{fact?.value ?? 'Sin dato guardado'}</p></div>
+                {editing !== field.predicate && <button type="button" className="gtg-btn gtg-btn-secondary" disabled={disabled || !memory.enabled || memory.featureMode === 'off'} onClick={() => { setEditing(field.predicate); setDraft(fact?.value ?? ''); setConfirming(null); }}>{fact ? 'Corregir' : 'Añadir'}</button>}
               </div>
-            </li>
-          );
-        })}
-      </ul>
-      {!memory.enabled && <p className="gtg-memory__hint">Activa la memoria para poder guardar o cambiar estos datos.</p>}
-
-      <div className="gtg-memory__danger">
-        <h3>Borrar todo</h3>
-        <p>Elimina todos los datos que Quantum Coach recuerda de ti. No se puede deshacer.</p>
-        {confirmingForgetAll ? (
-          <div className="gtg-memory__confirm" role="group" aria-label="Confirmar el borrado de tu memoria">
-            <span>¿Seguro que quieres borrar toda tu memoria?</span>
-            <button
-              type="button"
-              className="gtg-btn gtg-btn-danger"
-              disabled={busy}
-              onClick={() => { setConfirmingForgetAll(false); void run(current => forgetAllMemory(current.version), 'Se borró toda tu memoria.'); }}
-            >
-              Sí, borrar todo
-            </button>
-            <button type="button" className="gtg-btn gtg-btn-secondary" onClick={() => setConfirmingForgetAll(false)}>Cancelar</button>
-          </div>
-        ) : (
-          <button type="button" className="gtg-btn gtg-btn-danger" disabled={busy || memory.facts.length === 0} onClick={() => setConfirmingForgetAll(true)}>
-            Borrar toda mi memoria
-          </button>
-        )}
+              {fact && <details className="gtg-knowledge-evidence"><summary>Evidencia del recuerdo</summary>
+                <dl><dt>Origen</dt><dd>{source(fact.sourceType)}</dd><dt>Declarado</dt><dd>{date(fact.observedAt)}</dd><dt>Guardado</dt><dd>{date(fact.recordedAt)}</dd><dt>Vigente hasta</dt><dd>{date(fact.expiresAt)}</dd>{fact.corrected && <><dt>Corrección</dt><dd>Reemplaza una preferencia anterior.</dd></>}</dl>
+              </details>}
+              {editing === field.predicate && <form className="gtg-memory__edit" onSubmit={event => { event.preventDefault(); if (draft.trim().length >= 2) void run(current => saveMemoryFact(field.predicate, draft.trim(), current.version), fact ? 'Preferencia actualizada.' : 'Preferencia guardada.'); }}>
+                <label className="gtg-knowledge-sr" htmlFor={inputId}>{field.label}</label><input id={inputId} value={draft} maxLength={240} placeholder={field.placeholder} onChange={e => setDraft(e.target.value)} disabled={disabled} />
+                <button type="submit" className="gtg-btn gtg-btn-primary" disabled={disabled || !memory.enabled || draft.trim().length < 2}>Guardar</button><button type="button" className="gtg-btn gtg-btn-secondary" onClick={() => { setEditing(null); setDraft(''); }}>Cancelar</button>
+              </form>}
+              {fact && confirming !== fact.factId && <button type="button" className="gtg-knowledge-forget" disabled={disabled || !fact.factId} aria-label={'Olvidar ' + field.label.toLowerCase()} onClick={() => setConfirming(fact.factId)}>Olvidar preferencia</button>}
+              {fact && confirming === fact.factId && <div className="gtg-memory__confirm"><span>Se eliminarán las versiones de esta preferencia, no los mensajes originales.</span><button className="gtg-btn gtg-btn-danger" disabled={disabled} onClick={() => void run(current => forgetMemoryFact(fact.factId, current.version), 'Preferencia eliminada.')}>Confirmar olvido</button><button className="gtg-btn gtg-btn-secondary" onClick={() => setConfirming(null)}>Cancelar</button></div>}
+            </li>;
+          })}
+        </ul>
+      </>}
+      <div className="gtg-knowledge-card"><h3>Lo que hemos aprendido</h3><p>Consulta tus experiencias registradas, conversaciones y fuentes de bienestar. No todo registro se convierte en un recuerdo que el Coach utiliza.</p><button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('evidence')}>Explorar evidencias</button></div>
+      {onOpenCoach && <aside className="gtg-knowledge-card"><h3>Quantum Coach</h3><p>Conversemos sobre tus preferencias y el siguiente paso de tu bienestar.</p><button className="gtg-btn gtg-btn-primary" onClick={onOpenCoach}>Conversar con mi Coach</button></aside>}
+    </>}
+    {view === 'evidence' && <>
+      <div className="gtg-knowledge-card"><h3>Mis experiencias y aprendizajes</h3><p>Resultados registrados, no experiencias que todavía no has realizado.</p>
+        {contextLoading ? <p role="status">Consultando experiencias…</p> : !usable ? <p>Información de experiencias no disponible.</p> : experiences.length ? <ul className="gtg-knowledge-results">{experiences.map(row => <li key={row.label}><strong>{row.label}</strong><small>Registro: {date(row.updated)}{row.interpreted ? ' · Interpretación registrada' : ''}</small></li>)}</ul> : <p>No encontramos resultados de experiencias en las fuentes consultadas.</p>}
+        {onRefreshContext && <button className="gtg-btn gtg-btn-secondary" disabled={contextLoading} onClick={onRefreshContext}>Actualizar evidencias</button>}
       </div>
-
-      <p className="gtg-memory__hint">
-        Solo se guardan estos cinco datos, nunca información de salud, clínica, financiera ni de contacto. Los datos de otras personas o de tu empresa no se mezclan con tu memoria personal.
-      </p>
-    </section>
-  );
+      <div className="gtg-knowledge-card"><h3>Nuestras conversaciones</h3><p>Historial personal guardado en GoToGym. No equivale a recuerdos utilizados por el Coach.</p>
+        {historyLoading ? <p role="status">Consultando historial…</p> : historyError ? <RetryNotice message="No pudimos consultar el historial." onRetry={() => void loadHistory()} busy={historyLoading} /> : history && (history.length ? <details className="gtg-knowledge-evidence"><summary>{history.length} conversaciones disponibles</summary><ul className="gtg-knowledge-results">{history.map(row => <li key={row.id}><strong>{row.title}</strong><small>Actualizada: {date(row.updatedAt)}</small></li>)}</ul></details> : <p>No hay conversaciones en el historial consultado.</p>)}
+        <a href="https://app.gotogym.store/">Abrir GoToGym para consultar el historial</a>
+      </div>
+      <div className="gtg-knowledge-card"><h3>Mi evolución y fuentes</h3><p>Observaciones de bienestar y fuentes de información; no son diagnósticos ni conclusiones del Coach.</p>
+        {usable ? <dl className="gtg-knowledge-stats"><dt>Aspectos de bienestar respondidos</dt><dd>{amount(variables.answered_questions)}</dd><dt>Tipos de documentos disponibles</dt><dd>{amount(obj(context?.documents).count)}</dd><dt>Dispositivos o servicios conectados</dt><dd>{Array.isArray(obj(context?.devices).connected_providers) ? arr(obj(context?.devices).connected_providers).length : 'Sin información'}</dd></dl> : <p>Fuentes de bienestar no disponibles.</p>}
+        {memory?.observationCount !== undefined && <p>Observaciones voluntarias de entrenamiento disponibles: {memory.observationCount} (últimos 90 días).</p>}
+        {Boolean(memory?.observations?.length) && <details className="gtg-knowledge-evidence"><summary>Ver observaciones voluntarias</summary><ul className="gtg-knowledge-results">{memory?.observations?.map((row,i) => <li key={row.id || i}><strong>{row.completed ? 'Actividad realizada' : 'Actividad no realizada'}</strong><small>{row.occurredOn}</small></li>)}</ul></details>}
+        <a href="/app-gotogym">Ver mi progreso</a> · <a href="/smartwatch">Ver mis dispositivos</a>
+      </div>
+      <div className="gtg-knowledge-card"><h3>Otras formas de conocimiento</h3><p>La memoria de trabajo, los recuerdos episódicos y las interpretaciones de video tienen mecanismos propios. Esta pantalla todavía no puede enumerarlos ni verificar su uso en una respuesta concreta.</p></div>
+    </>}
+    {view === 'privacy' && <>
+      {memory && <>
+        <div className={'gtg-memory__consent' + (available ? ' is-on' : '')}><div><h3>{memory.enabled ? 'Preferencias autorizadas' : 'Preferencias desactivadas'}</h3><p>{available ? 'El Coach puede usar tus preferencias de entrenamiento.' : 'Las preferencias no están habilitadas para personalizar tus conversaciones.'} Desactivar este permiso no borra los datos guardados ni desactiva el historial, los resultados de experiencias u otras fuentes.</p></div>
+          <button type="button" className="gtg-btn gtg-btn-secondary" disabled={disabled || (!memory.enabled && memory.featureMode === 'off')} onClick={() => void run(current => setMemoryConsent(!current.enabled, current.version), memory.enabled ? 'Permiso de preferencias desactivado.' : 'Permiso de preferencias activado.')}>{memory.enabled ? 'Desactivar preferencias' : 'Activar preferencias'}</button></div>
+        <div className="gtg-memory__danger"><h3>Borrar preferencias y observaciones</h3><p>Elimina las preferencias prácticas y las observaciones de este módulo, incluidas sus versiones anteriores. No elimina conversaciones, perfil, documentos, experiencias ni otras memorias. No se puede deshacer.</p>
+          {confirming === 'all' ? <div className="gtg-memory__confirm"><span>¿Confirmas el borrado de preferencias y observaciones?</span><button className="gtg-btn gtg-btn-danger" disabled={disabled} onClick={() => void run(current => forgetAllMemory(current.version), 'Preferencias y observaciones eliminadas.')}>Confirmar borrado</button><button className="gtg-btn gtg-btn-secondary" onClick={() => setConfirming(null)}>Cancelar</button></div> : <button className="gtg-btn gtg-btn-danger" disabled={disabled} onClick={() => setConfirming('all')}>Borrar preferencias y observaciones</button>}
+        </div>
+      </>}
+      <div className="gtg-knowledge-card"><h3>Mis otras fuentes y permisos</h3><p>Los resultados y documentos pueden incluir información sensible. Cada fuente tiene sus propios controles. No existe aquí un botón que elimine todo el conocimiento del Coach.</p><a href="/consents">Gestionar permisos de aplicaciones</a><a href="/smartwatch">Gestionar dispositivos</a><a href="https://app.gotogym.store/">Abrir mi cuenta GoToGym</a></div>
+    </>}
+  </section>;
 };
