@@ -5,6 +5,7 @@ import type { IntegrationAlert } from '../../hooks/useNotifications';
 
 interface NotificationsSectionProps {
   integrations: Integration[];
+  experience?: 'personal'|'business'; loading?:boolean; error?:string|null;
   onNavigateToIntegration: (integrationId: string) => void;
 }
 
@@ -38,7 +39,7 @@ function AlertCard({ alert, onNavigate }: { alert: IntegrationAlert; onNavigate:
         <button
           className="gtg-notif-alert-card-action"
           onClick={() => onNavigate(alert.integrationId)}
-          title="Ver en tabla de integraciones"
+          title="Revisar conexión"
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, font: 'inherit' }}
         >
           Ver integración <IcoArrow />
@@ -50,9 +51,9 @@ function AlertCard({ alert, onNavigate }: { alert: IntegrationAlert; onNavigate:
 
 export const NotificationsSection: React.FC<NotificationsSectionProps> = ({
   integrations,
-  onNavigateToIntegration,
+  onNavigateToIntegration,experience='business',loading,error,
 }) => {
-  const { alerts, count } = useNotifications(integrations);
+  const { alerts, count,state } = useNotifications(integrations,experience,loading,error);
 
   return (
     <div>
@@ -67,7 +68,7 @@ export const NotificationsSection: React.FC<NotificationsSectionProps> = ({
           Notificaciones
           {count > 0 && <span className="gtg-badge badge-danger" style={{ marginLeft: 10 }}>{count}</span>}
         </h2>
-        <p className="gtg-section-desc">Alertas de integraciones desconectadas y eventos críticos</p>
+        <p className="gtg-section-desc">Avisos de conexiones que requieren atención</p>
       </div>
 
       {count === 0 ? (
@@ -75,7 +76,7 @@ export const NotificationsSection: React.FC<NotificationsSectionProps> = ({
           <div className="gtg-notif-page-empty-icon"><IcoBell /></div>
           <div className="gtg-notif-page-empty-title">Sin notificaciones</div>
           <div className="gtg-notif-page-empty-desc">
-            Todas las integraciones están funcionando correctamente. Aparecerán alertas si alguna fuente se desconecta.
+            {state==='unavailable'?'Aún no hay una fuente de avisos empresariales conectada.':state==='loading'?'Consultando conexiones…':state==='error'?'No pudimos consultar las conexiones.':'No hay incidencias en la información disponible.'}
           </div>
         </div>
       ) : (

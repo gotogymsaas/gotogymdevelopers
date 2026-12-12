@@ -1,4 +1,5 @@
 import React from 'react';
+import {accountInitials} from './accountPresentation';
 import { ADMIN_MODULE_LABELS } from '../../auth/rbac';
 import type { AdminModule } from '../../auth/rbac';
 import type { UserRole } from '../../auth/rbac';
@@ -38,6 +39,7 @@ interface AppSidebarProps {
   /** Accounts with both spaces (a person with a company, or a company account) can switch between them. */
   canSwitchSpaces?: boolean;
   userName?: string | undefined;
+  organizationName?:string;
   workspace?: Workspace;
   onWorkspaceChange?: ((workspace: Workspace) => void) | undefined;
   /** Phones: the sidebar is an off-canvas drawer opened from the header. */
@@ -200,7 +202,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   role,
   hasBusinessAccess = false,
   canSwitchSpaces,
-  userName,
+  userName,organizationName,
   workspace = 'personal',
   onWorkspaceChange,
   mobileOpen = false,
@@ -291,20 +293,15 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
 
       {/* ── Footer ── */}
       <div className="gtg-sidebar-footer">
-        {experience === 'business' && (
-          <div className="gtg-env-badge">
-            <span className="gtg-env-dot" />
-            <span className="gtg-env-text">Producción</span>
-          </div>
-        )}
         {onLogout && (
           <button type="button" className="gtg-sidebar-logout" onClick={onLogout}>Cerrar sesión</button>
         )}
         <div className="gtg-sidebar-user">
-          <div className="gtg-sidebar-user-avatar">{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>
+          <div className="gtg-sidebar-user-avatar">{accountInitials(userName)}</div>
           <div className="gtg-sidebar-user-info">
-            <span className="gtg-sidebar-user-name">{userName || 'Mi cuenta'}</span>
-            <span className="gtg-sidebar-user-role">{roleLabel}</span>
+            <span className="gtg-sidebar-user-name" title={userName}>{userName || 'Mi cuenta'}</span>
+            <span className="gtg-sidebar-user-role">{experience==='business'?'Espacio empresarial':'Espacio personal'}</span>
+            {experience==='business'&&organizationName&&<span className="gtg-sidebar-user-org" title={organizationName}>{organizationName}</span>}
           </div>
         </div>
       </div>
