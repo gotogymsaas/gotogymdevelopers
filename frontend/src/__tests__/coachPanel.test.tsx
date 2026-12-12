@@ -19,13 +19,13 @@ describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
     wrap(<CoachPanel variant="page" firstName="Ana" />);
     expect(screen.getByText('Estoy contigo, Ana.')).toBeInTheDocument();
     expect(screen.getAllByRole('button').filter(b => b.className.includes('gtg-coach__chip'))).toHaveLength(4);
-    expect(screen.getByText(/Soy una IA y puedo equivocarme/)).toBeInTheDocument();
+    expect(screen.getByText(/Soy una inteligencia artificial. Puedo equivocarme/)).toBeInTheDocument();
   });
 
   it('el aviso de IA se oculta con Entendido y no vuelve', () => {
     wrap(<CoachPanel variant="page" />);
     fireEvent.click(screen.getByRole('button', { name: 'Entendido' }));
-    expect(screen.queryByText(/Soy una IA/)).toBeNull();
+    expect(screen.queryByText(/Soy una inteligencia artificial/)).toBeNull();
     expect(window.localStorage.getItem('gtg_coach_notice_ok')).toBe('1');
   });
 
@@ -34,7 +34,7 @@ describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
     jest.spyOn(chat, 'sendCoachMessage').mockImplementation(() => new Promise(r => { resolve = r; }));
     wrap(<CoachPanel variant="page" />);
     fireEvent.click(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' }));
-    expect(await screen.findByText('Quantum Coach está pensando…')).toBeInTheDocument();
+    expect(await screen.findByText('Estoy preparando una respuesta…')).toBeInTheDocument();
     resolve({ text: 'El bienestar es 72/100.', sessionId: 5, recommendations: ['Más pausas'], riskFlags: ['Muestra pequeña'] });
     expect(await screen.findByText('El bienestar es 72/100.')).toBeInTheDocument();
     expect(screen.getByText('Muestra pequeña')).toBeInTheDocument();
@@ -139,7 +139,7 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
     (mockedApi.post as jest.Mock).mockResolvedValue({ data: { output: 'Datos de pausas.', partial: true, warnings: ['Sin datos de facturación.'] } });
     wrap(<CoachPanel variant="page" />);
     fireEvent.click(screen.getByRole('button', { name: 'Reporte de Pausas activas' }));
-    expect(await screen.findByText(/Respuesta parcial/)).toHaveTextContent('Sin datos de facturación.');
+    expect(await screen.findByText(/Esta respuesta es parcial/)).toHaveTextContent('Sin datos de facturación.');
   });
 });
 
@@ -196,9 +196,9 @@ describe('Aislamiento visual de conversaciones por espacio', () => {
       .mockResolvedValueOnce(reply('Respuesta empresarial inmediata'));
     wrap(<Spaces />);
     fireEvent.click(screen.getByRole('button', { name: '¿Cómo voy esta semana?' }));
-    expect(screen.getByText('Quantum Coach está pensando…')).toBeInTheDocument();
+    expect(screen.getByText('Estoy preparando una respuesta…')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Empresarial' }));
-    expect(screen.queryByText('Quantum Coach está pensando…')).toBeNull();
+    expect(screen.queryByText('Estoy preparando una respuesta…')).toBeNull();
     expect(screen.getByLabelText('Pregunta a Quantum Coach')).not.toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Reporte Bienestar empresarial' }));
     await screen.findByText('Respuesta empresarial inmediata');

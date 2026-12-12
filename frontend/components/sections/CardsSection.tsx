@@ -40,14 +40,14 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
       color: 'blue',
       title: 'Integraciones activas',
       value: String(activeIntegrations),
-      desc: 'Fuentes con estado connected',
+      desc: 'Conexiones registradas como activas',
     },
     {
       icon: <IcoWifi />,
       color: 'green',
       title: 'Fuentes conectadas',
       value: String(connectedSources),
-      desc: 'Excluye fuentes desconectadas',
+      desc: 'No incluye conexiones retiradas',
     },
     {
       icon: <IcoClock />,
@@ -55,7 +55,7 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
       title: 'Última sincronización',
       value: formattedSync,
       small: true,
-      desc: 'Timestamp de la última actividad',
+      desc: 'Fecha de la última actividad',
     },
   ];
 
@@ -70,7 +70,7 @@ export const CardsSection: React.FC<CardsSectionProps> = ({
           </span>
           Cards
         </h2>
-        <p className="gtg-section-desc">Resumen de estadísticas clave de la plataforma</p>
+        <p className="gtg-section-desc">Consulta el estado de tus conexiones</p>
       </div>
 
       <div className="gtg-cards-grid">

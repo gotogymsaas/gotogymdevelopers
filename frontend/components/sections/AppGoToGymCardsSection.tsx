@@ -9,13 +9,13 @@ interface AppGoToGymCardsSectionProps {
 }
 
 export const appGoToGymQuestions = [
-  { id: 's_steps', label: 'Nivel de actividad fisica (Pasos)' },
+  { id: 's_steps', label: 'Actividad física (pasos)' },
   { id: 's_sleep', label: 'Horas de sueño promedio' },
   { id: 's_stress_inv', label: 'Manejo del estres (10 = Excelente, 1 = Pesimo)' },
   { id: 's_intensity', label: 'Intensidad de entrenamientos' },
   { id: 's_emotional', label: 'Estabilidad emocional' },
   { id: 's_social', label: 'Vida social y conexiones' },
-  { id: 's_hrv', label: 'Variabilidad cardiaca (Sensación de recuperación)' },
+  { id: 's_hrv', label: 'Variabilidad cardíaca (sensación de recuperación)' },
   { id: 's_bio_age', label: 'Edad Biológica (Percepción de vitalidad)' },
   { id: 's_sleep_quality', label: 'Calidad del sueño' },
   { id: 's_circadian', label: 'Sincronización ritmo circadiano (Rutina)' },
@@ -171,11 +171,11 @@ export const AppGoToGymCardsSection: React.FC<AppGoToGymCardsSectionProps> = ({
       </div>
 
       {loading && (
-        <div className="gtg-app-gym-status">Cargando información de APP GOTO GYM...</div>
+        <div className="gtg-app-gym-status">Consultando tu bienestar…</div>
       )}
 
       {!loading && forbidden && (
-        <div className="gtg-app-gym-status is-error">No tienes permisos para ver APP GOTO GYM.</div>
+        <div className="gtg-app-gym-status is-error">Tu cuenta no tiene acceso a esta información.</div>
       )}
 
       {!loading && !forbidden && error && (
@@ -183,7 +183,7 @@ export const AppGoToGymCardsSection: React.FC<AppGoToGymCardsSectionProps> = ({
       )}
 
       {!loading && !forbidden && !error && !hasScores && (
-        <div className="gtg-app-gym-status">No hay scores disponibles en el endpoint.</div>
+        <div className="gtg-app-gym-status">Aún no hay indicadores disponibles.</div>
       )}
 
       {!loading && !forbidden && !error && (

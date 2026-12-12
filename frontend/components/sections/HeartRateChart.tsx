@@ -29,7 +29,7 @@ export const HeartRateChart: React.FC<HeartRateChartProps> = ({ data }) => {
             boxShadow: '0 6px 18px rgba(15, 23, 42, 0.12)',
           }}
           labelStyle={{ color: '#334155', fontWeight: 600 }}
-          formatter={(value: number) => [`${value} bpm`, 'Ritmo cardiaco']}
+          formatter={(value: number) => [`${value} bpm`, 'Ritmo cardíaco']}
         />
         <Line
           type="monotone"

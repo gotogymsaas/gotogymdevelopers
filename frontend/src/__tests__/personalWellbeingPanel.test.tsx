@@ -63,7 +63,7 @@ describe('Panel personal: bienestar en lenguaje humano', () => {
 
   it('ofrece un estado vacío y evita interpretar texto, null o valores fuera de escala como porcentajes', () => {
     show({ wellbeing_experience_value_v1: { global_wellbeing: { happiness_index: '', avg_7d: 70, delta_7d: 'abc' } } });
-    expect(screen.getByRole('status')).toHaveTextContent('Aún no tenemos información suficiente');
+    expect(screen.getByRole('status')).toHaveTextContent('Aún no hay suficientes registros');
     expect(screen.queryByRole('meter')).toBeNull();
     expect(screen.getAllByText('Sin datos')).toHaveLength(4);
   });

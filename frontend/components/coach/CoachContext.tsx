@@ -87,7 +87,7 @@ const useConversation = (scope: CoachScope, getOrganizationId: () => Promise<num
       const coachMessage: CoachMessage = {
         id: nextId.current++,
         role: 'coach',
-        text: reply.text || 'No hay información suficiente para responder esta consulta.',
+        text: reply.text || 'No encontré información suficiente para responder. Puedes reformular tu consulta.',
         recommendations: reply.recommendations,
         riskFlags: reply.riskFlags,
         partial: reply.partial,

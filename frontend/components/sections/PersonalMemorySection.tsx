@@ -129,8 +129,8 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
   const currentDate = Date.now();
   return <section className="gtg-memory gtg-knowledge" aria-labelledby="knowledge-title">
     <header className="gtg-knowledge-header">
-      <h1 id="knowledge-title">Mi conocimiento</h1>
-      <p>Lo que has compartido y aprendido con Quantum Coach, bajo tu control.</p>
+      <h1 id="knowledge-title">Mi memoria</h1>
+      <p>Conoce lo que has compartido con Quantum Coach y decide qué preferencias quieres conservar.</p>
     </header>
     <nav className="gtg-knowledge-nav" aria-label="Secciones de mi memoria">
       {([['knowledge','Conocimiento'],['evidence','Evidencias'],['privacy','Privacidad']] as const).map(([id,label]) =>
@@ -143,7 +143,7 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
     {view === 'knowledge' && <>
       {memory && <>
         <div className="gtg-memory__consent">
-          <div><h3>Lo que me has contado</h3><p>{factRows.length} de 5 preferencias guardadas. {available ? 'Personalización autorizada.' : memory.enabled ? 'Permiso concedido; uso activo no confirmado.' : 'Personalización de preferencias desactivada.'}</p></div>
+          <div><h3>Lo que has compartido</h3><p>{factRows.length} de 5 preferencias guardadas. {available ? 'Personalización autorizada.' : memory.enabled ? 'Permiso concedido; uso activo no confirmado.' : 'Personalización de preferencias desactivada.'}</p></div>
           <button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('privacy')}>Gestionar preferencias</button>
         </div>
         <ul className="gtg-memory__list gtg-knowledge-preferences" aria-label="Preferencias de entrenamiento">
@@ -174,7 +174,7 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
           })}
         </ul>
       </>}
-      <div className="gtg-knowledge-card gtg-knowledge-next"><div><h3>Lo que hemos aprendido</h3><p>{usable ? experiences.length + ' tipos de experiencias con resultados disponibles.' : 'Consulta los resultados y fuentes de tu bienestar.'}</p></div><button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('evidence')}>Explorar evidencias</button></div>
+      <div className="gtg-knowledge-card gtg-knowledge-next"><div><h3>Tus aprendizajes registrados</h3><p>{usable ? experiences.length + ' tipos de experiencias con resultados disponibles.' : 'Consulta los resultados y fuentes de tu bienestar.'}</p></div><button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('evidence')}>Explorar evidencias</button></div>
       {onOpenCoach && <aside className="gtg-knowledge-card"><h3>Quantum Coach</h3><p>Conversemos sobre tus preferencias y el siguiente paso de tu bienestar.</p><button className="gtg-btn gtg-btn-primary" onClick={onOpenCoach}>Conversar con mi Coach</button></aside>}
     </>}
     {view === 'evidence' && <>
@@ -185,10 +185,10 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
         {contextLoading ? <p role="status">Consultando experiencias…</p> : !usable ? <p>Información de experiencias no disponible.</p> : !experiences.length ? <p>No encontramos resultados de experiencias en las fuentes consultadas.</p> : !visibleExperiences.length ? <p>No hay resultados en esta categoría.</p> : <ul className="gtg-knowledge-results">{visibleExperiences.map((row,index) => {
           const expanded = expandedExperience === row.label;
           return <li key={row.label}><button type="button" className="gtg-knowledge-result-toggle" aria-expanded={expanded} aria-controls={'memory-result-' + index} onClick={() => setExpandedExperience(expanded ? null : row.label)}><span><strong>{row.label}</strong><small>{row.category} · {date(row.updated)}</small></span><span className="gtg-knowledge-result-state">{row.interpreted ? 'Interpretación registrada' : 'Resultado guardado'} <span aria-hidden="true">{expanded ? '−' : '+'}</span></span></button>
-          {expanded && <div id={'memory-result-' + index} className="gtg-knowledge-result-detail"><h4>{row.interpreted ? 'Lo que interpretó Quantum Coach' : 'Evidencia disponible'}</h4>{row.summary ? <p className="gtg-knowledge-summary">{row.summary}</p> : <p>{row.interpreted ? 'La constancia de interpretación está disponible, pero no se recibió el resumen.' : 'Tenemos un resultado registrado, pero no una constancia de interpretación asociada en esta consulta.'}</p>}{row.savedRuns !== null && <small>Ejecuciones identificadas en el historial disponible: {row.savedRuns}.</small>}<small>Este registro no confirma que el Coach lo haya utilizado en una conversación reciente.</small></div>}</li>;
+          {expanded && <div id={'memory-result-' + index} className="gtg-knowledge-result-detail"><h4>{row.interpreted ? 'Lo que interpretó Quantum Coach' : 'Evidencia disponible'}</h4>{row.summary ? <p className="gtg-knowledge-summary">{row.summary}</p> : <p>{row.interpreted ? 'Hay una interpretación registrada, pero no recibimos su resumen.' : 'Hay un resultado guardado. No pudimos verificar una interpretación del Coach.'}</p>}{row.savedRuns !== null && <small>Ejecuciones identificadas en el historial disponible: {row.savedRuns}.</small>}<small>Que un resultado esté guardado no significa que el Coach lo haya usado en una conversación reciente.</small></div>}</li>;
         })}</ul>}
       </div>
-      <div className="gtg-knowledge-card"><h3>Nuestras conversaciones</h3><p>Historial personal guardado en GoToGym. No equivale a recuerdos utilizados por el Coach.</p>
+      <div className="gtg-knowledge-card"><h3>Nuestras conversaciones</h3><p>Tus conversaciones guardadas en GoToGym. No indican qué recuerdos utilizó el Coach.</p>
         {historyLoading ? <p role="status">Consultando historial…</p> : historyError ? <RetryNotice message="No pudimos consultar el historial." onRetry={() => void loadHistory()} busy={historyLoading} /> : history && (history.length ? <details className="gtg-knowledge-evidence"><summary>{history.length} conversaciones disponibles</summary><ul className="gtg-knowledge-results">{history.slice(0,historyLimit).map(row => <li key={row.id}><strong>{row.title}</strong><small>Actualizada: {date(row.updatedAt)}</small></li>)}</ul>{history.length > historyLimit && <button className="gtg-btn gtg-btn-secondary" onClick={() => setHistoryLimit(n => n+6)}>Ver más conversaciones</button>}</details> : <p>No hay conversaciones en el historial consultado.</p>)}
         <a href="https://app.gotogym.store/">Abrir GoToGym para consultar el historial</a>
       </div>
@@ -198,7 +198,7 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
         {Boolean(memory?.observations?.length) && <details className="gtg-knowledge-evidence"><summary>Ver observaciones voluntarias</summary><ul className="gtg-knowledge-results">{memory?.observations?.map((row,i) => <li key={row.id || i}><strong>{row.completed ? 'Actividad realizada' : 'Actividad no realizada'}</strong><small>{row.occurredOn}</small></li>)}</ul></details>}
         <div className="gtg-knowledge-links"><a href="/app-gotogym">Ver mi progreso</a><a href="/smartwatch">Ver mis dispositivos</a></div>
       </div>
-      <details className="gtg-knowledge-card gtg-knowledge-evidence"><summary>¿Qué otras fuentes utiliza el Coach?</summary><p>La memoria de trabajo, los recuerdos episódicos y las interpretaciones de video tienen mecanismos propios. Esta pantalla todavía no puede enumerarlos ni verificar su uso en una respuesta concreta.</p></details>
+      <details className="gtg-knowledge-card gtg-knowledge-evidence"><summary>¿Qué otras fuentes utiliza el Coach?</summary><p>Existen otras fuentes, como recuerdos de conversaciones e interpretaciones de video. Aquí aún no podemos mostrar su detalle ni confirmar si se usaron en una respuesta.</p></details>
     </>}
     {view === 'privacy' && <>
       {memory && <>

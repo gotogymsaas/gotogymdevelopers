@@ -8,10 +8,10 @@ interface DocBlock { id: string; title: string; lines: string[]; }
 const BLOCKS: DocBlock[] = [
   {
     id: 'overview',
-    title: 'Qué es GoToGym Developers',
+    title: 'Qué puedes integrar',
     lines: [
-      'Es la plataforma de interoperabilidad del ecosistema GoToGym, para personas y para organizaciones.',
-      'Contextos: personal (sin empresa), empresarial (organización verificada) e integrador (aplicaciones externas).',
+      'Integra las capacidades de GoToGym en tus productos y sistemas, con acceso personal o empresarial autorizado.',
+      'Distingue los datos de la persona, los datos agregados de la organización y los permisos de la aplicación externa.',
     ],
   },
   {
@@ -27,7 +27,7 @@ const BLOCKS: DocBlock[] = [
     title: 'OAuth 2.0 para aplicaciones externas',
     lines: [
       'Authorization Code con PKCE. Endpoints: /oauth/authorize, /oauth/token, /oauth/introspect, /oauth/revoke.',
-      'Scopes: profile.read, wellbeing.read, analytics.read. Cada persona debe consentir y puede revocar.',
+      'Permisos (scopes): profile.read, wellbeing.read, analytics.read y otros según el cliente y su rol. La persona concede y puede retirar su autorización.',
       'Asistentes de IA: registro dinámico en POST /oauth/register y metadatos en /.well-known/oauth-authorization-server.',
     ],
   },
@@ -47,7 +47,7 @@ const BLOCKS: DocBlock[] = [
     lines: [
       'POST /mcp (Streamable HTTP, JSON-RPC 2.0) con token OAuth en Authorization.',
       'Descubrimiento: /.well-known/oauth-protected-resource.',
-      'Con token OAuth: get_integration_documentation y get_coach_capabilities (get_coach_context y get_aggregate_metrics aún sin datos reales).',
+      'Con OAuth: get_integration_documentation, get_coach_capabilities y, si el puente central está habilitado y autorizado, get_my_coach_context. Para herramientas corporativas de lectura se requieren permisos explícitos de organización y una organización vinculada.',
       'Con tu sesión GoToGym (si está habilitado): get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics, get_active_breaks_report, query_quantum_coach_rrhh, generate_business_report y get_my_coach_context.',
     ],
   },
@@ -55,14 +55,14 @@ const BLOCKS: DocBlock[] = [
     id: 'erp',
     title: 'Integración con ERP y RR. HH.',
     lines: [
-      'Hoy se integra por API REST o MCP; los conectores nativos (SAP, Odoo, otros) están pendientes.',
+      'Puedes evaluar una integración por API REST o MCP. Los conectores nativos de SAP, Odoo y otros sistemas aún no están certificados.',
       'Pasos: registra tu aplicación, obtén un token con Authorization Code y PKCE, y llama a la API con Bearer.',
       'GET /api/v1/docs/openapi.json (especificación OpenAPI 3.1)',
     ],
   },
   {
     id: 'data-status',
-    title: 'Estado de los datos',
+    title: 'Datos disponibles y límites',
     lines: [
       'get_coach_context y get_aggregate_metrics (token OAuth) aún no están conectadas a datos reales y responden DATA_SOURCE_UNAVAILABLE; para datos reales usa tu sesión GoToGym.',
       'El bienestar corporativo se consulta con el Quantum Coach RRHH y la API central, siempre con tu autorización.',
@@ -96,7 +96,7 @@ const DocsPage: React.FC = () => {
         </Link>
         <nav className="gtg-home-nav-links" aria-label="Accesos">
           <Link to="/">Inicio</Link>
-          <Link className="gtg-home-login" to={signedIn ? '/dashboard' : '/login'}>{signedIn ? 'Ir a mi consola' : 'Iniciar sesión'}</Link>
+          <Link className="gtg-home-login" to={signedIn ? '/dashboard' : '/login'}>{signedIn ? 'Ir a mi espacio' : 'Iniciar sesión'}</Link>
         </nav>
       </header>
       <div className="gtg-docs-shell">
@@ -109,7 +109,7 @@ const DocsPage: React.FC = () => {
         <main className="gtg-docs-main">
           <p className="gtg-home-kicker">Integra GoToGym en tu producto</p>
           <h1>Documentación</h1>
-          <p className="gtg-docs-lead">Pública: no necesitas iniciar sesión para consultarla. Aquí encuentras el acceso, OAuth 2.0, la API del Quantum Coach y el servidor MCP.</p>
+          <p className="gtg-docs-lead">Encuentra cómo autenticar tu aplicación, solicitar permisos y consultar las capacidades de la API y del servidor MCP. No necesitas iniciar sesión para leer esta guía.</p>
           {BLOCKS.map(block => (
             <section key={block.id} id={block.id} aria-labelledby={`${block.id}-t`} className="gtg-docs-card">
               <h2 id={`${block.id}-t`}>{block.title}</h2>

@@ -22,11 +22,11 @@ const AuthorizePage: React.FC = () => {
     started.current = true;
     requestAuthorization(params)
       .then(result => { if (result.kind === 'redirect') window.location.assign(result.url); else setOutcome(result); })
-      .catch(err => setError(err instanceof AuthorizeError ? err.message : 'No se pudo completar la autorización.'));
+      .catch(err => setError(err instanceof AuthorizeError ? err.message : 'No pudimos completar la autorización. Vuelve a abrir la solicitud.'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, valid]);
 
-  if (!valid) return <main style={shell}><h1>Solicitud inválida</h1><p>Falta información para autorizar la aplicación.</p></main>;
+  if (!valid) return <main style={shell}><h1>No pudimos verificar la solicitud</h1><p>Falta información para autorizar esta aplicación. Vuelve a abrir la conexión desde la aplicación que solicitó el acceso.</p></main>;
   if (!signedIn) {
     sessionStorage.setItem(PENDING_AUTHORIZE_KEY, window.location.pathname + window.location.search);
     return <Navigate to="/login" replace />;
@@ -40,28 +40,28 @@ const AuthorizePage: React.FC = () => {
       if (approve) {
         await approveConsent(outcome.consentId);
         const next = await requestAuthorization(params);
-        if (next.kind !== 'redirect') throw new AuthorizeError('No se pudo completar la autorización.');
+        if (next.kind !== 'redirect') throw new AuthorizeError('No pudimos completar la autorización. Vuelve a abrir la solicitud.');
         window.location.assign(next.url);
       } else {
         await rejectConsent(outcome.consentId);
         window.location.assign(deniedRedirect(outcome.redirectUri, outcome.state));
       }
     } catch (err) {
-      setError(err instanceof AuthorizeError ? err.message : 'No se pudo registrar tu decisión.');
+      setError(err instanceof AuthorizeError ? err.message : 'No pudimos confirmar tu decisión. Revisa tus permisos antes de volver a intentarlo.');
       setBusy(false);
     }
   };
 
   return (
     <main style={shell}>
-      <h1>Autorizar aplicación</h1>
+      <h1>Revisa quién tendrá acceso</h1>
       {error && <p role="alert" style={{ color: '#ff8a8a' }}>{error}</p>}
       {!outcome && !error && <p role="status">Verificando la solicitud…</p>}
       {outcome && (
         <>
-          <p>Una aplicación externa quiere conectarse a tu cuenta GoToGym con estos permisos:</p>
+          <p>Esta aplicación externa solicita los siguientes permisos. Tú decides si quieres concederlos:</p>
           <ul>{outcome.scopes.map(scope => <li key={scope}>{SCOPE_LABELS[scope] ?? scope}</li>)}</ul>
-          <p style={{ color: '#b8b8b8' }}>Puedes revocar este acceso cuando quieras en Consentimientos.</p>
+          <p style={{ color: '#b8b8b8' }}>Puedes retirar el acceso desde Personal → Mis conexiones → Permisos. Retirarlo no elimina los datos que la aplicación ya recibió.</p>
           <div style={{ display: 'flex', gap: '10px' }}>
             <button type="button" disabled={busy} onClick={() => { void decide(true); }} style={{ ...button, background: '#d4b46a', color: '#111' }}>Autorizar</button>
             <button type="button" disabled={busy} onClick={() => { void decide(false); }} style={{ ...button, background: 'transparent', color: '#fff', border: '1px solid #0fbfb0' }}>Cancelar</button>

@@ -10,7 +10,7 @@ const on = { enabled:true, version:1, facts:[] };
 const withTime = { enabled:true, version:2, facts:[{ factId:'f1', predicate:'training_time' as const, label:'Horario', value:'por las mañanas', sourceType:'conversation_explicit', recordedAt:'2026-12-11T18:00:00Z', expiresAt:'2027-06-09T18:00:00Z' }] };
 beforeEach(() => { jest.resetAllMocks(); (service.getPersonalMemory as jest.Mock).mockResolvedValue(withTime); (service.getMemoryConversations as jest.Mock).mockResolvedValue([]); });
 const open = (name: string) => fireEvent.click(screen.getByRole('button',{name,exact:true}));
-describe('Mi conocimiento', () => {
+describe('Mi memoria', () => {
   it('shows compact preferences with origin and dates, not open forms', async () => {
     render(<PersonalMemorySection />);
     await screen.findByText('por las mañanas');

@@ -54,7 +54,7 @@ export function useApplications() {
       })
       .catch(() => {
         if (mounted) {
-          setError('No se pudieron cargar las aplicaciones.');
+          setError('No pudimos consultar tus aplicaciones. Reintenta la consulta.');
         }
       })
       .finally(() => {
@@ -120,7 +120,7 @@ export function useApplications() {
       setLatestSecret(clientSecret);
       setEditingId(publicApplication.id);
     } catch {
-      setError('No se pudo guardar la aplicación. Revisa nombre y scopes.');
+      setError('No pudimos guardar la aplicación. Revisa el nombre, la dirección de retorno y los permisos.');
     } finally {
       setSaving(false);
     }
@@ -129,7 +129,7 @@ export function useApplications() {
   const disable = async (id: string) => {
     setSaving(true);setError(null);
     try{const updated = await disableApplication(id);
-    setApplications(current => current.map(application => application.id === id ? updated : application));}catch{setError('No se pudo confirmar la desactivación. Actualiza antes de reintentar.');}finally{setSaving(false);}
+    setApplications(current => current.map(application => application.id === id ? updated : application));}catch{setError('No pudimos confirmar la desactivación. Actualiza antes de intentarlo de nuevo.');}finally{setSaving(false);}
   };
 
   const regenerateSecret = async (id: string) => {
@@ -137,7 +137,7 @@ export function useApplications() {
     const { clientSecret, ...publicApplication } = updated;
     setApplications(current => current.map(application => application.id === id ? publicApplication : application));
     setLatestSecret(clientSecret);
-    setEditingId(id);}catch{setError('No se pudo confirmar la nueva credencial.');}finally{setSaving(false);}
+    setEditingId(id);}catch{setError('No pudimos confirmar la nueva clave. Actualiza antes de reintentar.');}finally{setSaving(false);}
   };
 
   return {

@@ -125,7 +125,7 @@ export const requestBusinessReport = async (organizationId: number): Promise<{ b
   } catch (error) {
     const status = (error as { response?: { status?: number } })?.response?.status;
     if (status === 401) throw new CoachChatError('unauthorized', 'Tu sesión expiró. Inicia sesión nuevamente.');
-    if (status === 403) throw new CoachChatError('forbidden', 'Tu rol no tiene acceso a informes de esta organización.');
-    throw new CoachChatError('unavailable', 'No se pudo generar el informe en este momento.');
+    if (status === 403) throw new CoachChatError('forbidden', 'Tu cuenta no tiene permiso para generar informes de esta organización.');
+    throw new CoachChatError('unavailable', 'No pudimos generar el informe. Inténtalo de nuevo.');
   }
 };

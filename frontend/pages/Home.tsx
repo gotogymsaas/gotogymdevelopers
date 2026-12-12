@@ -1,25 +1,26 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import logoUrl from '../assets/gotogym-logo.jpg';
+import { EDITORIAL } from '../src/content/editorial';
 
 type FocusKey = 'historia' | 'mision' | 'quantum';
 
 const focusContent: Record<FocusKey, { label: string; title: string; body: string }> = {
   historia: {
-    label: 'Nuestra Historia',
+    label: 'Nuestra historia',
     title: 'Tecnología para cuidarnos mejor',
     body:
-      'GoToGym nace de una pregunta simple pero profunda: y si la tecnología pudiera ayudarnos a cuidarnos mejor, sin imponernos más presión. Acompañamos la vida diaria desde el entrenamiento, el descanso, la nutrición y el equilibrio emocional.',
+      '¿Y si la tecnología nos ayudara a cuidarnos mejor? GoToGym nació para acompañar el entrenamiento, el descanso, la nutrición y el equilibrio emocional, sin añadir presión.',
   },
   mision: {
-    label: 'Mision',
+    label: 'Misión',
     title: 'Bienestar personalizado para más personas',
     body:
-      'Democratizamos el acceso al bienestar personalizado mediante inteligencia artificial, ciencia aplicada y diseño centrado en el usuario.',
+      'Queremos que más personas encuentren su forma de cuidar el bienestar, con ciencia, diseño e inteligencia artificial.',
   },
   quantum: {
     label: 'Quantum Research',
-    title: 'Datos humanos con criterio y responsabilidad',
+    title: 'Ciencia para acompañar mejores decisiones',
     body:
       'Investigamos patrones de bienestar y sistemas de apoyo inteligentes sin reemplazar profesionales ni tomar decisiones por las personas. La tecnología orienta; el bienestar siempre es la prioridad.',
   },
@@ -70,14 +71,13 @@ const Home: React.FC = () => {
       <section className="gtg-home-hero" id="top">
         <div className="gtg-home-hero-content">
           <div className="gtg-home-kicker">GoToGym Developers</div>
-          <h1>Bienestar inteligente, diseñado con criterio humano.</h1>
+          <h1>{EDITORIAL.brand.promise}</h1>
           <p>
-            Integramos ciencia, diseño y tecnología para acompañar a las personas en su vida
-            diaria: entrenamiento, descanso, nutrición y equilibrio emocional.
+            Con Quantum Coach, comprende tus hábitos y encuentra tu siguiente paso. Si acompañas a un equipo, consulta su bienestar e integra GoToGym con tus herramientas, según tus permisos.
           </p>
           <div className="gtg-home-hero-actions">
             <Link to="/login" className="gtg-home-primary-action">
-              Acceder a GoToGym
+              Entrar a GoToGym
             </Link>
             <a className="gtg-home-secondary-action" href="#historia">
               Conocer GoToGym
@@ -89,8 +89,8 @@ const Home: React.FC = () => {
           <img src={logoUrl} alt="" aria-hidden="true" />
           <div className="gtg-home-signal-line" />
           <div className="gtg-home-signal-copy">
-            <strong>Claridad, constancia y bienestar sostenible.</strong>
-            <span>El progreso no se mide solo en rendimiento.</span>
+            <strong>El bienestar se construye cada día.</strong>
+            <span>A tu ritmo, con información que te ayuda a decidir.</span>
           </div>
         </aside>
       </section>
@@ -119,14 +119,13 @@ const Home: React.FC = () => {
         </article>
 
         <article className="gtg-home-panel gtg-home-mission-panel">
-          <span className="gtg-home-section-label">Mision</span>
-          <h2>IA responsable para bienestar personalizado</h2>
+          <span className="gtg-home-section-label">Misión</span>
+          <h2>Tecnología que te acompaña</h2>
           <p>
-            Desarrollamos herramientas que entienden el contexto de cada persona y acompañan con
-            criterio, no con exigencia.
+            Quantum Coach reúne información autorizada y te ayuda a encontrar acciones que tengan sentido para ti.
           </p>
           <button type="button" onClick={() => setActiveFocus('mision')}>
-            Ver enfoque
+            Conocer nuestra misión
           </button>
         </article>
       </section>
@@ -136,8 +135,7 @@ const Home: React.FC = () => {
           <span className="gtg-home-section-label">Investigación y tecnología</span>
           <h2>Quantum Research</h2>
           <p>
-            Un área dedicada al estudio de datos humanos, patrones de bienestar y sistemas de apoyo
-            inteligentes, con orientación responsable, personalizada y etica.
+            Investigamos cómo la ciencia y la inteligencia artificial pueden ayudar a comprender el bienestar y acompañar decisiones responsables.
           </p>
         </div>
 
@@ -147,8 +145,7 @@ const Home: React.FC = () => {
               <span>{String(index + 1).padStart(2, '0')}</span>
               <h3>{pillar}</h3>
               <p>
-                Cada sistema se disena para proteger la confianza del usuario y mantener el
-                acompañamiento humano en el centro.
+                Diseñamos la tecnología para cuidar la confianza y respetar las decisiones de cada persona.
               </p>
             </article>
           ))}
@@ -158,10 +155,9 @@ const Home: React.FC = () => {
       <section className="gtg-home-section gtg-home-contact" id="gtg-home-contact">
         <article className="gtg-home-contact-main">
           <span className="gtg-home-section-label">Soporte GoToGym</span>
-          <h2>Tienes una pregunta o necesitas ayuda?</h2>
+          <h2>¿Cómo podemos ayudarte?</h2>
           <p>
-            Nuestro equipo revisa cada mensaje y responde lo antes posible. Soporte humano,
-            respuesta por correo y sin bots automaticos.
+            Escríbenos o llámanos. Nuestro equipo revisa tus consultas en días hábiles.
           </p>
           <div className="gtg-home-contact-actions">
             <a href="mailto:contacto@gotogym.com">contacto@gotogym.com</a>
@@ -175,7 +171,7 @@ const Home: React.FC = () => {
             <span>Atención en días hábiles · Horario Colombia</span>
           </div>
           <div>
-            <strong>Bogota D.C., Colombia</strong>
+            <strong>Bogotá D. C., Colombia</strong>
             <span>Investigación, diseño y bienestar en distintos formatos.</span>
           </div>
           <div className="gtg-home-socials" aria-label="Redes sociales GoToGym">
@@ -190,7 +186,7 @@ const Home: React.FC = () => {
 
       <footer className="gtg-home-footer">
         <span>GoToGym Developers</span>
-        <span>{currentYear} · Bienestar, datos y tecnologia responsable.</span>
+        <span>{currentYear} · Ciencia, tecnología y bienestar.</span>
       </footer>
     </main>
   );

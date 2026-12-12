@@ -31,18 +31,18 @@ const bmiCategories: BmiCategory[] = [
 ];
 
 const ifVariableMap: Record<string, { name: string; meaning: string }> = {
-  s_steps: { name: 'Actividad fisica / pasos', meaning: 'Movimiento diario.' },
+  s_steps: { name: 'Actividad física y pasos', meaning: 'Movimiento diario.' },
   s_sleep: { name: 'Horas de sueño', meaning: 'Duración del descanso.' },
   s_stress_inv: { name: 'Manejo del estrés', meaning: 'Capacidad de regular el estrés. Mientras más alto, mejor manejo.' },
-  s_intensity: { name: 'Intensidad de entrenamiento', meaning: 'Nivel de exigencia fisica percibida.' },
+  s_intensity: { name: 'Intensidad de entrenamiento', meaning: 'Nivel de esfuerzo físico percibido.' },
   s_emotional: { name: 'Estabilidad emocional', meaning: 'Balance emocional percibido.' },
   s_social: { name: 'Vida social y conexiones', meaning: 'Calidad de las conexiones sociales.' },
-  s_hrv: { name: 'Recuperación / variabilidad cardiaca', meaning: 'Sensación de recuperación fisica.' },
+  s_hrv: { name: 'Recuperación / variabilidad cardiaca', meaning: 'Sensación de recuperación física.' },
   s_bio_age: { name: 'Vitalidad percibida', meaning: 'Energía o edad biológica percibida.' },
   s_sleep_quality: { name: 'Calidad del sueño', meaning: 'Qué tan reparador fue el descanso.' },
   s_circadian: { name: 'Rutina circadiana', meaning: 'Regularidad de horarios y ritmo diario.' },
   s_focus: { name: 'Capacidad de enfoque', meaning: 'Concentración y atención sostenida.' },
-  s_mood_sust: { name: 'Estado de animo sostenido', meaning: 'Estabilidad del animo en el tiempo.' },
+  s_mood_sust: { name: 'Estado de ánimo sostenido', meaning: 'Estabilidad del ánimo en el tiempo.' },
   s_flow: { name: 'Estado de flow', meaning: 'Frecuencia de momentos de concentración profunda.' },
   s_purpose: { name: 'Sentido de proposito', meaning: 'Claridad de sentido, motivación o dirección personal.' },
   s_hobbies: { name: 'Tiempo para hobbies', meaning: 'Tiempo dedicado a ocio saludable o restaurativo.' },
@@ -127,18 +127,18 @@ const getHappinessMessage = (value: number | null): string => {
   }
 
   if (value >= 80) {
-    return 'Estas radiante hoy';
+    return 'Tu registro refleja bienestar alto';
   }
 
   if (value >= 60) {
-    return 'Vas con buena energía';
+    return 'Tu registro refleja bienestar favorable';
   }
 
   if (value >= 40) {
-    return 'Hay espacio para recargar';
+    return 'Puedes explorar espacios de recuperación';
   }
 
-  return 'Tu bienestar necesita atención';
+  return 'Exploremos qué puede ayudarte';
 };
 
 const formatBadges = (value: unknown): string[] => {
@@ -176,11 +176,11 @@ const formatBadges = (value: unknown): string[] => {
 
 const describeActiveBreaks = (value: unknown): string => {
   if (!value) {
-    return 'Sin memoria de pausas activas registrada.';
+    return 'Aún no hay registros de pausas activas.';
   }
 
   if (typeof value === 'string') {
-    return value.trim() || 'Sin memoria de pausas activas registrada.';
+    return value.trim() || 'Aún no hay registros de pausas activas.';
   }
 
   if (isRecord(value)) {
@@ -200,10 +200,10 @@ const describeActiveBreaks = (value: unknown): string => {
     const keys = Object.keys(value);
     return keys.length
       ? `Memoria activa con ${keys.length} datos guardados.`
-      : 'Sin memoria de pausas activas registrada.';
+      : 'Aún no hay registros de pausas activas.';
   }
 
-  return 'Memoria de pausas activas disponible.';
+  return 'Consulta tus registros de pausas activas.';
 };
 
 export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
@@ -250,7 +250,7 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
       )}
 
       {!loading && forbidden && (
-        <div className="gtg-app-gym-status is-error">No tienes permisos para ver APP GOTO GYM.</div>
+        <div className="gtg-app-gym-status is-error">Tu cuenta no tiene acceso a esta información.</div>
       )}
 
       {!loading && !forbidden && error && (
@@ -340,7 +340,7 @@ export const AppGoToGymWidgetsSection: React.FC<AppGoToGymSectionProps> = ({
                   ))}
                 </div>
               ) : (
-                <p>Aun no hay insignias registradas.</p>
+                <p>Aún no hay insignias registradas.</p>
               )}
             </div>
           </article>
@@ -452,7 +452,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
         <div>
           <span className="gtg-personal-eyebrow">Mi progreso</span>
           <h1 id="personal-progress-title">{usable && firstName ? `Hola, ${firstName}.` : 'Mi bienestar'}</h1>
-          <p>Comprende cómo estás, reconoce tus avances y descubre qué puedes hacer para seguir construyendo tu bienestar.</p>
+          <p>Reconoce tus avances y descubre qué puedes hacer hoy por tu bienestar.</p>
         </div>
         <div className="gtg-personal-statusline">
           {usable && consultedAt && <small>Información consultada: {consultedAt}</small>}
@@ -462,10 +462,10 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
 
       {loading && <p className="gtg-app-gym-status" role="status">Estamos consultando tu bienestar…</p>}
       {!loading && forbidden && <p className="gtg-app-gym-status is-error" role="alert">No tienes acceso a esta información. Revisa los permisos de tu cuenta.</p>}
-      {!loading && !forbidden && error && <p className="gtg-app-gym-status is-error" role="alert">No pudimos consultar tu información. Intenta actualizarla nuevamente.</p>}
+      {!loading && !forbidden && error && <p className="gtg-app-gym-status is-error" role="alert">No pudimos consultar tu información. Actualiza para volver a intentarlo.</p>}
 
       {usable && <>
-        {!hasData && <p className="gtg-personal-empty" role="status">Aún no tenemos información suficiente para mostrar tu progreso. Cada registro en GoToGym nos ayuda a comprender mejor tu bienestar.</p>}
+        {!hasData && <p className="gtg-personal-empty" role="status">Aún no hay suficientes registros para mostrar tu progreso. Puedes empezar con una evaluación de bienestar en GoToGym.</p>}
         <section aria-labelledby="personal-summary-title">
           <h2 id="personal-summary-title" className="gtg-personal-section-title">¿Cómo estás?</h2>
           <div className="gtg-personal-metrics">
@@ -499,7 +499,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
         <section aria-labelledby="personal-insights-title">
           <h2 id="personal-insights-title" className="gtg-personal-section-title">Conoce tu bienestar</h2>
           <div className="gtg-personal-insights">
-            <article className="gtg-personal-card"><h3>Tus fortalezas</h3><p>Aspectos mejor valorados en tus respuestas.</p>{scoreList(strengths, 'Aún no hay fortalezas registradas.')}</article>
+            <article className="gtg-personal-card"><h3>Tus fortalezas</h3><p>Los aspectos que mejor valoraste en tus respuestas.</p>{scoreList(strengths, 'Aún no hay fortalezas registradas.')}</article>
             <article className="gtg-personal-card"><h3>Oportunidades para crecer</h3><p>Aspectos que puedes explorar a tu ritmo. No son un diagnóstico.</p>{scoreList(priorities, 'Aún no hay información suficiente para identificar prioridades.')}</article>
           </div>
         </section>

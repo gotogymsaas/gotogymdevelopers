@@ -1,6 +1,7 @@
-import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import React,{useEffect} from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Home from '../pages/Home';
+import { editorialPageTitle } from '../src/content/editorial';
 import Login from '../pages/Login';
 import Dashboard from '../pages/Dashboard';
 import CardsPage from '../pages/CardsPage';
@@ -36,6 +37,8 @@ interface AppRouterProps {
 }
 
 const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogout }) => {
+  const {pathname}=useLocation();
+  useEffect(()=>{document.title=editorialPageTitle(pathname);},[pathname]);
   return (
     <Routes>
       <Route path="/" element={<Home />} />

@@ -41,7 +41,7 @@ export const ActionsSection: React.FC<ActionsSectionProps> = ({
           </span>
           Acciones
         </h2>
-        <p className="gtg-section-desc">Ejecuta operaciones y gestiona conexiones manualmente</p>
+        <p className="gtg-section-desc">Gestiona las operaciones de tus conexiones</p>
       </div>
 
       <div className="gtg-actions-layout">
@@ -50,8 +50,8 @@ export const ActionsSection: React.FC<ActionsSectionProps> = ({
           <div className="gtg-action-card-header">
             <span className="gtg-action-card-icon blue"><IcoZap /></span>
             <div>
-              <div className="gtg-action-card-title">Operaciones de Sincronización</div>
-              <div className="gtg-action-card-desc">Selecciona una fuente de datos y ejecuta operaciones sobre ella.</div>
+              <div className="gtg-action-card-title">Sincronización de datos</div>
+              <div className="gtg-action-card-desc">Elige una fuente para consultar o sincronizar sus datos.</div>
             </div>
           </div>
 
@@ -77,7 +77,7 @@ export const ActionsSection: React.FC<ActionsSectionProps> = ({
             >
               {isLoading
                 ? <><span className="gtg-spinner" />&nbsp;Sincronizando...</>
-                : '▷ Run Sync'}
+                : 'Sincronizar ahora'}
             </button>
             <button
               className="gtg-btn gtg-btn-danger"

@@ -31,14 +31,14 @@ export const hasRequiredParams = (params: URLSearchParams): boolean =>
 export async function requestAuthorization(params: URLSearchParams): Promise<AuthorizeOutcome> {
   const response = await fetch(`${identityApiOrigin()}/oauth/authorize?${params.toString()}`, { headers: authHeaders(), cache: 'no-store' });
   if (response.status === 401) throw new AuthorizeError('Tu sesión expiró. Inicia sesión nuevamente.');
-  if (!response.ok) throw new AuthorizeError('La aplicación no pudo ser autorizada. Revisa que la solicitud sea válida.');
+  if (!response.ok) throw new AuthorizeError('No pudimos autorizar la aplicación. Vuelve a abrir la solicitud original.');
   const body = await response.json();
   const data = body?.data ?? {};
   if (typeof data.redirectUrl === 'string') return { kind: 'redirect', url: data.redirectUrl };
   if (data.consentRequired === true && typeof data.consentId === 'string') {
     return { kind: 'consent', consentId: data.consentId, scopes: Array.isArray(data.requestedScopes) ? data.requestedScopes.map(String) : [], redirectUri: params.get('redirect_uri') ?? '', state: params.get('state') };
   }
-  throw new AuthorizeError('Respuesta de autorización inválida.');
+  throw new AuthorizeError('No pudimos verificar la respuesta de autorización. Vuelve a abrir la solicitud.');
 }
 
 const decide = async (consentId: string, action: 'authorize' | 'reject'): Promise<void> => {
