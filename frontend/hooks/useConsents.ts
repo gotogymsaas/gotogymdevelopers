@@ -1,12 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ConsentWithHistory, IntegrationConsent } from '../types/types';
-import {
-  authorizeConsent,
-  getConsentHistory,
-  listConsents,
-  rejectConsent,
-  revokeConsent,
-} from '../src/services/consentsService';
+import { authorizeConsent, getConsentHistory, listConsents, rejectConsent, revokeConsent } from '../src/services/consentsService';
 
 export function useConsents() {
   const [consents, setConsents] = useState<IntegrationConsent[]>([]);
@@ -15,75 +9,82 @@ export function useConsents() {
   const [savingId, setSavingId] = useState<string | null>(null);
   const [historyLoadingId, setHistoryLoadingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const lock = useRef(false);
+  const loadGeneration = useRef(0);
+  const historyGeneration = useRef(0);
 
-  const load = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    listConsents()
-      .then(setConsents)
-      .catch(() => setError('No se pudieron cargar los consentimientos.'))
-      .finally(() => setLoading(false));
+  const closeHistory = useCallback(() => {
+    historyGeneration.current++;
+    setSelectedHistory(null); setHistoryLoadingId(null); setHistoryError(null);
   }, []);
+  const load = useCallback(async () => {
+    if (lock.current) return;
+    const generation = ++loadGeneration.current;
+    setLoading(true); setError(null); setActionError(null); setNotice(null);
+    closeHistory();
+    try {
+      const rows = await listConsents();
+      if (!Array.isArray(rows)) throw new Error('Invalid list');
+      if (generation === loadGeneration.current) setConsents(rows);
+    } catch {
+      if (generation === loadGeneration.current) {
+        setConsents([]);
+        setError('No pudimos consultar tus permisos. Intenta nuevamente.');
+      }
+    } finally {
+      if (generation === loadGeneration.current) setLoading(false);
+    }
+  }, [closeHistory]);
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  useEffect(() => { void load(); return () => { loadGeneration.current++; historyGeneration.current++; }; }, [load]);
 
-  const applyUpdated = (updated: ConsentWithHistory) => {
-    setConsents(current => current.map(consent => consent.id === updated.id ? updated : consent));
-    setSelectedHistory(updated);
-  };
-
-  const runAction = async (
-    id: string,
-    action: (consentId: string) => Promise<ConsentWithHistory>,
-  ) => {
-    setSavingId(id);
-    setError(null);
+  const runAction = async (id: string, action: (id: string) => Promise<ConsentWithHistory>) => {
+    if (lock.current || loading || error) return false;
+    lock.current = true;
+    setSavingId(id); setActionError(null); setNotice(null);
+    closeHistory();
     try {
       const updated = await action(id);
-      applyUpdated(updated);
+      if (!updated || updated.id !== id || !Array.isArray(updated.history)) throw new Error('Invalid response');
+      setConsents(current => current.map(consent => consent.id === updated.id ? updated : consent));
+      setSelectedHistory(updated);
+      setNotice('Permiso actualizado.');
+      return true;
     } catch {
-      setError('No se pudo actualizar el consentimiento.');
+      setActionError('No pudimos confirmar el cambio. Actualiza los permisos antes de volver a intentarlo.');
+      return false;
     } finally {
-      setSavingId(null);
+      lock.current = false; setSavingId(null);
     }
   };
-
   const authorize = (id: string) => runAction(id, authorizeConsent);
   const reject = (id: string) => runAction(id, rejectConsent);
   const revoke = (id: string) => runAction(id, revokeConsent);
 
   const loadHistory = async (id: string) => {
-    setHistoryLoadingId(id);
-    setError(null);
+    if (lock.current || loading || error) return;
+    const generation = ++historyGeneration.current;
+    setHistoryLoadingId(id); setSelectedHistory(null); setHistoryError(null);
     try {
-      setSelectedHistory(await getConsentHistory(id));
+      const result = await getConsentHistory(id);
+      if (!result || result.id !== id || !Array.isArray(result.history)) throw new Error('Invalid history');
+      if (generation === historyGeneration.current) setSelectedHistory(result);
     } catch {
-      setError('No se pudo consultar el historial.');
+      if (generation === historyGeneration.current) setHistoryError('No pudimos consultar el historial.');
     } finally {
-      setHistoryLoadingId(null);
+      if (generation === historyGeneration.current) setHistoryLoadingId(null);
     }
   };
 
   const counts = useMemo(() => ({
-    authorized: consents.filter(consent => consent.status === 'authorized').length,
-    pending: consents.filter(consent => consent.status === 'pending').length,
-    inactive: consents.filter(consent => consent.status === 'rejected' || consent.status === 'revoked').length,
+    authorized: consents.filter(c => c.status === 'authorized').length,
+    pending: consents.filter(c => c.status === 'pending').length,
+    inactive: consents.filter(c => c.status === 'rejected' || c.status === 'revoked').length,
   }), [consents]);
 
-  return {
-    authorize,
-    consents,
-    counts,
-    error,
-    historyLoadingId,
-    loadHistory,
-    loading,
-    reload: load,
-    reject,
-    revoke,
-    savingId,
-    selectedHistory,
-  };
+  return { authorize, consents, counts, error, actionError, historyError, notice, historyLoadingId,
+    loadHistory, closeHistory, loading, reload: load, reject, revoke, savingId, selectedHistory };
 }
