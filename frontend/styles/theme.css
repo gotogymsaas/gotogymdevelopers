@@ -422,3 +422,25 @@ body { color-scheme: dark; }
 .gtg-team-center .gtg-team-table-wrap td{vertical-align:middle}
 .gtg-team-center .gtg-team-table-wrap th:last-child{width:210px}
 @media(max-width:650px){.gtg-team-form .gtg-team-fields{grid-template-columns:1fr}.gtg-team-toolbar label{min-width:0}}
+
+/* Executive wellbeing: accessible, compact, consistent with Mi equipo. */
+.gtg-wb-center{width:100%;max-width:1320px;margin:0 auto;padding:16px;display:grid;gap:16px;min-width:0;color:var(--gtg-text);color-scheme:dark}
+.gtg-wb-hero,.gtg-wb-card{border:1px solid var(--gtg-line);border-radius:12px;padding:18px;background:var(--gtg-surface);min-width:0}
+.gtg-wb-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,#162723,#191b1c)}
+.gtg-wb-hero small{color:#83cfc1}.gtg-wb-hero h1{margin:5px 0;color:#eed28c;font-size:clamp(1.5rem,3vw,2rem)}
+.gtg-wb-center p{color:var(--gtg-text-2);margin:6px 0;line-height:1.55}.gtg-wb-center h2{font-size:1.15rem;margin:0 0 8px}.gtg-wb-center h3{font-size:.92rem;margin:8px 0}
+.gtg-wb-controls{display:flex;align-items:end;gap:8px}.gtg-wb-controls label{display:grid;gap:5px;font-size:.85rem;color:var(--gtg-text-2)}
+.gtg-wb-controls select{min-height:44px;border:1px solid var(--gtg-line-strong);border-radius:8px;padding:8px 12px;background:var(--gtg-surface-2);color:var(--gtg-text);font:inherit}
+.gtg-wb-context{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--gtg-text-2)}
+.gtg-wb-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.gtg-wb-metric{display:flex;flex-direction:column;gap:8px}.gtg-wb-metric h3{margin:0;color:var(--gtg-text-2)}.gtg-wb-metric>strong{font-size:clamp(1.45rem,2.5vw,2rem);color:#eed28c;line-height:1.2}.gtg-wb-metric>strong.gtg-wb-unavailable{font-size:1rem;color:var(--gtg-text-2)}.gtg-wb-metric p{font-size:.8rem}
+.gtg-wb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.gtg-wb-bar{height:7px;border-radius:10px;background:#34383a;overflow:hidden;margin:5px 0}.gtg-wb-bar>span{display:block;height:100%;background:#83cfc1;border-radius:10px}
+.gtg-wb-facts{display:grid;gap:0;margin:10px 0}.gtg-wb-facts>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--gtg-line);padding:10px 0}.gtg-wb-facts span{font-size:.85rem;color:var(--gtg-text-2)}.gtg-wb-facts strong{font-size:.9rem;text-align:right}
+.gtg-wb-action-list,.gtg-wb-risks{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}.gtg-wb-action-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--gtg-line)}.gtg-wb-action-list li>span{display:grid;place-items:center;min-width:26px;height:26px;border:1px solid #4c726c;border-radius:50%;color:#83cfc1;font-weight:700}.gtg-wb-action-list p{margin:0}
+.gtg-wb-risks li{border-left:2px solid #d4b46a;padding:6px 10px;background:var(--gtg-surface-2);border-radius:4px}.gtg-wb-risks li>span{display:block;font-size:.78rem;color:#eed28c;margin:4px 0}.gtg-wb-risks p{font-size:.85rem}
+.gtg-wb-coverage{display:grid;gap:6px;margin:12px 0}.gtg-wb-coverage>div:first-child{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gtg-wb-coverage strong{font-size:1.6rem;color:#eed28c}.gtg-wb-coverage span{font-size:.9rem;color:var(--gtg-text-2)}
+.gtg-wb-dimension{padding:10px 0;border-bottom:1px solid var(--gtg-line)}.gtg-wb-dimension>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.gtg-wb-dimension strong{font-size:.85rem;line-height:1.4}.gtg-wb-dimension b{white-space:nowrap;color:#83cfc1;font-size:.85rem}.gtg-wb-dimension small{color:var(--gtg-text-3);font-size:.78rem}
+.gtg-wb-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:8px}.gtg-wb-method summary{cursor:pointer;font-weight:650;min-height:32px}
+.gtg-wb-center button{min-height:44px}.gtg-wb-dimensions{margin:8px 0 16px}.gtg-wb-center :is(button,select,summary):focus-visible{outline:2px solid #83cfc1;outline-offset:3px}
+@media(max-width:1000px){.gtg-wb-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.gtg-wb-center{padding:8px;gap:12px}.gtg-wb-hero,.gtg-wb-card{padding:13px}.gtg-wb-grid,.gtg-wb-all{grid-template-columns:1fr}.gtg-wb-metric p{font-size:.78rem}.gtg-wb-controls{width:100%}.gtg-wb-controls label{flex:1}}

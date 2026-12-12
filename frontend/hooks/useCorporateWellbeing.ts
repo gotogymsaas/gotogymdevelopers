@@ -22,6 +22,9 @@ export function useCorporateWellbeing(
   const [error, setError] = useState<string | null>(null);
 
   const reload = useCallback((nextParams?: CorporateWellbeingParams) => {
+    setLoading(true);
+    setData(null);
+    setError(null);
     if (nextParams) {
       setParams(current => ({ ...current, ...nextParams }));
       return;
