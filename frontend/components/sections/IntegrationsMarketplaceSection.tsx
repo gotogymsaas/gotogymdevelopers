@@ -179,8 +179,10 @@ const BusinessMarketplaceSection: React.FC<IntegrationsMarketplaceSectionProps> 
   );
 };
 
-const PersonalConnections:React.FC<IntegrationsMarketplaceSectionProps>=({integrations,devicesLoading=false,devicesError,deviceNotice,deviceActionError,onRefresh,onManage,onConnect,syncingId})=>{
+const PersonalConnections:React.FC<IntegrationsMarketplaceSectionProps>=({integrations,devicesLoading=false,devicesError,deviceNotice,deviceActionError,onRefresh,onManage,onConnect,syncingId,highlightedId})=>{
  const [confirm,setConfirm]=useState<string|null>(null);
+ const personalCards=useRef(new Map<string,HTMLElement>());
+ useEffect(()=>{if(highlightedId){setFilter('all');const timer=setTimeout(()=>personalCards.current.get(highlightedId)?.scrollIntoView?.({block:'center',behavior:'auto'}),50);return()=>clearTimeout(timer);}},[highlightedId]);
  const [filter,setFilter]=useState<'all'|'connected'|'available'|'soon'>('all');
  const connected=integrations.filter(p=>p.status==='connected');
  const available=integrations.filter(p=>p.available===true&&p.status!=='connected');
@@ -200,7 +202,7 @@ const PersonalConnections:React.FC<IntegrationsMarketplaceSectionProps>=({integr
    {!rows.length&&<p className="gtg-device-state" role="status">No hay fuentes en esta categoría.</p>}
    <div className="gtg-device-provider-grid">{rows.map(p=>{
      const active=p.status==='connected', ready=p.available===true, working=syncingId===p.id;
-     return <article className="gtg-device-provider" key={p.id}><div className="gtg-device-actions"><h3>{p.name}</h3><span className={'gtg-device-label '+(active?'is-active':'')}>{active?'Conectada':ready?'Disponible':'No habilitada'}</span></div>
+     return <article className={"gtg-device-provider"+(highlightedId===p.id?" gtg-device-highlight":"")} key={p.id} ref={el=>{if(el)personalCards.current.set(p.id,el);else personalCards.current.delete(p.id);}}><div className="gtg-device-actions"><h3>{p.name}</h3><span className={'gtg-device-label '+(active?'is-active':'')}>{active?'Conectada':ready?'Disponible':'No habilitada'}</span></div>
       <p>{p.description}</p>{active&&<p>Última sincronización registrada: {deviceSyncDate(p.lastSync)}</p>}
       {active&&!ready&&<p>La conexión está registrada, pero este proveedor no está habilitado para nuevas operaciones.</p>}
       <div className="gtg-device-actions">{active?<><button type="button" className="gtg-btn gtg-btn-primary" disabled={busy||!ready} onClick={()=>void manage(p.id,'sync')}>{working?'Procesando…':'Sincronizar'}</button><button type="button" className="gtg-btn gtg-btn-secondary" disabled={busy||!ready} onClick={()=>void manage(p.id,'connect')}>Volver a conectar</button>{onManage&&<button type="button" className="gtg-btn gtg-btn-secondary" disabled={busy} onClick={()=>setConfirm(p.id)}>Desconectar</button>}<a href="/smartwatch">Ver mis indicadores</a></>:ready?<button type="button" className="gtg-btn gtg-btn-primary" disabled={busy} onClick={()=>void manage(p.id,'connect')}>{working?'Conectando…':'Conectar'}</button>:<span className="gtg-device-muted">Todavía no se puede conectar.</span>}</div>

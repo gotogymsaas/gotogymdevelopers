@@ -300,9 +300,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
   };
 
   const handleNavigateToIntegration = (integrationId: string) => {
-    if (!isAdmin) {
-      return;
-    }
+    if (!showSidebar) return;
 
     setActiveSection('integrations');
     navigate('/integrations');
@@ -471,6 +469,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
       case 'notifications':
         return (
           <NotificationsSection
+            experience={experience} loading={devicesLoading} error={devicesError}
             integrations={integrations}
             onNavigateToIntegration={handleNavigateToIntegration}
           />
@@ -509,6 +508,7 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           canSwitchSpaces={role === 'gym' || (role === 'user' && hasBusinessWorkspace)}
           hasBusinessAccess={hasBusinessWorkspace || role === 'gym'}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          organizationName={experience==='business'?coach.organizationName:undefined}
           workspace={workspace}
           onWorkspaceChange={changeWorkspace}
         />
@@ -525,6 +525,8 @@ const GoToGymDeveloperConsoleInner: React.FC<GoToGymDeveloperConsoleProps> = ({
           showSidebarToggle={showSidebar}
           onLogout={onLogout}
           userName={getStoredSession()?.username || getStoredSession()?.email || undefined}
+          email={getStoredSession()?.email}
+          notificationsLoading={devicesLoading} notificationsError={devicesError} onRetryNotifications={()=>void refreshDevices()}
           experience={experience}
           organizationName={experience === 'business' ? coach.organizationName : undefined}
           coachVisible={isBusinessContext && !isCoachHome}

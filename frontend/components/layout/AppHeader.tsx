@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useEffect,useState} from 'react';
+import {AccountMenu} from './AccountMenu';
 import type { Integration } from '../../types/types';
 import { useNotifications } from '../../hooks/useNotifications';
 import { NotificationBell } from '../notifications/NotificationBell';
@@ -14,6 +15,10 @@ interface AppHeaderProps {
   showSidebarToggle: boolean;
   onLogout: () => void;
   userName?: string | undefined;
+  email?:string;
+  notificationsLoading?:boolean;
+  notificationsError?:string|null;
+  onRetryNotifications?:()=>void;
   coachVisible?: boolean;
   coachOpen?: boolean;
   onToggleCoach?: (() => void) | undefined;
@@ -48,7 +53,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   sidebarCollapsed,
   showSidebarToggle,
   onLogout,
-  userName,
+  userName,email,notificationsLoading,notificationsError,onRetryNotifications,
   coachVisible = false,
   coachOpen = false,
   onToggleCoach,
@@ -58,7 +63,9 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 }) => {
   const { title, desc } = sectionMetaFor(experience, section);
   const brand = experience === 'business' ? (organizationName || EXPERIENCE_COPY.business.consoleName) : EXPERIENCE_COPY.personal.consoleName;
-  const { alerts, count, isOpen, toggle, close } = useNotifications(integrations);
+  const { alerts, count, isOpen, toggle, close, state } = useNotifications(integrations,experience,notificationsLoading,notificationsError);
+  const [accountOpen,setAccountOpen]=useState(false);
+  useEffect(()=>setAccountOpen(false),[experience,section,userName,email]);
 
   return (
     <header className="gtg-header" data-experience={experience}>
@@ -90,26 +97,24 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             type="button"
             className="gtg-coach-toggle"
             aria-expanded={coachOpen}
-            aria-label="Abrir Quantum Coach, la IA de GoToGym"
+            aria-label={coachOpen ? "Cerrar Quantum Coach" : "Abrir Quantum Coach, la IA de GoToGym"}
             onClick={onToggleCoach}
           >
             <span className="coach-orb coach-orb--sm" aria-hidden="true" />
             <span>Quantum Coach</span>
-            <span className="gtg-coach-toggle__ai" aria-hidden="true">IA</span>
+            
           </button>
         )}
-        <button className="gtg-header-btn" onClick={onLogout} title="Cerrar sesión" aria-label="Cerrar sesión">
-          Cerrar sesión
-        </button>
         <NotificationBell
           count={count}
           alerts={alerts}
           isOpen={isOpen}
-          onToggle={toggle}
+          onToggle={()=>{setAccountOpen(false);toggle();}}
+          state={state} experience={experience} onRetry={onRetryNotifications}
           onClose={close}
           onNavigate={onNavigateToIntegration}
         />
-        <div className="gtg-header-avatar" title={userName || 'Mi cuenta'}>{(userName || 'GG').trim().slice(0, 2).toUpperCase()}</div>
+        <AccountMenu userName={userName} email={email} experience={experience} organizationName={organizationName} open={accountOpen} onToggle={()=>{close();setAccountOpen(v=>!v);}} onClose={()=>setAccountOpen(false)} onLogout={onLogout}/>
       </div>
     </header>
   );

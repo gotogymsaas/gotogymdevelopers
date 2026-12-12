@@ -1,6 +1,6 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { AppHeader } from '../../components/layout/AppHeader';
 import { AppSidebar } from '../../components/layout/AppSidebar';
 import { SectionTabs, tabsForSection } from '../../components/layout/SectionTabs';
@@ -15,6 +15,7 @@ describe('experiencias separadas: Personal y Business', () => {
     header('personal');
     expect(screen.getByText('Mi bienestar')).toBeInTheDocument();
     expect(screen.queryByText(/Developer/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Mi cuenta'}));
     expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument();
   });
 
@@ -53,7 +54,8 @@ describe('experiencias separadas: Personal y Business', () => {
     expect(screen.getByRole('button', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
     rerender(<AppSidebar {...base} role="gym" />);
     expect(container.querySelector('aside')?.getAttribute('data-experience')).toBe('business');
-    expect(screen.queryByText('Producción')).not.toBeNull();
+    expect(screen.queryByText('Producción')).toBeNull();
+    expect(screen.getByText('Espacio empresarial')).toBeInTheDocument();
   });
 });
 

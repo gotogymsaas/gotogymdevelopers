@@ -9,6 +9,11 @@ on:
       - '.github/workflows/deploy-frontend-swa.yml'
   workflow_dispatch:
 
+# Serialize future frontend publications so an earlier SHA cannot overwrite a newer one.
+concurrency:
+  group: developers-production-frontend
+  cancel-in-progress: false
+
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
