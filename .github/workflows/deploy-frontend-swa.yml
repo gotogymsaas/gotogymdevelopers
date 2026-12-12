@@ -56,23 +56,30 @@ jobs:
         timeout-minutes: 12
         run: |
           set -euo pipefail
-          headers=$(mktemp)
-          body=$(mktemp)
-          trap 'rm -f "$headers" "$body"' EXIT
+          BASE="https://api.gotogym.store/api/business/team"
+
           for attempt in $(seq 1 20); do
-            code=$(curl -sS --connect-timeout 5 --max-time 15 -H 'Accept: application/json' \
-              -D "$headers" -o "$body" -w '%{http_code}' \
-              'https://api.gotogym.store/api/business/team/directory/' || true)
-            if [ "$code" = 401 ] && grep -Eiq '^allow:.*GET.*OPTIONS' "$headers" \
-              && grep -Eiq '^www-authenticate:.*Bearer' "$headers" \
-              && jq -e '.detail | type == "string"' "$body" >/dev/null 2>&1; then
-              echo "Central protected directory route is available."
+            ready=true
+
+            for route in directory/ directory/action/ directory/accept/; do
+              code=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "$BASE/$route" || true)
+              echo "$route: HTTP $code"
+              if [ "$code" != "401" ]; then
+                ready=false
+              fi
+            done
+
+            missing=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "$BASE/directory/__deployment_probe_missing__/" || true)
+
+            if [ "$ready" = true ] && [ "$missing" = 404 ]; then
+              echo "Central protected routes verified."
               exit 0
             fi
-            echo "Directory not ready (HTTP ${code:-unknown}); attempt $attempt/20."
+
             sleep 20
           done
-          echo "Central directory dependency not available; preserve current frontend." >&2
+
+          echo "Central dependency not verified." >&2
           exit 1
 
       - name: Build and Deploy
