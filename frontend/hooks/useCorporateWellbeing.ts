@@ -47,7 +47,7 @@ export function useCorporateWellbeing(
       })
       .catch(err => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'No se pudo cargar bienestar corporativo.');
+          setError(err instanceof Error ? err.message : 'No pudimos consultar el bienestar de tu equipo. Inténtalo de nuevo.');
         }
       })
       .finally(() => {

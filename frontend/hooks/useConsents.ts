@@ -32,7 +32,7 @@ export function useConsents() {
     } catch {
       if (generation === loadGeneration.current) {
         setConsents([]);
-        setError('No pudimos consultar tus permisos. Intenta nuevamente.');
+        setError('No pudimos consultar tus permisos. Reintenta la consulta.');
       }
     } finally {
       if (generation === loadGeneration.current) setLoading(false);

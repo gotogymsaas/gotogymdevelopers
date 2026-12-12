@@ -46,7 +46,7 @@ export const IntegrationsTable: React.FC<IntegrationsTableProps> = ({
     <div>
       <div className="gtg-section-header">
         <h2 className="gtg-section-title">🔗 Tabla de Integraciones</h2>
-        <p className="gtg-section-desc">Gestiona y monitorea todas las fuentes de datos conectadas</p>
+        <p className="gtg-section-desc">Consulta y administra tus conexiones</p>
       </div>
 
       <div className="gtg-table-container">
@@ -70,7 +70,7 @@ export const IntegrationsTable: React.FC<IntegrationsTableProps> = ({
             <tr>
               <th>Nombre</th>
               <th>Estado</th>
-              <th>Última Sincronización</th>
+              <th>Última sincronización</th>
               <th>Acción</th>
             </tr>
           </thead>

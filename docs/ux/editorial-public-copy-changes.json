@@ -842,5 +842,85 @@
   [
     "Conectar una fuente no garantiza que todos los indicadores estén disponibles. La sincronización depende de los permisos, el proveedor y tu plan. Puedes retirar cada conexión cuando quieras.",
     "Los indicadores disponibles dependen del proveedor, tus permisos y tu plan. Puedes retirar cada conexión cuando quieras."
+  ],
+  [
+    "Este espacio aún no tiene una fuente de notificaciones empresariales conectada. Los avisos de tus dispositivos son personales.",
+    "Los avisos empresariales aún no están disponibles. Consulta los avisos de tus dispositivos en Personal."
+  ],
+  [
+    "Según la información disponible. Los servicios no conectados no generan alertas por sí solos.",
+    "Según las conexiones que pudimos consultar. Las fuentes sin conexión no generan avisos por sí solas."
+  ],
+  [
+    "Datos reales y agregados de la API central, para operadores de empresa.",
+    "Indicadores del equipo disponibles según los permisos de tu organización."
+  ],
+  [
+    "Quantum Coach RRHH",
+    "Quantum Coach RR. HH."
+  ],
+  [
+    "Qué está disponible, y qué sigue pendiente.",
+    "Conoce qué servicios están disponibles y cuáles requieren configuración."
+  ],
+  [
+    "Herramientas de documentación, bienestar corporativo, coach e informes.",
+    "Herramientas para consultar documentación y datos autorizados, según el tipo de acceso."
+  ],
+  [
+    "Aún no están conectados a datos reales y responden DATA_SOURCE_UNAVAILABLE. Los datos reales se consultan con tu sesión GoToGym (bienestar, felicidad, adopción, pausas activas y tu contexto).",
+    "Las herramientas OAuth de contexto y métricas simuladas aún no ofrecen datos reales. Consulta la documentación para conocer las opciones de acceso autorizadas."
+  ],
+  [
+    "Gestiona y monitorea todas las fuentes de datos conectadas",
+    "Consulta y administra tus conexiones"
+  ],
+  [
+    "Última Sincronización",
+    "Última sincronización"
+  ],
+  [
+    "Ritmo cardiaco",
+    "Ritmo cardíaco"
+  ],
+  [
+    "No se pudieron cargar las aplicaciones.",
+    "No pudimos consultar tus aplicaciones. Reintenta la consulta."
+  ],
+  [
+    "No se pudo guardar la aplicación. Revisa nombre y scopes.",
+    "No pudimos guardar la aplicación. Revisa el nombre, la dirección de retorno y los permisos."
+  ],
+  [
+    "No se pudo confirmar la desactivación. Actualiza antes de reintentar.",
+    "No pudimos confirmar la desactivación. Actualiza antes de intentarlo de nuevo."
+  ],
+  [
+    "No se pudo confirmar la nueva credencial.",
+    "No pudimos confirmar la nueva clave. Actualiza antes de reintentar."
+  ],
+  [
+    "No pudimos consultar tus permisos. Intenta nuevamente.",
+    "No pudimos consultar tus permisos. Reintenta la consulta."
+  ],
+  [
+    "No se pudo cargar bienestar corporativo.",
+    "No pudimos consultar el bienestar de tu equipo. Inténtalo de nuevo."
+  ],
+  [
+    "No se pudo generar el informe en este momento.",
+    "No pudimos generar el informe. Inténtalo de nuevo."
+  ],
+  [
+    "Tu rol no tiene acceso a informes de esta organización.",
+    "Tu cuenta no tiene permiso para generar informes de esta organización."
+  ],
+  [
+    "La aplicación no pudo ser autorizada. Revisa que la solicitud sea válida.",
+    "No pudimos autorizar la aplicación. Vuelve a abrir la solicitud original."
+  ],
+  [
+    "Respuesta de autorización inválida.",
+    "No pudimos verificar la respuesta de autorización. Vuelve a abrir la solicitud."
   ]
 ]
