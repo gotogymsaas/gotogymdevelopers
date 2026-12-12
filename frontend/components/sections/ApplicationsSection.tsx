@@ -45,12 +45,12 @@ const ApplicationRow: React.FC<ApplicationRowProps> = ({
         <p>{application.description || 'Sin descripción'}</p>
       </div>
       <div className="gtg-application-client">
-        <span>Client ID</span>
+        <span>Identificador (Client ID)</span>
         <code>{application.clientId}</code>
       </div>
       <div className="gtg-application-client">
         <span>Redirect URI</span>
-        <code>{application.redirectUris[0] ?? 'Sin callback'}</code>
+        <code>{application.redirectUris[0] ?? 'Sin dirección de retorno'}</code>
       </div>
     </div>
 
@@ -67,7 +67,7 @@ const ApplicationRow: React.FC<ApplicationRowProps> = ({
           Editar
         </button>
         <button className="gtg-btn gtg-btn-secondary" onClick={() => onRegenerateSecret(application.id)}>
-          Regenerar Secret
+          Generar nueva clave
         </button>
         <button
           className="gtg-btn gtg-btn-danger"
@@ -106,10 +106,10 @@ export const ApplicationsSection: React.FC = () => {
     <section className="gtg-applications-section">
       <div className="gtg-section-header gtg-applications-header">
         <div>
-          <p className="gtg-section-kicker">Empresa y Administración</p>
+          <p className="gtg-section-kicker">Integraciones empresariales</p>
           <h2 className="gtg-section-title">Mis integraciones</h2>
           <p className="gtg-section-desc">
-            Administra clientes técnicos registrados en el espacio autorizado. Una aplicación habilitada no implica una conexión probada ni una suscripción pagada.
+            Administra las aplicaciones registradas de tu espacio. Habilitada no significa conectada ni pagada.
           </p>
         </div>
         <div className="gtg-integrations-summary">
@@ -147,12 +147,12 @@ export const ApplicationsSection: React.FC = () => {
               value={form.description}
               maxLength={240}
               onChange={event => setForm(current => ({ ...current, description: event.target.value }))}
-              placeholder="Uso interno, integración de partner o panel corporativo"
+              placeholder="¿Para qué utilizarás esta aplicación?"
             />
           </label>
 
           <label className="gtg-field">
-            <span>Redirect URI OAuth</span>
+            <span>Dirección de retorno (Redirect URI OAuth)</span>
             <input
               value={form.redirectUris[0] ?? ''}
               onChange={event => setForm(current => ({ ...current, redirectUris: [event.target.value] }))}
@@ -161,7 +161,7 @@ export const ApplicationsSection: React.FC = () => {
           </label>
 
           <div className="gtg-scope-picker">
-            <span>Scopes autorizados</span>
+            <span>Permisos de la aplicación</span>
             {APPLICATION_SCOPE_OPTIONS.map(scope => (
               <label key={scope} className="gtg-scope-option">
                 <input
@@ -176,7 +176,7 @@ export const ApplicationsSection: React.FC = () => {
 
           {latestSecret && (
             <div className="gtg-secret-box">
-              <span>Client Secret nuevo</span>
+              <span>Nueva clave privada (Client Secret)</span>
               <code>{latestSecret}</code>
             </div>
           )}
@@ -193,8 +193,8 @@ export const ApplicationsSection: React.FC = () => {
         </div>}
 
         <div className="gtg-applications-list">
-          {loading && <p className="gtg-cell-muted">Cargando aplicaciones...</p>}
-          {!loading&&!error&&!applications.length&&<p>No hay clientes técnicos registrados. Las autorizaciones personales de asistentes MCP se consultan en Personal.</p>}
+          {loading && <p className="gtg-cell-muted">Consultando aplicaciones…</p>}
+          {!loading&&!error&&!applications.length&&<p>Aún no hay aplicaciones registradas. Puedes registrar una integración técnica. Tus permisos personales de asistentes MCP están en Personal.</p>}
           {!loading&&!error && applications.map(application => (
             <ApplicationRow
               key={application.id}

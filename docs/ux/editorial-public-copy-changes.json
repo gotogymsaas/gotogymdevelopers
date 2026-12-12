@@ -310,5 +310,537 @@
   [
     "lang=\"es\"",
     "lang=\"es-CO\""
+  ],
+  [
+    "Administra tu organización",
+    "Tu organización"
+  ],
+  [
+    "Acompaña el crecimiento de tu equipo.",
+    "Organiza tus colaboradores y acompaña su incorporación al programa de bienestar."
+  ],
+  [
+    "Contacto empresarial autorizado.",
+    "Puedes preparar invitaciones para tu equipo."
+  ],
+  [
+    "Contacto empresarial no autorizado. Puedes guardar el equipo, pero no generar invitaciones.",
+    "Puedes guardar colaboradores. Para invitarlos, autoriza primero el contacto empresarial."
+  ],
+  [
+    "Edita los datos laborales de esta organización. El correo de inicio de sesión pertenece a la cuenta personal y no se modifica aquí.",
+    "Actualiza los datos laborales. El correo de inicio de sesión pertenece a la cuenta personal y no cambia aquí."
+  ],
+  [
+    "Datos laborales de esta organización. Guardar no activa cuentas ni envía invitaciones.",
+    "Guarda los datos laborales de tu equipo. No se activarán cuentas ni se enviarán invitaciones."
+  ],
+  [
+    "El rol determina los permisos empresariales.",
+    "Elige qué tareas podrá realizar esta persona en la organización."
+  ],
+  [
+    "No hay colaboradores en esta consulta.",
+    "No encontramos colaboradores con estos filtros. Prueba otra búsqueda o cambia el filtro."
+  ],
+  [
+    "El bienestar se consulta por separado en la pestaña Bienestar. Esta sección no muestra datos individuales de salud.",
+    "Consulta los indicadores del equipo en Bienestar. Aquí solo administras datos laborales."
+  ],
+  [
+    "Cambio guardado en GoToGym.",
+    "Cambios guardados."
+  ],
+  [
+    "Correo aceptado por servicio",
+    "Envío aceptado"
+  ],
+  [
+    "Comprende cómo participa tu equipo y qué acciones pueden ayudarle a construir su bienestar.",
+    "Conoce los avances de tu equipo y encuentra oportunidades para fortalecer su bienestar."
+  ],
+  [
+    "Los indicadores no están disponibles en este momento. No se mostrarán ceros ni estimaciones de respaldo como resultados reales.",
+    "No recibimos los indicadores. Actualiza para volver a consultarlos. Un dato no disponible no significa cero."
+  ],
+  [
+    "Información agregada · sin fichas individuales",
+    "Datos del equipo · sin información individual"
+  ],
+  [
+    "Índice operacional estimado",
+    "Índice estimado del programa"
+  ],
+  [
+    "Muestra insuficiente o protegida.",
+    "Aún no hay suficientes registros para mostrar este indicador."
+  ],
+  [
+    "Estimación del programa; no mide felicidad directamente.",
+    "Estimación basada en el programa. No mide la felicidad directamente."
+  ],
+  [
+    "Qué podemos mejorar",
+    "Dónde podemos avanzar"
+  ],
+  [
+    "Acciones sugeridas por las reglas del programa. No son diagnósticos ni tareas ejecutadas.",
+    "Ideas basadas en los indicadores del programa. Tú decides cuáles aplicar; no son diagnósticos."
+  ],
+  [
+    "No hay recomendaciones disponibles.",
+    "Aún no hay recomendaciones para mostrar."
+  ],
+  [
+    "Membresías en seguimiento de pausas",
+    "Colaboradores en seguimiento de pausas"
+  ],
+  [
+    "Así se siente el equipo",
+    "Cómo describe su bienestar el equipo"
+  ],
+  [
+    "El detalle está protegido por tamaño de muestra. Se requiere una cohorte mínima para mostrar resultados agregados.",
+    "Protegemos la privacidad del equipo. Mostraremos este detalle cuando haya suficientes respuestas."
+  ],
+  [
+    "No hay aspectos con muestra suficiente para mostrar.",
+    "Aún no hay suficientes respuestas por aspecto."
+  ],
+  [
+    "Completitud del registro",
+    "Registros con información completa"
+  ],
+  [
+    "Duración dentro del rango configurado",
+    "Pausas dentro de la duración prevista"
+  ],
+  [
+    "Experiencias utilizadas (eventos)",
+    "Registros de experiencias"
+  ],
+  [
+    "Consultando la fuente autorizada…",
+    "Consultando la información disponible…"
+  ],
+  [
+    "Participación, hábitos y evidencia complementaria del programa SG-SST.",
+    "Conoce cómo participa tu equipo en las pausas activas y reúne evidencia complementaria para el SG-SST."
+  ],
+  [
+    "Consulta la fuente de facturación central. No se contratan servicios nuevos desde esta vista.",
+    "Conoce cuánto corresponde al uso de GoToGym de tu equipo. Aquí solo consultas la facturación existente."
+  ],
+  [
+    "Calidad de evidencia",
+    "Calidad de los registros"
+  ],
+  [
+    "Completitud semanal:",
+    "Registros completos en 7 días:"
+  ],
+  [
+    "Duración mensual dentro del rango del programa:",
+    "Duración prevista en el mes:"
+  ],
+  [
+    "Se ocultan grupos pequeños; mínimo",
+    "Para proteger la privacidad se requieren al menos"
+  ],
+  [
+    ". Sin actividad suficiente no se interpreta un porcentaje. No certifica cumplimiento normativo.",
+    " personas por grupo. Los porcentajes requieren actividad suficiente. Este reporte no certifica cumplimiento normativo."
+  ],
+  [
+    "No hay días con muestra suficiente para mostrar.",
+    "Aún no hay suficientes registros por día para mostrar el calendario."
+  ],
+  [
+    "Rutinas de eventos recientes",
+    "Rutinas realizadas recientemente"
+  ],
+  [
+    "No hay rutinas con muestra suficiente.",
+    "Aún no hay suficientes registros por rutina."
+  ],
+  [
+    "Cálculo central por uso del periodo.",
+    "Cálculo según el uso del periodo."
+  ],
+  [
+    "Abrir administración empresarial",
+    "Administrar facturación en GoToGym"
+  ],
+  [
+    "Contratación de MCP y API: catálogo comercial aún no configurado.",
+    "La contratación adicional de MCP y API aún no está disponible."
+  ],
+  [
+    "Adopción tecnológica",
+    "Conexiones de tu equipo"
+  ],
+  [
+    "Solo colaboradores activos que autorizaron compartir estadísticas agregadas. Una conexión no equivale a un reloj físico.",
+    "Consulta las estadísticas de colaboradores activos que decidieron compartirlas. Una conexión puede ser una aplicación de salud, no necesariamente un reloj."
+  ],
+  [
+    "No se pueden conectar ni desconectar dispositivos desde una empresa.",
+    "Cada persona administra sus dispositivos desde su propio espacio."
+  ],
+  [
+    "Extiende GoToGym a tus asistentes y sistemas. Registro, autorización, contratación y prueba de funcionamiento son estados distintos.",
+    "Conoce las herramientas que puedes integrar con GoToGym. Revisa su autorización, disponibilidad comercial y estado de funcionamiento por separado."
+  ],
+  [
+    "Consulta el Quantum Coach desde clientes compatibles. Cada autorización se concede en la cuenta personal. Las capacidades corporativas requieren autorización empresarial adicional.",
+    "Lleva Quantum Coach a asistentes compatibles mediante MCP. Cada persona autoriza su acceso; las consultas corporativas requieren permisos empresariales adicionales."
+  ],
+  [
+    "Registra un cliente técnico, configura permisos y consulta su documentación. No equivale a una API contratada o certificada.",
+    "Registra una aplicación para integrar tus sistemas y configura sus permisos. El registro no confirma una contratación ni una prueba de funcionamiento."
+  ],
+  [
+    "Precios, derechos de uso y activación comercial pendientes de configuración. No se realizará ningún cobro.",
+    "La contratación de servicios adicionales aún no está disponible. No se realizará ningún cobro."
+  ],
+  [
+    "Clientes técnicos del espacio autorizado en Developers. Los consentimientos personales se administran individualmente.",
+    "Revisa las aplicaciones registradas en tu espacio autorizado y sus permisos. Cada persona controla sus autorizaciones personales."
+  ],
+  [
+    "Clientes habilitados",
+    "Aplicaciones habilitadas"
+  ],
+  [
+    "Clientes deshabilitados",
+    "Aplicaciones deshabilitadas"
+  ],
+  [
+    "No hay clientes registrados en este espacio.",
+    "Aún no hay aplicaciones registradas en este espacio."
+  ],
+  [
+    "¿Deshabilitar esta aplicación y retirar el acceso de sus tokens?",
+    "¿Deshabilitar esta aplicación y retirar el acceso de sus credenciales?"
+  ],
+  [
+    "La organización consulta información agregada según rol y finalidad. Los registros personales y los tokens de dispositivos no se exponen. El registro de una aplicación no autoriza por sí mismo el acceso a datos.",
+    "Los permisos y el rol determinan qué información agregada puede consultar la organización. Registrar una aplicación no concede acceso a datos personales."
+  ],
+  [
+    "Administra clientes técnicos registrados en el espacio autorizado. Una aplicación habilitada no implica una conexión probada ni una suscripción pagada.",
+    "Administra las aplicaciones registradas de tu espacio. Habilitada no significa conectada ni pagada."
+  ],
+  [
+    "Empresa y Administración",
+    "Integraciones empresariales"
+  ],
+  [
+    "Client ID",
+    "Identificador (Client ID)"
+  ],
+  [
+    "Redirect URI OAuth",
+    "Dirección de retorno (Redirect URI OAuth)"
+  ],
+  [
+    "Sin callback",
+    "Sin dirección de retorno"
+  ],
+  [
+    "Scopes autorizados",
+    "Permisos de la aplicación"
+  ],
+  [
+    "Client Secret nuevo",
+    "Nueva clave privada (Client Secret)"
+  ],
+  [
+    "Regenerar Secret",
+    "Generar nueva clave"
+  ],
+  [
+    "Uso interno, integración de partner o panel corporativo",
+    "¿Para qué utilizarás esta aplicación?"
+  ],
+  [
+    "Cargando aplicaciones...",
+    "Consultando aplicaciones…"
+  ],
+  [
+    "No hay clientes técnicos registrados. Las autorizaciones personales de asistentes MCP se consultan en Personal.",
+    "Aún no hay aplicaciones registradas. Puedes registrar una integración técnica. Tus permisos personales de asistentes MCP están en Personal."
+  ],
+  [
+    "Decide qué aplicaciones pueden consultar tu información y retira su acceso cuando lo necesites.",
+    "Tú decides qué aplicaciones pueden consultar tu información. Revisa o retira sus permisos cuando quieras."
+  ],
+  [
+    "Cuando una aplicación solicite acceso a tu información a través de Developers, podrás revisar aquí sus permisos y el historial de tus decisiones.",
+    "Cuando una aplicación solicite acceso, aquí podrás revisar sus permisos y tus decisiones."
+  ],
+  [
+    "Esta lista no incluye necesariamente los permisos administrados por otros servicios, como los de tus dispositivos.",
+    "Los permisos de tus dispositivos pueden gestionarse por separado."
+  ],
+  [
+    "Retirarás la autorización en Developers. La aplicación podría conservar información que ya recibió.",
+    "La aplicación perderá esta autorización. Puede conservar información que ya recibió."
+  ],
+  [
+    "No se recibió el detalle de los permisos.",
+    "No pudimos consultar el detalle de los permisos."
+  ],
+  [
+    "Actividad fisica / pasos",
+    "Actividad física y pasos"
+  ],
+  [
+    "Nivel de exigencia fisica percibida.",
+    "Nivel de esfuerzo físico percibido."
+  ],
+  [
+    "Sensación de recuperación fisica.",
+    "Sensación de recuperación física."
+  ],
+  [
+    "Estado de animo sostenido",
+    "Estado de ánimo sostenido"
+  ],
+  [
+    "Estabilidad del animo en el tiempo.",
+    "Estabilidad del ánimo en el tiempo."
+  ],
+  [
+    "Estas radiante hoy",
+    "Tu registro refleja bienestar alto"
+  ],
+  [
+    "Vas con buena energía",
+    "Tu registro refleja bienestar favorable"
+  ],
+  [
+    "Hay espacio para recargar",
+    "Puedes explorar espacios de recuperación"
+  ],
+  [
+    "Tu bienestar necesita atención",
+    "Exploremos qué puede ayudarte"
+  ],
+  [
+    "Sin memoria de pausas activas registrada.",
+    "Aún no hay registros de pausas activas."
+  ],
+  [
+    "Memoria de pausas activas disponible.",
+    "Consulta tus registros de pausas activas."
+  ],
+  [
+    "No tienes permisos para ver APP GOTO GYM.",
+    "Tu cuenta no tiene acceso a esta información."
+  ],
+  [
+    "Aun no hay insignias registradas.",
+    "Aún no hay insignias registradas."
+  ],
+  [
+    "Comprende cómo estás, reconoce tus avances y descubre qué puedes hacer para seguir construyendo tu bienestar.",
+    "Reconoce tus avances y descubre qué puedes hacer hoy por tu bienestar."
+  ],
+  [
+    "No pudimos consultar tu información. Intenta actualizarla nuevamente.",
+    "No pudimos consultar tu información. Actualiza para volver a intentarlo."
+  ],
+  [
+    "Aún no tenemos información suficiente para mostrar tu progreso. Cada registro en GoToGym nos ayuda a comprender mejor tu bienestar.",
+    "Aún no hay suficientes registros para mostrar tu progreso. Puedes empezar con una evaluación de bienestar en GoToGym."
+  ],
+  [
+    "Aspectos mejor valorados en tus respuestas.",
+    "Los aspectos que mejor valoraste en tus respuestas."
+  ],
+  [
+    "Nivel de actividad fisica (Pasos)",
+    "Actividad física (pasos)"
+  ],
+  [
+    "Variabilidad cardiaca (Sensación de recuperación)",
+    "Variabilidad cardíaca (sensación de recuperación)"
+  ],
+  [
+    "No hay scores disponibles en el endpoint.",
+    "Aún no hay indicadores disponibles."
+  ],
+  [
+    "Cargando información de APP GOTO GYM...",
+    "Consultando tu bienestar…"
+  ],
+  [
+    "No tienes permisos para ver APP GOTO GYM.",
+    "Tu cuenta no tiene acceso a esta información."
+  ],
+  [
+    "Comprende tu actividad, descanso y bienestar con los datos que comparten tus dispositivos.",
+    "Conoce tu actividad y descanso a partir de la información que autorizas compartir."
+  ],
+  [
+    "La sincronización está restringida.",
+    "La sincronización requiere acceso habilitado."
+  ],
+  [
+    "La fuente está conectada, pero esta consulta no devolvió indicadores disponibles.",
+    "Tu conexión está registrada, pero todavía no recibimos indicadores para mostrar."
+  ],
+  [
+    "Intenta nuevamente. No mostraremos indicadores que no hayamos recibido.",
+    "Vuelve a intentarlo. Solo mostramos los indicadores que recibimos."
+  ],
+  [
+    "Mi conocimiento",
+    "Mi memoria"
+  ],
+  [
+    "Lo que has compartido y aprendido con Quantum Coach, bajo tu control.",
+    "Conoce lo que has compartido con Quantum Coach y decide qué preferencias quieres conservar."
+  ],
+  [
+    "Lo que me has contado",
+    "Lo que has compartido"
+  ],
+  [
+    "Lo que hemos aprendido",
+    "Tus aprendizajes registrados"
+  ],
+  [
+    "La constancia de interpretación está disponible, pero no se recibió el resumen.",
+    "Hay una interpretación registrada, pero no recibimos su resumen."
+  ],
+  [
+    "Tenemos un resultado registrado, pero no una constancia de interpretación asociada en esta consulta.",
+    "Hay un resultado guardado. No pudimos verificar una interpretación del Coach."
+  ],
+  [
+    "Este registro no confirma que el Coach lo haya utilizado en una conversación reciente.",
+    "Que un resultado esté guardado no significa que el Coach lo haya usado en una conversación reciente."
+  ],
+  [
+    "Historial personal guardado en GoToGym. No equivale a recuerdos utilizados por el Coach.",
+    "Tus conversaciones guardadas en GoToGym. No indican qué recuerdos utilizó el Coach."
+  ],
+  [
+    "La memoria de trabajo, los recuerdos episódicos y las interpretaciones de video tienen mecanismos propios. Esta pantalla todavía no puede enumerarlos ni verificar su uso en una respuesta concreta.",
+    "Existen otras fuentes, como recuerdos de conversaciones e interpretaciones de video. Aquí aún no podemos mostrar su detalle ni confirmar si se usaron en una respuesta."
+  ],
+  [
+    "Información protegida consumida desde el backend con JWT.",
+    "Consulta la información de bienestar disponible para tu cuenta."
+  ],
+  [
+    "Acceso prohibido. Verifica tu sesión o token de autorización.",
+    "Tu cuenta no tiene permiso para consultar esta información. Revisa tu acceso."
+  ],
+  [
+    "Cargando datos de bienestar...",
+    "Consultando tu bienestar…"
+  ],
+  [
+    "No se encontraron datos de bienestar.",
+    "Aún no hay información de bienestar disponible."
+  ],
+  [
+    "Bienestar inteligente, listo para operar.",
+    "Tu bienestar, un paso a la vez."
+  ],
+  [
+    "El dashboard conserva tus flujos actuales y presenta la información con más foco.",
+    "Consulta tus herramientas y encuentra la información que necesitas."
+  ],
+  [
+    "Contexto operativo con identidad GoToGym",
+    "Tu espacio GoToGym"
+  ],
+  [
+    "Datos utiles, lectura simple",
+    "Información útil, lectura clara"
+  ],
+  [
+    "Fuentes con estado connected",
+    "Conexiones registradas como activas"
+  ],
+  [
+    "Excluye fuentes desconectadas",
+    "No incluye conexiones retiradas"
+  ],
+  [
+    "Timestamp de la última actividad",
+    "Fecha de la última actividad"
+  ],
+  [
+    "Resumen de estadísticas clave de la plataforma",
+    "Consulta el estado de tus conexiones"
+  ],
+  [
+    "Ejecuta operaciones y gestiona conexiones manualmente",
+    "Gestiona las operaciones de tus conexiones"
+  ],
+  [
+    "Operaciones de Sincronización",
+    "Sincronización de datos"
+  ],
+  [
+    "Selecciona una fuente de datos y ejecuta operaciones sobre ella.",
+    "Elige una fuente para consultar o sincronizar sus datos."
+  ],
+  [
+    "▷ Run Sync",
+    "Sincronizar ahora"
+  ],
+  [
+    "Visualiza respuestas del sistema y datos sincronizados",
+    "Consulta las respuestas de tus sincronizaciones"
+  ],
+  [
+    "BodyGraph — Response Viewer",
+    "Resultados de BodyGraph"
+  ],
+  [
+    "Ejecuta una sincronización en Acciones para ver datos",
+    "Sincroniza una fuente desde Acciones para consultar sus resultados"
+  ],
+  [
+    "API Endpoints",
+    "Rutas de la API"
+  ],
+  [
+    "Último Payload",
+    "Última respuesta técnica"
+  ],
+  [
+    "Sin datos aún",
+    "Aún no hay datos"
+  ],
+  [
+    "Aún no hay una fuente de avisos empresariales conectada.",
+    "Los avisos empresariales aún no están disponibles."
+  ],
+  [
+    "No hay incidencias en la información disponible.",
+    "No encontramos conexiones que requieran atención."
+  ],
+  [
+    "Elige qué fuentes comparten información con GoToGym. Consulta tus indicadores en Mis dispositivos.",
+    "Decide qué aplicaciones comparten información con GoToGym. Consulta tus indicadores en Mis dispositivos."
+  ],
+  [
+    "La conexión está registrada, pero este proveedor no está habilitado para nuevas operaciones.",
+    "La conexión sigue registrada. El proveedor no admite nuevas operaciones en este momento."
+  ],
+  [
+    "Todavía no se puede conectar.",
+    "Esta conexión aún no está disponible."
+  ],
+  [
+    "Conectar una fuente no garantiza que todos los indicadores estén disponibles. La sincronización depende de los permisos, el proveedor y tu plan. Puedes retirar cada conexión cuando quieras.",
+    "Los indicadores disponibles dependen del proveedor, tus permisos y tu plan. Puedes retirar cada conexión cuando quieras."
   ]
 ]

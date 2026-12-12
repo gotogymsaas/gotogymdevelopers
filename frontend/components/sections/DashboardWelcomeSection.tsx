@@ -7,7 +7,7 @@ export const DashboardWelcomeSection: React.FC = () => {
       <div className="gtg-dashboard-home-hero">
         <div className="gtg-dashboard-home-copy">
           <span className="gtg-dashboard-home-kicker">GoToGym Developers</span>
-          <h1>Bienestar inteligente, listo para operar.</h1>
+          <h1>Tu bienestar, un paso a la vez.</h1>
           <p>
             Un espacio para revisar contexto, datos de bienestar e integraciones con el mismo
             criterio visual de GoToGym: claro, humano y enfocado en acción.
@@ -19,7 +19,7 @@ export const DashboardWelcomeSection: React.FC = () => {
           <div className="gtg-dashboard-home-signal-line" />
           <div className="gtg-dashboard-home-signal-copy">
             <strong>Claridad, constancia y bienestar sostenible.</strong>
-            <span>El dashboard conserva tus flujos actuales y presenta la información con más foco.</span>
+            <span>Consulta tus herramientas y encuentra la información que necesitas.</span>
           </div>
         </aside>
       </div>
@@ -27,7 +27,7 @@ export const DashboardWelcomeSection: React.FC = () => {
       <div className="gtg-dashboard-home-grid">
         <article className="gtg-dashboard-home-panel gtg-dashboard-home-focus">
           <span className="gtg-dashboard-home-label">Vista general</span>
-          <h2>Contexto operativo con identidad GoToGym</h2>
+          <h2>Tu espacio GoToGym</h2>
           <p>
             Los modulos actuales siguen disponibles debajo de esta bienvenida, con una superficie
             más cercana al Home público y preparada para crecer.
@@ -36,7 +36,7 @@ export const DashboardWelcomeSection: React.FC = () => {
 
         <article className="gtg-dashboard-home-panel gtg-dashboard-home-mission">
           <span className="gtg-dashboard-home-label">Prioridad</span>
-          <h2>Datos utiles, lectura simple</h2>
+          <h2>Información útil, lectura clara</h2>
           <p>
             Integraciones, smartwatch y App GoToGym mantienen su comportamiento; solo cambia la
             presentación del dashboard inicial.

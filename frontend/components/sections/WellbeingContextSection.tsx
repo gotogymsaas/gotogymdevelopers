@@ -31,13 +31,13 @@ export const WellbeingContextSection: React.FC<WellbeingContextSectionProps> = (
   return (
     <DataStatePanel
       title="Contexto de Bienestar"
-      description="Información protegida consumida desde el backend con JWT."
+      description="Consulta la información de bienestar disponible para tu cuenta."
       loading={loading}
       forbidden={forbidden}
       error={error}
-      loadingMessage="Cargando datos de bienestar..."
-      forbiddenMessage="Acceso prohibido. Verifica tu sesión o token de autorización."
-      emptyMessage="No se encontraron datos de bienestar."
+      loadingMessage="Consultando tu bienestar…"
+      forbiddenMessage="Tu cuenta no tiene permiso para consultar esta información. Revisa tu acceso."
+      emptyMessage="Aún no hay información de bienestar disponible."
     >
       {wellbeing ? (
         <>

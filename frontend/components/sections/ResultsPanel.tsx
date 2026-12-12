@@ -50,7 +50,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
           </span>
           Panel de Resultados
         </h2>
-        <p className="gtg-section-desc">Visualiza respuestas del sistema y datos sincronizados</p>
+        <p className="gtg-section-desc">Consulta las respuestas de tus sincronizaciones</p>
       </div>
 
       <div className="gtg-results-layout">
@@ -62,7 +62,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
               <span className="gtg-terminal-dot yellow" />
               <span className="gtg-terminal-dot green" />
             </div>
-            <span className="gtg-terminal-title">BodyGraph — Response Viewer</span>
+            <span className="gtg-terminal-title">Resultados de BodyGraph</span>
             <span className={`gtg-terminal-status ${uiState === 'success' ? 'ok' : uiState === 'loading' ? 'idle' : uiState === 'error' ? 'err' : 'idle'}`}>
               {uiState === 'success' ? '● Live' : uiState === 'loading' ? '◌ Syncing' : uiState === 'error' ? '✕ Error' : '○ Idle'}
             </span>
@@ -73,7 +73,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
                 <span className="gtg-terminal-prompt">
                   $ awaiting sync...<span className="gtg-terminal-cursor" />
                 </span>
-                <span className="gtg-terminal-hint">Ejecuta una sincronización en Acciones para ver datos</span>
+                <span className="gtg-terminal-hint">Sincroniza una fuente desde Acciones para consultar sus resultados</span>
               </div>
             )}
             {uiState === 'loading' && (
@@ -97,7 +97,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
         {/* Side panel */}
         <div className="gtg-results-side">
           <div className="gtg-panel-card">
-            <div className="gtg-panel-card-title">API Endpoints</div>
+            <div className="gtg-panel-card-title">Rutas de la API</div>
             {endpoints.map(ep => (
               <div className="gtg-endpoint-row" key={ep.path}>
                 <span className={`gtg-http-method ${ep.method.toLowerCase()}`}>{ep.method}</span>
@@ -105,14 +105,14 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({ uiState, bodyGraph, 
               </div>
             ))}
 
-            <div className="gtg-panel-card-title" style={{ marginTop: 20 }}>Último Payload</div>
+            <div className="gtg-panel-card-title" style={{ marginTop: 20 }}>Última respuesta técnica</div>
             {bodyGraph ? (
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '8px 0' }}>
                 <div>Fuente: <strong>{bodyGraph.source}</strong></div>
                 <div>Timestamp: <strong>{new Date(bodyGraph.timestamp).toLocaleString('es-MX')}</strong></div>
               </div>
             ) : (
-              <p className="gtg-endpoint-empty">Sin datos aún</p>
+              <p className="gtg-endpoint-empty">Aún no hay datos</p>
             )}
           </div>
         </div>
