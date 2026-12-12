@@ -1,4 +1,7 @@
 import React from 'react';
+jest.mock('../services/api',()=>({api:{get:jest.fn(),post:jest.fn()}}));
+jest.mock('../services/applicationsService',()=>({listApplicationAccess:jest.fn(),disableApplication:jest.fn()}));
+jest.mock('../services/consentsService',()=>({listConsents:jest.fn()}));
 import { MemoryRouter } from 'react-router-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { AppHeader } from '../../components/layout/AppHeader';
