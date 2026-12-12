@@ -1,3 +1,6 @@
+import React from 'react';
+import {render,screen,fireEvent,waitFor} from '@testing-library/react';
+import {BusinessMembersSection} from '../../components/sections/BusinessMembersSection';
 import {parseTeamCsv,draftErrors,blankDraft,teamStatus,roleLabel,normalizeTeamPhone,validTeamPhone,templateCsv,safeCsvCell,teamEditPayload,teamAction,previewTeamInvitation,previewTeamFile,sendTeamInvite} from '../services/teamDirectoryService';
 import {api} from '../services/api';
 jest.mock('../services/api',()=>({api:{get:jest.fn(),post:jest.fn()}}));
@@ -39,4 +42,37 @@ it('rejects a successful receipt that silently ignores an edited invitation emai
  await expect(teamAction(1,payload)).rejects.toThrow('El servidor no confirmó');
  (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,row:{id:'e:1',revision:3,email:'new@example.test'}}});
  await expect(teamAction(1,payload)).resolves.toMatchObject({success:true});
+});
+
+const uiRow={id:'m:1',membership_id:1,name:'Ana QA',email:'identity@example.test',contact_email:'',phone:'',job_title:'Ventas',department:'',role:'business_viewer',status:'pending_activation',revision:0,updated_at:'2026-12-11',can_manage:true,invitation_status:''};
+const uiDirectory=(row:typeof uiRow)=>({data:{success:true,organization_id:1,organization_name:'QA',role:'business_owner',allowed_roles:['business_viewer'],contact_authorized:true,counts:{total:1,active:0,saved:0,pending:1,inactive:0},rows:[row],page:1,page_size:25,total:1}});
+it('allows editing the linked member contact and retains the draft on a server conflict',async()=>{
+ (api.get as jest.Mock).mockResolvedValue(uiDirectory(uiRow));
+ (api.post as jest.Mock).mockRejectedValueOnce({response:{status:409,data:{error:'El registro cambió.'}}});
+ render(<BusinessMembersSection/>);
+ fireEvent.click(await screen.findByRole('button',{name:'Editar Ana QA'}));
+ expect((screen.getByLabelText(/Correo de inicio de sesión/) as HTMLInputElement).readOnly).toBe(true);
+ const contact=screen.getByLabelText(/Correo laboral \/ de contacto/) as HTMLInputElement;
+ fireEvent.change(contact,{target:{value:'work@example.test'}});
+ fireEvent.click(screen.getByRole('button',{name:'Guardar cambios'}));
+ await screen.findByText('El registro cambió.');
+ expect(contact.value).toBe('work@example.test');
+ expect(screen.getByRole('button',{name:'Guardar cambios'})).toBeTruthy();
+ const sent=(api.post as jest.Mock).mock.calls.slice(-1)[0][1];
+ expect(sent).toMatchObject({id:'m:1',contact_email:'work@example.test'});
+ expect(sent).not.toHaveProperty('email');
+});
+it('lets an unlinked collaborator correct the invitation email and confirms persistence',async()=>{
+ const row={...uiRow,id:'e:1',membership_id:null,status:'saved',email:'old@example.test'} as unknown as typeof uiRow;
+ (api.get as jest.Mock).mockResolvedValue(uiDirectory(row));
+ (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,row:{...row,email:'new@example.test',revision:1}}});
+ render(<BusinessMembersSection/>);
+ fireEvent.click(await screen.findByRole('button',{name:'Editar Ana QA'}));
+ const email=screen.getByLabelText(/Correo de invitación/) as HTMLInputElement;
+ expect(email.readOnly).toBe(false);
+ fireEvent.change(email,{target:{value:'new@example.test'}});
+ fireEvent.click(screen.getByRole('button',{name:'Guardar cambios'}));
+ await screen.findByText('Cambio guardado en GoToGym.');
+ await waitFor(()=>expect(screen.queryByRole('button',{name:'Guardar cambios'})).toBeNull());
+ expect((api.post as jest.Mock).mock.calls.slice(-1)[0][1]).toMatchObject({id:'e:1',email:'new@example.test'});
 });
