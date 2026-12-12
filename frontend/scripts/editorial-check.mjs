@@ -18,3 +18,14 @@ const guard={
 };
 for(const [p,terms] of Object.entries(guard)){const text=read(p);for(const term of terms)if(text.includes(term))throw Error(p+': texto heredado '+term);}
 console.log('Editorial: '+routes.length+' rutas cubiertas; '+Object.keys(guard).length+' superficies con guardas de regresión.');
+
+// Protect the actual brand direction without rewriting security or technical literals.
+const brandChecks={
+ 'pages/Home.tsx':['cuidar de ti no siempre es sencillo'],
+ 'components/coach/CoachPanel.tsx':['Cada equipo tiene su propio ritmo','Hay días con más energía y otros con menos'],
+ 'components/sections/PersonalMemorySection.tsx':['Tu historia es tuya'],
+ 'components/sections/BusinessWellbeingSection.tsx':['Cuidar de un equipo empieza por comprenderlo'],
+ 'components/sections/DashboardWelcomeSection.tsx':['Pequeños pasos, a tu ritmo.'],
+};
+for(const [p,terms] of Object.entries(brandChecks)){const text=read(p);for(const term of terms)if(!text.includes(term))throw Error(p+': revisar coherencia de marca '+term);}
+console.log('Tono de marca Cuidador–Mago: '+Object.keys(brandChecks).length+' guardas narrativas.');

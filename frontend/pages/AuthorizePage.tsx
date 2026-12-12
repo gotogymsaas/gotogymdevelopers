@@ -59,7 +59,7 @@ const AuthorizePage: React.FC = () => {
       {!outcome && !error && <p role="status">Verificando la solicitud…</p>}
       {outcome && (
         <>
-          <p>Esta aplicación externa solicita los siguientes permisos. Tú decides si quieres concederlos:</p>
+          <p>Antes de conectar una aplicación, conoce qué información solicita. Tú decides si quieres conceder estos permisos:</p>
           <ul>{outcome.scopes.map(scope => <li key={scope}>{SCOPE_LABELS[scope] ?? scope}</li>)}</ul>
           <p style={{ color: '#b8b8b8' }}>Puedes retirar el acceso desde Personal → Mis conexiones → Permisos. Retirarlo no elimina los datos que la aplicación ya recibió.</p>
           <div style={{ display: 'flex', gap: '10px' }}>

@@ -97,7 +97,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
       navigate('/dashboard', { replace: true });
     } catch (e) {
       setProvisionOffer(null);
-      setErrorMessage(e instanceof Error ? e.message : 'No se pudo crear tu cuenta.');
+      setErrorMessage(e instanceof Error ? e.message : 'No pudimos crear tu cuenta. Revisa los datos antes de intentarlo de nuevo.');
     } finally {
       setCreatingAccount(false);
     }
@@ -109,7 +109,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
     setErrorMessage('');
 
     if (!email.trim() || !password.trim()) {
-      setErrorMessage('Debes ingresar email y password.');
+      setErrorMessage('Escribe tu correo y contraseña para entrar.');
       return;
     }
 
@@ -179,7 +179,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             maxWidth: '500px',
           }}
         >
-          Continúa a tu espacio personal o al de tu organización con la misma cuenta GoToGym.
+          Hoy puedes dar un nuevo paso en tu bienestar. Entra a tu espacio personal o al de tu organización con la misma cuenta GoToGym.
         </p>
         <p style={{ margin: '0 0 34px', color: '#929292', textAlign: 'center', fontSize: '0.94rem' }}>
           Tu cuenta, tus decisiones.
@@ -202,7 +202,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
             {identityStarting ? 'Conectando…' : 'Continuar con GoToGym'}
           </button>
           <p id="identity-status" role="status" style={{ color: '#c7c7c7', textAlign: 'center', fontSize: '0.83rem', margin: '12px 0 24px' }}>
-            {identityEnabled === null ? 'Comprobando las opciones de acceso…' : identityEnabled ? 'Una cuenta para todo el ecosistema GoToGym.' : 'Puedes intentar continuar con GoToGym o usar tu correo y contraseña.'}
+            {identityEnabled === null ? 'Comprobando las opciones de acceso…' : identityEnabled ? 'Tu cuenta te acompaña en el ecosistema GoToGym.' : 'Puedes intentar continuar con GoToGym o usar tu correo y contraseña.'}
           </p>
           <button
             type="button"

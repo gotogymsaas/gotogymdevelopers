@@ -53,3 +53,6 @@ DEV-06, DEV-07, DEV-09 (10 dic. 2026).
 - https://www.nngroup.com/articles/ux-writing-faqs/
 - https://www.gov.uk/service-manual/design/writing-for-user-interfaces
 - https://design-system.service.gov.uk/components/error-message/
+
+## Evolución de marca
+Aplicar también [BRAND_VOICE.md](BRAND_VOICE.md): Cuidador principal, Mago secundario, contexto humano → descubrimiento → acción voluntaria. Las reglas de seguridad y veracidad de este documento prevalecen.

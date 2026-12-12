@@ -452,7 +452,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
         <div>
           <span className="gtg-personal-eyebrow">Mi progreso</span>
           <h1 id="personal-progress-title">{usable && firstName ? `Hola, ${firstName}.` : 'Mi bienestar'}</h1>
-          <p>Reconoce tus avances y descubre qué puedes hacer hoy por tu bienestar.</p>
+          <p>No todos los días se sienten igual. Tus registros te ayudan a reconocer patrones y elegir qué cuidar hoy.</p>
         </div>
         <div className="gtg-personal-statusline">
           {usable && consultedAt && <small>Información consultada: {consultedAt}</small>}
@@ -465,7 +465,7 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
       {!loading && !forbidden && error && <p className="gtg-app-gym-status is-error" role="alert">No pudimos consultar tu información. Actualiza para volver a intentarlo.</p>}
 
       {usable && <>
-        {!hasData && <p className="gtg-personal-empty" role="status">Aún no hay suficientes registros para mostrar tu progreso. Puedes empezar con una evaluación de bienestar en GoToGym.</p>}
+        {!hasData && <p className="gtg-personal-empty" role="status">Aún no hay suficientes registros para mostrar tu progreso. No necesitas tener todo resuelto para empezar: registra cómo te sientes en GoToGym.</p>}
         <section aria-labelledby="personal-summary-title">
           <h2 id="personal-summary-title" className="gtg-personal-section-title">¿Cómo estás?</h2>
           <div className="gtg-personal-metrics">
@@ -500,12 +500,12 @@ export const AppGoToGymSection: React.FC<AppGoToGymSectionProps> = ({
           <h2 id="personal-insights-title" className="gtg-personal-section-title">Conoce tu bienestar</h2>
           <div className="gtg-personal-insights">
             <article className="gtg-personal-card"><h3>Tus fortalezas</h3><p>Los aspectos que mejor valoraste en tus respuestas.</p>{scoreList(strengths, 'Aún no hay fortalezas registradas.')}</article>
-            <article className="gtg-personal-card"><h3>Oportunidades para crecer</h3><p>Aspectos que puedes explorar a tu ritmo. No son un diagnóstico.</p>{scoreList(priorities, 'Aún no hay información suficiente para identificar prioridades.')}</article>
+            <article className="gtg-personal-card"><h3>Oportunidades para crecer</h3><p>Son aspectos que puedes explorar a tu ritmo, sin compararte con otras personas. No son un diagnóstico.</p>{scoreList(priorities, 'Aún no hay información suficiente para identificar prioridades.')}</article>
           </div>
         </section>
 
         <aside className="gtg-personal-coach" aria-label="Acompañamiento de Quantum Coach">
-          <div><h2>Quantum Coach</h2><p>Conversemos sobre tu bienestar, tus hábitos y el siguiente paso que quieres dar.</p></div>
+          <div><h2>Quantum Coach</h2><p>Un dato puede abrir una pregunta. Conversemos sobre tus hábitos y lo que quieres cuidar a partir de tus registros.</p></div>
           {onOpenCoach ? <button type="button" className="gtg-personal-action is-primary" onClick={onOpenCoach}>Conversar con mi Coach</button> : <Link className="gtg-personal-action is-primary" to="/dashboard">Conversar con mi Coach</Link>}
         </aside>
 

@@ -18,6 +18,7 @@ describe('CoachPanel (experiencia de la tienda con RR. HH.)', () => {
   it('saluda por el nombre y ofrece cuatro accesos de empresa', () => {
     wrap(<CoachPanel variant="page" firstName="Ana" />);
     expect(screen.getByText('Estoy contigo, Ana.')).toBeInTheDocument();
+    expect(screen.getByText(/Cada equipo tiene su propio ritmo/)).toBeInTheDocument();
     expect(screen.getAllByRole('button').filter(b => b.className.includes('gtg-coach__chip'))).toHaveLength(4);
     expect(screen.getByText(/Soy una inteligencia artificial. Puedo equivocarme/)).toBeInTheDocument();
   });
@@ -122,6 +123,7 @@ describe('Quantum Coach personal y nombre de la empresa', () => {
   it('el coach personal tiene sus propias sugerencias y no ofrece el informe de empresa', () => {
     wrap(<CoachPanel variant="page" scope="personal" firstName="Santiago" />);
     expect(screen.getByRole('button', { name: '¿Cómo voy esta semana?' })).toBeInTheDocument();
+    expect(screen.getByText(/Hay días con más energía y otros con menos/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Reporte Bienestar empresarial' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Más herramientas' })).toBeNull();
     expect(screen.queryByText(/Empresa Sabia/)).toBeNull();

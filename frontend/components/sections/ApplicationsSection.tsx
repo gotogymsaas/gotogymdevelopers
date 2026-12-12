@@ -109,7 +109,7 @@ export const ApplicationsSection: React.FC = () => {
           <p className="gtg-section-kicker">Integraciones empresariales</p>
           <h2 className="gtg-section-title">Mis integraciones</h2>
           <p className="gtg-section-desc">
-            Administra las aplicaciones registradas de tu espacio. Habilitada no significa conectada ni pagada.
+            Lleva GoToGym a tus sistemas con aplicaciones registradas en tu espacio. Una aplicación habilitada no significa conectada ni pagada.
           </p>
         </div>
         <div className="gtg-integrations-summary">

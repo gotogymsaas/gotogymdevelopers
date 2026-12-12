@@ -51,7 +51,7 @@ export const ActionsSection: React.FC<ActionsSectionProps> = ({
             <span className="gtg-action-card-icon blue"><IcoZap /></span>
             <div>
               <div className="gtg-action-card-title">Sincronización de datos</div>
-              <div className="gtg-action-card-desc">Elige una fuente para consultar o sincronizar sus datos.</div>
+              <div className="gtg-action-card-desc">Elige una conexión para consultar o actualizar la información disponible.</div>
             </div>
           </div>
 

@@ -130,7 +130,7 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
   return <section className="gtg-memory gtg-knowledge" aria-labelledby="knowledge-title">
     <header className="gtg-knowledge-header">
       <h1 id="knowledge-title">Mi memoria</h1>
-      <p>Conoce lo que has compartido con Quantum Coach y decide qué preferencias quieres conservar.</p>
+      <p>Tu historia es tuya. Revisa lo que has compartido con Quantum Coach y elige qué preferencias quieres conservar.</p>
     </header>
     <nav className="gtg-knowledge-nav" aria-label="Secciones de mi memoria">
       {([['knowledge','Conocimiento'],['evidence','Evidencias'],['privacy','Privacidad']] as const).map(([id,label]) =>
@@ -174,12 +174,12 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
           })}
         </ul>
       </>}
-      <div className="gtg-knowledge-card gtg-knowledge-next"><div><h3>Tus aprendizajes registrados</h3><p>{usable ? experiences.length + ' tipos de experiencias con resultados disponibles.' : 'Consulta los resultados y fuentes de tu bienestar.'}</p></div><button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('evidence')}>Explorar evidencias</button></div>
+      <div className="gtg-knowledge-card gtg-knowledge-next"><div><h3>Tus aprendizajes registrados</h3><p>{usable ? experiences.length + ' tipos de experiencias con resultados disponibles.' : 'Vuelve a tus resultados y descubre qué preguntas quieres explorar con tu Coach.'}</p></div><button className="gtg-btn gtg-btn-secondary" onClick={() => changeView('evidence')}>Explorar evidencias</button></div>
       {onOpenCoach && <aside className="gtg-knowledge-card"><h3>Quantum Coach</h3><p>Conversemos sobre tus preferencias y el siguiente paso de tu bienestar.</p><button className="gtg-btn gtg-btn-primary" onClick={onOpenCoach}>Conversar con mi Coach</button></aside>}
     </>}
     {view === 'evidence' && <>
       <div className="gtg-knowledge-card">
-        <div className="gtg-knowledge-row gtg-knowledge-full"><div><h3>Mis experiencias y aprendizajes</h3><p>Consulta el último resultado disponible de cada experiencia.</p></div>{onRefreshContext && <button className="gtg-btn gtg-btn-secondary" disabled={contextLoading} onClick={() => { onRefreshContext(); void loadHistory(); void load(); }}>Actualizar evidencias</button>}</div>
+        <div className="gtg-knowledge-row gtg-knowledge-full"><div><h3>Mis experiencias y aprendizajes</h3><p>Cada experiencia puede aportar una perspectiva. Aquí encuentras su último resultado disponible.</p></div>{onRefreshContext && <button className="gtg-btn gtg-btn-secondary" disabled={contextLoading} onClick={() => { onRefreshContext(); void loadHistory(); void load(); }}>Actualizar evidencias</button>}</div>
         {usable && <div className="gtg-knowledge-overview"><div><strong>{experiences.length}</strong><span>Tipos de experiencias</span></div><div><strong>{interpretedCount}</strong><span>Con interpretación registrada</span></div><div><strong>{experiences.length - interpretedCount}</strong><span>Sin constancia de interpretación</span></div></div>}
         {usable && experiences.length > 0 && <div className="gtg-knowledge-filter"><label htmlFor="memory-category">Filtrar experiencias</label><select id="memory-category" value={category} onChange={event => { setCategory(event.target.value as Category | 'all'); setExpandedExperience(null); }}><option value="all">Todas</option>{categories.map(item => <option key={item} value={item}>{item}</option>)}{category !== 'all' && !categories.includes(category) && <option value={category}>{category}</option>}</select></div>}
         {contextLoading ? <p role="status">Consultando experiencias…</p> : !usable ? <p>Información de experiencias no disponible.</p> : !experiences.length ? <p>No encontramos resultados de experiencias en las fuentes consultadas.</p> : !visibleExperiences.length ? <p>No hay resultados en esta categoría.</p> : <ul className="gtg-knowledge-results">{visibleExperiences.map((row,index) => {
@@ -189,7 +189,7 @@ export const PersonalMemorySection: React.FC<Props> = ({ context, contextLoading
         })}</ul>}
       </div>
       <div className="gtg-knowledge-card"><h3>Nuestras conversaciones</h3><p>Tus conversaciones guardadas en GoToGym. No indican qué recuerdos utilizó el Coach.</p>
-        {historyLoading ? <p role="status">Consultando historial…</p> : historyError ? <RetryNotice message="No pudimos consultar el historial." onRetry={() => void loadHistory()} busy={historyLoading} /> : history && (history.length ? <details className="gtg-knowledge-evidence"><summary>{history.length} conversaciones disponibles</summary><ul className="gtg-knowledge-results">{history.slice(0,historyLimit).map(row => <li key={row.id}><strong>{row.title}</strong><small>Actualizada: {date(row.updatedAt)}</small></li>)}</ul>{history.length > historyLimit && <button className="gtg-btn gtg-btn-secondary" onClick={() => setHistoryLimit(n => n+6)}>Ver más conversaciones</button>}</details> : <p>No hay conversaciones en el historial consultado.</p>)}
+        {historyLoading ? <p role="status">Consultando historial…</p> : historyError ? <RetryNotice message="No pudimos consultar el historial." onRetry={() => void loadHistory()} busy={historyLoading} /> : history && (history.length ? <details className="gtg-knowledge-evidence"><summary>{history.length} conversaciones disponibles</summary><ul className="gtg-knowledge-results">{history.slice(0,historyLimit).map(row => <li key={row.id}><strong>{row.title}</strong><small>Actualizada: {date(row.updatedAt)}</small></li>)}</ul>{history.length > historyLimit && <button className="gtg-btn gtg-btn-secondary" onClick={() => setHistoryLimit(n => n+6)}>Ver más conversaciones</button>}</details> : <p>No encontramos conversaciones en el historial consultado. Puedes iniciar una cuando quieras.</p>)}
         <a href="https://app.gotogym.store/">Abrir GoToGym para consultar el historial</a>
       </div>
       <div className="gtg-knowledge-card"><h3>Mi evolución y fuentes</h3><p>Observaciones de bienestar y fuentes de información; no son diagnósticos ni conclusiones del Coach.</p>

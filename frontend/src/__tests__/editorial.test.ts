@@ -1,3 +1,4 @@
+import {sectionMetaFor} from '../../components/layout/experience';
 import {EDITORIAL,editorialPageTitle,PAGE_EDITORIAL} from '../content/editorial';
 describe('Sistema editorial GoToGym',()=>{
  it('conserva el propósito y distingue estados sin inventar datos',()=>{
@@ -10,4 +11,12 @@ describe('Sistema editorial GoToGym',()=>{
   expect(editorialPageTitle('/business-active-breaks/')).toBe('Pausas activas | GoToGym');
   expect(editorialPageTitle('/desconocida')).toBe('GoToGym');
  });
+});
+
+it('diferencia el beneficio personal del empresarial sin cambiar la navegación',()=>{
+ expect(sectionMetaFor('personal','dashboard').desc).toContain('cómo estás');
+ expect(sectionMetaFor('business','dashboard').desc).toContain('tu equipo');
+ expect(sectionMetaFor('business','business-wellbeing').desc).toContain('sin exponer datos individuales');
+ expect(sectionMetaFor('personal','consents').desc).toContain('Tú decides');
+ expect(sectionMetaFor('business','business-billing').title).toBe('Mi organización');
 });
