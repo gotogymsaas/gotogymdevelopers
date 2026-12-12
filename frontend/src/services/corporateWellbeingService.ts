@@ -29,7 +29,7 @@ interface ApiEnvelope<T> {
 }
 
 const DEFAULT_CORPORATE_API_BASE_URL = 'https://api.gotogym.store';
-const CORPORATE_WELLBEING_PATH = '/api/business/wellbeing/corporate/';
+const CORPORATE_WELLBEING_PATH = '/api/business/wellbeing/corporate/summary/';
 
 const corporateWellbeingUrl = (): string => {
   const baseUrl = (getApiBaseUrl() || DEFAULT_CORPORATE_API_BASE_URL).replace(/\/+$/, '');
@@ -54,5 +54,8 @@ export const getCorporateWellbeing = async (
     { params },
   );
 
-  return unwrapCorporateWellbeing(response.data);
+  const data=unwrapCorporateWellbeing(response.data);
+  if(!data||data.success!==true||data.contract!=='wellbeing_corporativo_business_summary_v1'||data.sharing_policy?.aggregate_only!==true||!data.workspace?.organization_id)throw new Error('No se pudo verificar el resumen agregado.');
+  if(params.org&&String(data.workspace.organization_id)!==String(params.org))throw new Error('La organización no coincide.');
+  return data;
 };

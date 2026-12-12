@@ -71,7 +71,9 @@ jobs:
 
             missing=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "$BASE/directory/__deployment_probe_missing__/" || true)
 
-            if [ "$ready" = true ] && [ "$missing" = 404 ]; then
+            summary=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -w '%{http_code}' "https://api.gotogym.store/api/business/wellbeing/corporate/summary/" || true)
+            echo "wellbeing summary: HTTP $summary"
+            if [ "$ready" = true ] && [ "$missing" = 404 ] && [ "$summary" = 401 ]; then
               echo "Central protected routes verified."
               exit 0
             fi
