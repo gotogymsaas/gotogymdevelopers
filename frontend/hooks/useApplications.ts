@@ -25,7 +25,7 @@ export const APPLICATION_SCOPE_OPTIONS: ApplicationScope[] = [
 export const emptyApplicationForm: ApplicationFormInput = {
   name: '',
   description: '',
-  redirectUris: ['https://client.example/callback'],
+  redirectUris: [''],
   authorizedScopes: ['profile.read'],
 };
 
@@ -127,16 +127,17 @@ export function useApplications() {
   };
 
   const disable = async (id: string) => {
-    const updated = await disableApplication(id);
-    setApplications(current => current.map(application => application.id === id ? updated : application));
+    setSaving(true);setError(null);
+    try{const updated = await disableApplication(id);
+    setApplications(current => current.map(application => application.id === id ? updated : application));}catch{setError('No se pudo confirmar la desactivación. Actualiza antes de reintentar.');}finally{setSaving(false);}
   };
 
   const regenerateSecret = async (id: string) => {
-    const updated = await regenerateClientSecret(id);
+    setSaving(true);setError(null);try{const updated = await regenerateClientSecret(id);
     const { clientSecret, ...publicApplication } = updated;
     setApplications(current => current.map(application => application.id === id ? publicApplication : application));
     setLatestSecret(clientSecret);
-    setEditingId(id);
+    setEditingId(id);}catch{setError('No se pudo confirmar la nueva credencial.');}finally{setSaving(false);}
   };
 
   return {

@@ -19,14 +19,16 @@ export const tabsForSection = (section: string, canSeeBusinessWellbeing: boolean
     // Developer applications (OAuth clients, credentials) are a business tool: people only manage their own connections and permissions.
     return experience === 'personal'
       ? { label: 'Mis conexiones', tabs: [{ to: '/integrations', label: 'Conexiones' }, { to: '/consents', label: 'Permisos' }] }
-      : { label: 'Integraciones y API', tabs: [{ to: '/integrations', label: 'Conexiones' }, { to: '/applications', label: 'Aplicaciones' }, { to: '/consents', label: 'Permisos' }] };
+      : { label: 'Integraciones y API', tabs: [{ to: '/integrations', label: 'Marketplace' }, { to: '/applications', label: 'Mis integraciones' }, { to: '/consents', label: 'Seguridad y accesos' }] };
   }
-  if (canSeeBusinessWellbeing && (section === 'business-members' || section === 'business-wellbeing')) {
+  if (canSeeBusinessWellbeing && (['business-members','business-wellbeing','business-active-breaks','business-billing'].includes(section))) {
     return {
       label: 'Mi organización',
       tabs: [
         { to: '/business-members', label: 'Equipo' },
         { to: '/business-wellbeing', label: 'Bienestar' },
+        { to: '/business-active-breaks', label: 'Pausas activas' },
+        { to: '/business-billing', label: 'Facturación' },
       ],
     };
   }

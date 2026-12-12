@@ -12,6 +12,7 @@ import {
   validateDeveloperScopes,
 } from '../types/developer-scopes';
 import { recordAuditEvent } from './audit.service';
+import { readStore } from '../storage/persistent-store';
 
 const applicationRepo = new ApplicationRepository();
 
@@ -141,14 +142,16 @@ const toPublicApplication = (application: DeveloperApplication): DeveloperApplic
 });
 
 const assertTenantAccess = (application: DeveloperApplication, actor: AuthUser) => {
-  if (actor.role === 'gotogym_admin') {
-    return;
-  }
-
   if (application.ownerOrganizationId !== actor.tenant.organizationId) {
     throw forbidden();
   }
 };
+
+export async function listApplicationAccess(actor:AuthUser) {
+  const apps=await applicationRepo.findByOrganization(actor.tenant.organizationId);
+  const consents=readStore().consents;
+  return apps.map(app=>{const rows=consents.filter(c=>c.clientId===app.clientId);return {id:app.id,name:app.name,status:app.status,authorizedScopes:app.authorizedScopes,authorized:rows.filter(c=>c.status==='authorized').length,pending:rows.filter(c=>c.status==='pending').length,revoked:rows.filter(c=>c.status==='revoked').length,rejected:rows.filter(c=>c.status==='rejected').length};});
+}
 
 export async function listApplications(actor: AuthUser): Promise<DeveloperApplicationPublic[]> {
   if (actor.role === 'gotogym_admin') {

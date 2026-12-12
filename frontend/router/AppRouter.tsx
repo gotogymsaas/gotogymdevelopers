@@ -83,11 +83,13 @@ const AppRouter: React.FC<AppRouterProps> = ({ isAuthenticated, onLogin, onLogou
       <Route
         path="/business-wellbeing"
         element={(
-          <ProtectedRoute allowedRoles={['gym', 'admin']}>
-            <BusinessWellbeingPage onLogout={onLogout} />
+          <ProtectedRoute allowedRoles={['user', 'gym', 'admin']}>
+            <BusinessMembersPage onLogout={onLogout} />
           </ProtectedRoute>
         )}
       />
+      <Route path="/business-active-breaks" element={<ProtectedRoute allowedRoles={['user','gym','admin']}><BusinessMembersPage onLogout={onLogout}/></ProtectedRoute>}/>
+      <Route path="/business-billing" element={<ProtectedRoute allowedRoles={['user','gym','admin']}><BusinessMembersPage onLogout={onLogout}/></ProtectedRoute>}/>
       <Route
         path="/business-members"
         element={(

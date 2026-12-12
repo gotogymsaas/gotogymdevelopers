@@ -95,14 +95,14 @@ describe('CoachDrawer', () => {
 describe('pestañas y utilidades', () => {
   it('Integraciones agrupa conexiones, aplicaciones y permisos', () => {
     const group = tabsForSection('consents', false)!;
-    expect(group.tabs.map(t => t.label)).toEqual(['Conexiones', 'Aplicaciones', 'Permisos']);
+    expect(group.tabs.map(t => t.label)).toEqual(['Marketplace', 'Mis integraciones', 'Seguridad y accesos']);
     render(<MemoryRouter initialEntries={['/consents']}><SectionTabs tabs={group.tabs} label={group.label} /></MemoryRouter>);
-    expect(screen.getByRole('link', { name: 'Permisos' })).toHaveClass('is-active');
+    expect(screen.getByRole('link', { name: 'Seguridad y accesos' })).toHaveClass('is-active');
   });
 
   it('Mi organización solo muestra Bienestar a gerentes y administradores', () => {
     expect(tabsForSection('business-members', false)).toBeNull();
-    expect(tabsForSection('business-members', true)!.tabs.map(t => t.label)).toEqual(['Equipo', 'Bienestar']);
+    expect(tabsForSection('business-members', true)!.tabs.map(t => t.label)).toEqual(['Equipo', 'Bienestar', 'Pausas activas', 'Facturación']);
   });
 
   it('firstNameOf usa el primer nombre y descarta correos', () => {

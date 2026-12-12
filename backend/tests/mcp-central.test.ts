@@ -44,7 +44,7 @@ describe('MCP con sesión GoToGym', () => {
   it('las vistas de felicidad, adopción y pausas activas proyectan solo su sección de la respuesta real', async () => {
     process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
     const full = {
-      contract: 'wellbeing_corporativo_business_v1', generated_at: '2026-12-06T10:00:00Z', requested_window_days: 30,
+      contract: 'wellbeing_corporativo_business_summary_v1', generated_at: '2026-12-06T10:00:00Z', requested_window_days: 30,
       workspace: { organization_name: 'Empresa Sabia' }, sharing_policy: { aggregate_only: true, minimum_cohort_size: 5 },
       global_wellbeing: { samples: 40 }, if_variable_aggregate: { dimensions: ['sueño'] },
       experience_intelligence: { total_events: 10 }, active_breaks_corporate: { coverage: { members_total: 12 } },
@@ -62,7 +62,7 @@ describe('MCP con sesión GoToGym', () => {
     expect(breaks.active_breaks_corporate).toEqual({ coverage: { members_total: 12 } });
     for (const result of [happiness, adoption, breaks]) expect(result.risk_map).toBeUndefined();
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, any];
-    expect(url).toMatch(/\/api\/business\/wellbeing\/corporate\/\?days=30$/);
+    expect(url).toMatch(/\/api\/business\/wellbeing\/corporate\/summary\/\?days=30$/);
     expect(init.headers.Authorization).toBe(`Bearer ${jwtLike}`);
   });
 
@@ -89,7 +89,7 @@ describe('MCP con sesión GoToGym', () => {
 });
 
 describe('MCP con token OAuth y puente a la sesión central', () => {
-  const oauthToken = { active: true, sub: 'central-oid-123', scope: 'profile.read wellbeing.read', client_id: 'gtg_dyn_x' };
+  const oauthToken = { active: true, sub: 'central-oid-123', scope: 'profile.read wellbeing.read organization.read', organization_id:'org-42', client_id: 'gtg_org_42' };
   const env = { ...process.env };
   beforeEach(() => {
     clearCentralAccessCache();
@@ -103,12 +103,14 @@ describe('MCP con token OAuth y puente a la sesión central', () => {
   });
   afterEach(() => { process.env = { ...env }; });
 
-  it('lista las herramientas de empresa para wellbeing.read cuando el puente está configurado', async () => {
+  it('lista herramientas de empresa con organización vinculada y autorización explícita', async () => {
     const res = await rpc({ id: 1, method: 'tools/list' }, 'opaque-oauth-token');
     const names = res.body.result.tools.map((t: { name: string }) => t.name);
-    expect(names).toEqual(expect.arrayContaining(['get_corporate_wellbeing', 'get_happiness_aggregate', 'get_adoption_metrics', 'get_active_breaks_report', 'query_quantum_coach_rrhh']));
+    expect(names).toEqual(expect.arrayContaining(['get_corporate_wellbeing', 'get_happiness_aggregate', 'get_adoption_metrics', 'get_active_breaks_report']));
     expect(names).not.toContain('generate_business_report');
   });
+
+  it('no expone herramientas de empresa con consentimiento personal',async()=>{introspect.mockResolvedValue({...oauthToken,scope:'profile.read wellbeing.read',organization_id:'personal-1'} as never);const names=(await rpc({id:1,method:'tools/list'},'opaque-oauth-token')).body.result.tools.map((t:{name:string})=>t.name);expect(names).not.toContain('get_corporate_wellbeing');expect(names).toContain('get_my_coach_context');});
 
   it('sin el puente configurado solo ofrece las herramientas OAuth', async () => {
     delete process.env.CENTRAL_SESSION_EXCHANGE_URL;
@@ -134,6 +136,7 @@ describe('MCP con token OAuth y puente a la sesión central', () => {
     expect(JSON.parse(exchangeInit.body).oid).toBe('oid-123');
     const [, dataInit] = fetchMock.mock.calls[1] as unknown as [string, any];
     expect(dataInit.headers.Authorization).toBe('Bearer central-access');
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain('org=42');
   });
 
   it('si la cuenta no está vinculada devuelve un error claro y no datos', async () => {
