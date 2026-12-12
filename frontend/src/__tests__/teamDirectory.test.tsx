@@ -1,7 +1,7 @@
 import React from 'react';
 import {render,screen,fireEvent,waitFor} from '@testing-library/react';
 import {BusinessMembersSection} from '../../components/sections/BusinessMembersSection';
-import {parseTeamCsv,draftErrors,blankDraft,teamStatus,roleLabel,normalizeTeamPhone,validTeamPhone,templateCsv,safeCsvCell,teamEditPayload,teamAction,previewTeamInvitation,previewTeamFile,sendTeamInvite} from '../services/teamDirectoryService';
+import {parseTeamCsv,draftErrors,blankDraft,teamStatus,roleLabel,normalizeTeamPhone,validTeamPhone,templateCsv,safeCsvCell,initialImportSelection,commitTeamImport,MAX_TEAM_IMPORT_ROWS,teamEditPayload,teamAction,previewTeamInvitation,previewTeamFile,sendTeamInvite} from '../services/teamDirectoryService';
 import {api} from '../services/api';
 jest.mock('../services/api',()=>({api:{get:jest.fn(),post:jest.fn()}}));
 it('parses quoted CSV and preserves contact fields',()=>{const rows=parseTeamCsv('name,email,job_title\n"Ana, María",ana@example.test,Ventas');expect(rows[0].name).toBe('Ana, María');expect(rows[0].role).toBe('business_viewer');expect(draftErrors(rows,['business_viewer'])).toEqual(['']);});
@@ -75,4 +75,20 @@ it('lets an unlinked collaborator correct the invitation email and confirms pers
  await screen.findByText('Cambio guardado en GoToGym.');
  await waitFor(()=>expect(screen.queryByRole('button',{name:'Guardar cambios'})).toBeNull());
  expect((api.post as jest.Mock).mock.calls.slice(-1)[0][1]).toMatchObject({id:'e:1',email:'new@example.test'});
+});
+
+it('supports 10000 selected rows without silently approving OCR candidates',()=>{
+ const member={...blankDraft(),name:'Ana',email:'ana@example.test'};
+ const rows=Array.from({length:MAX_TEAM_IMPORT_ROWS},(_,i)=>({line:i+1,status:'valid' as const,member,errors:[],warnings:[],...(i===0?{review_required:true}: {})}));
+ expect(initialImportSelection(rows)).toHaveLength(9999);
+ expect(initialImportSelection(rows)).not.toContain(1);
+});
+it('commits an approved 10000-contact batch as a multipart file and checks the receipt',async()=>{
+ const rows=Array.from({length:MAX_TEAM_IMPORT_ROWS},(_,i)=>({...blankDraft(),name:'Persona '+i,email:'mass'+i+'@example.test'}));
+ (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,created:rows.length,ids:rows.map((_,i)=>i+1)}});
+ await expect(commitTeamImport(1,rows)).resolves.toMatchObject({created:10000});
+ const [url,form]=(api.post as jest.Mock).mock.calls.slice(-1)[0];
+ expect(url).toBe('/api/business/team/directory/action/');expect(form.get('action')).toBe('import');expect(form.get('org')).toBe('1');expect(form.get('members_file').name).toBe('members.json');
+ (api.post as jest.Mock).mockResolvedValueOnce({data:{success:true,organization_id:1,created:1,ids:[1]}});
+ await expect(commitTeamImport(1,rows)).rejects.toThrow();
 });
