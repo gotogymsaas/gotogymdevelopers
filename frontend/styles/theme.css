@@ -315,3 +315,41 @@ body { color-scheme: dark; }
 .gtg-knowledge-stats dd { text-align: right; font-weight: 650; }
 .gtg-knowledge-card > details .gtg-knowledge-results li { padding: 10px 0; }
 @media(max-width: 720px) { .gtg-knowledge-preferences { grid-template-columns: minmax(0,1fr); } .gtg-knowledge-overview { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .gtg-knowledge-overview > div { padding: 8px; } .gtg-knowledge-result-toggle { align-items: flex-start; } }
+
+/* Personal and business consent center: state-driven layout, inline history and explicit review. */
+.gtg-permission-center { width:100%; max-width:1100px; margin:0 auto; gap:18px; color:var(--gtg-text); }
+.gtg-permission-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:18px 20px; border:1px solid var(--gtg-line); border-radius:12px; background:linear-gradient(120deg,#162723,#191b1c); }
+.gtg-permission-header>div { flex:1 1 290px; min-width:0; }
+.gtg-permission-header h2 { color:#eed28c; font-size:clamp(1.4rem,2vw,1.8rem); margin:0 0 7px; }
+.gtg-permission-center p { line-height:1.55; color:var(--gtg-text-2); margin:4px 0; }
+.gtg-permission-center .gtg-btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; white-space:normal; }
+.gtg-permission-empty { display:grid; justify-items:center; text-align:center; gap:14px; padding:clamp(24px,5vw,56px) 20px; border:1px solid var(--gtg-line); border-radius:12px; background:var(--gtg-surface); }
+.gtg-permission-empty svg { color:#82d3c6; }
+.gtg-permission-empty h3 { font-size:1.25rem; margin:0; }
+.gtg-permission-empty p,.gtg-permission-empty small { max-width:540px; }
+.gtg-permission-empty small { color:var(--gtg-text-2); line-height:1.5; }
+.gtg-permission-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.gtg-permission-summary button { display:grid; gap:5px; text-align:left; padding:14px; background:var(--gtg-surface); color:var(--gtg-text); border:1px solid var(--gtg-line); border-radius:10px; cursor:pointer; font:inherit; overflow-wrap:anywhere; }
+.gtg-permission-summary button[aria-pressed=true] { border-color:#79c5b8; background:#192c28; }
+.gtg-permission-summary strong { font-size:1.7rem; color:#eed28c; }
+.gtg-permission-summary span { font-size:.85rem; color:var(--gtg-text-2); }
+.gtg-permission-filter { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.gtg-permission-filter select { min-height:44px; padding:8px 12px; max-width:100%; }
+.gtg-permission-center .gtg-consent-card { border-radius:12px; overflow-wrap:anywhere; min-width:0; box-shadow:none; }
+.gtg-permission-center .gtg-consent-card h3 { color:var(--gtg-text); font-size:1.15rem; }
+.gtg-permission-center .gtg-consent-owner { text-transform:none; letter-spacing:0; font-size:.85rem; font-weight:400; }
+.gtg-permission-center .gtg-consent-status.authorized { background:#203d31; color:#a6e6c9; }
+.gtg-permission-center .gtg-consent-status.pending { background:#3b3020; color:#f3d995; }
+.gtg-permission-center h4 { font-size:.95rem; margin:0 0 6px; color:var(--gtg-text); }
+.gtg-permission-date { font-size:.85rem; }
+.gtg-permission-scopes { padding-left:20px; margin:8px 0; line-height:1.65; color:var(--gtg-text); }
+.gtg-permission-confirm,.gtg-permission-history { padding:14px; border:1px solid var(--gtg-line); border-radius:8px; background:var(--gtg-surface-2); display:grid; gap:10px; }
+.gtg-permission-timeline { display:grid; gap:10px; padding-left:22px; margin:0; }
+.gtg-permission-timeline li { padding:4px; }
+.gtg-permission-timeline small { display:block; color:var(--gtg-text-2); margin-top:4px; }
+.gtg-permission-help { background:var(--gtg-surface); border:1px solid var(--gtg-line); border-radius:10px; padding:0 16px; }
+.gtg-permission-help summary { cursor:pointer; padding:14px 0; min-height:44px; color:var(--gtg-text); }
+.gtg-permission-help[open] { padding-bottom:14px; }
+.gtg-permission-help a { display:inline-flex; min-height:44px; align-items:center; color:#8bded0; text-decoration:underline; }
+.gtg-permission-center :is(button,a,select,summary):focus-visible { outline:2px solid #79e1d0; outline-offset:3px; }
+@media(max-width:600px) { .gtg-permission-header { padding:16px; } .gtg-permission-summary { gap:6px; } .gtg-permission-summary button { padding:9px; } .gtg-permission-center .gtg-consent-actions { gap:8px; } }
