@@ -229,7 +229,7 @@ export const MCP_TOOLS: McpTool[] = [
     },
     run: async (context, args) => {
       const full = args.detail === 'full';
-      const answer = await centralGetJson(context.bearer, `/api/coach_context/?include_text=${full}`);
+      const answer = await centralGetJson(context.bearer, `/api/coach_context/?include_text=${full}&sync=0`);
       return full ? answer : summarizePersonalContext(answer as Record<string, unknown>);
     },
   },
