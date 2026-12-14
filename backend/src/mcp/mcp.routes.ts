@@ -3,7 +3,7 @@ import * as OAuthService from '../services/oauth.service';
 import * as identity from '../services/identity.service';
 import { centralAccessFor } from './central-session-cache';
 import { DYNAMIC_CLIENT_SCOPES } from '../services/dynamic-client.service';
-import { MCP_TOOLS, SUPPORTED_SCOPES, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
+import { MCP_TOOLS, SUPPORTED_SCOPES, WRITING_TOOLS, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
 
@@ -101,7 +101,7 @@ mcpRouter.post('/mcp', async (req, res) => {
           name, title, description, inputSchema,
           // The HR chat can persist a conversation and the report endpoint creates an artifact.
           annotations: {
-            readOnlyHint: name.startsWith('get_'),
+            readOnlyHint: !WRITING_TOOLS.has(name),
             destructiveHint: false,
             openWorldHint: false,
           },

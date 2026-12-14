@@ -26,7 +26,7 @@ export const INTEGRATION_DOCS: Record<IntegrationDocTopic, string> = {
     'Servidor MCP (Streamable HTTP, JSON-RPC 2.0) en POST /mcp. Requiere token OAuth en el encabezado Authorization.',
     'Descubrimiento de autorización: /.well-known/oauth-protected-resource.',
     'Con token OAuth (profile.read): get_integration_documentation y get_coach_capabilities. get_coach_context y get_aggregate_metrics existen pero aún no están conectadas a datos reales.',
-    'Con token OAuth que incluya wellbeing.read: además get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics, get_active_breaks_report, query_quantum_coach_rrhh y get_my_coach_context. Usan la sesión central de la persona que dio el consentimiento: solo operadores de una empresa reciben datos de su organización (agregados), el resto recibe un error de permiso.',
+    'Con token OAuth que incluya wellbeing.read: además get_corporate_wellbeing, get_happiness_aggregate, get_adoption_metrics, get_active_breaks_report, query_quantum_coach_rrhh y get_my_coach_context (resumen por defecto; detail="full" para el detalle completo). Usan la sesión central de la persona que dio el consentimiento: solo operadores de una empresa reciben datos de su organización (agregados), el resto recibe un error de permiso.',
     'Con sesión GoToGym (MCP_ACCEPT_CENTRAL_TOKENS=true): las mismas más generate_business_report.',
   ].join('\n'),
   data_status: [
