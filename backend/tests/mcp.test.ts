@@ -22,6 +22,31 @@ describe('MCP server', () => {
     expect((await rpc({ id: 1, method: 'ping' })).status).toBe(401);
   });
 
+  describe('verificación de dominio de OpenAI', () => {
+    afterEach(() => { delete process.env.OPENAI_APPS_CHALLENGE_TOKEN; });
+
+    it('no existe mientras no se configure el token', async () => {
+      delete process.env.OPENAI_APPS_CHALLENGE_TOKEN;
+      expect((await request(app).get('/.well-known/openai-apps-challenge')).status).toBe(404);
+    });
+
+    it('sirve solo el token como texto plano', async () => {
+      process.env.OPENAI_APPS_CHALLENGE_TOKEN = '  abcDEF123-_token.value~99  ';
+      const res = await request(app).get('/.well-known/openai-apps-challenge');
+      expect(res.status).toBe(200);
+      expect(res.headers['content-type']).toMatch(/^text\/plain/);
+      expect(res.text).toBe('abcDEF123-_token.value~99');
+      expect(res.headers['cache-control']).toBe('no-store');
+    });
+
+    it('rechaza valores con espacios, saltos de línea o demasiado cortos', async () => {
+      for (const bad of ['corto', 'con espacios dentro del token', 'linea1\nlinea2xxxx', 'x'.repeat(600)]) {
+        process.env.OPENAI_APPS_CHALLENGE_TOKEN = bad;
+        expect((await request(app).get('/.well-known/openai-apps-challenge')).status).toBe(404);
+      }
+    });
+  });
+
   it('publica metadatos de recurso protegido', async () => {
     const res = await request(app).get('/.well-known/oauth-protected-resource');
     expect(res.body.scopes_supported).toEqual(['profile.read', 'wellbeing.read']);

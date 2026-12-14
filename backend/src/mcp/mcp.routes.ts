@@ -35,6 +35,20 @@ const toolText = (payload: unknown, isError = false) => ({
 
 export const mcpRouter = Router();
 
+/**
+ * Verificación de dominio de OpenAI: el panel entrega un token que debe servirse como texto plano en
+ * /.well-known/openai-apps-challenge. Se lee de OPENAI_APPS_CHALLENGE_TOKEN; sin variable (o con un valor
+ * inválido) la ruta no existe, así que no cambia nada hasta que se configure.
+ */
+mcpRouter.get('/.well-known/openai-apps-challenge', (_req, res) => {
+  const token = (process.env.OPENAI_APPS_CHALLENGE_TOKEN ?? '').trim();
+  if (!/^[\x21-\x7e]{8,512}$/.test(token)) {
+    return res.status(404).json({ error: 'not_found' });
+  }
+  res.set('Cache-Control', 'no-store');
+  return res.type('text/plain').send(token);
+});
+
 mcpRouter.get('/.well-known/oauth-protected-resource', (req, res) => {
   const origin = baseUrl(req);
   res.json({
