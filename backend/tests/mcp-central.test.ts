@@ -61,7 +61,7 @@ describe('MCP con sesión GoToGym', () => {
 
     it('por defecto devuelve un resumen sin datos exactos, correo ni texto de documentos', async () => {
       const { content, url } = await callContext({});
-      expect(url).toMatch(/include_text=false$/);
+      expect(url).toMatch(/include_text=false&sync=0$/);
       const text = JSON.stringify(content);
       for (const secret of ['ana@example.com', 'Ana Pérez', 'GLUCOSA', 'examen.pdf', '61.5', 'organization_id', 'sabia', 'qaf_video_context', 'steps']) expect(text).not.toContain(secret);
       expect(content.profile).toMatchObject({ age_range: '30-34', weight_range: '60-64', height_range: '165-169', goal_type: 'resistencia' });
@@ -72,7 +72,7 @@ describe('MCP con sesión GoToGym', () => {
 
     it('con detail="full" conserva la respuesta completa y pide el texto de los documentos', async () => {
       const { content, url } = await callContext({ detail: 'full' });
-      expect(url).toMatch(/include_text=true$/);
+      expect(url).toMatch(/include_text=true&sync=0$/);
       expect(content.profile.email).toBe('ana@example.com');
       expect(content.documents.summary[0].extracted_text).toBe('GLUCOSA 98 mg/dl');
     });
