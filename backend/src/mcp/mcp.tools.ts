@@ -59,6 +59,9 @@ const SIMULATED = {
   notice: 'Datos de demostración. No representan información real de ninguna persona ni organización.',
 } as const;
 
+/** Tools that save something (a conversation, a report). Everything else only reads. Explicit list: a `get_` prefix must never decide this. */
+export const WRITING_TOOLS: ReadonlySet<string> = new Set(['query_quantum_coach_rrhh', 'generate_business_report']);
+
 export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_integration_documentation',
@@ -179,7 +182,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'query_quantum_coach_rrhh',
     title: 'Consultar al Quantum Coach RRHH',
-    description: 'Hace una consulta al Quantum Coach de Recursos Humanos (solo lectura, información agregada y autorizada).',
+    description: 'Hace una consulta al Quantum Coach de Recursos Humanos sobre información agregada y autorizada. Guarda la conversación en tu sesión del Coach para poder continuarla (no modifica datos de personas ni de la organización).',
     central: true,
     oauthBridge: true,
     inputSchema: {
@@ -199,7 +202,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'generate_business_report',
     title: 'Generar informe empresarial',
-    description: 'Genera un informe autorizado de tu organización y lo devuelve codificado en base64.',
+    description: 'Crea un informe PDF autorizado de tu organización (queda registrado como informe generado) y lo devuelve codificado en base64.',
     central: true,
     inputSchema: {
       type: 'object',
@@ -216,13 +219,56 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_my_coach_context',
     title: 'Mi contexto del Quantum Coach',
-    description: 'Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa.',
+    description: 'Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa. Por defecto devuelve un resumen (rangos de edad, peso y estatura, sin correo ni texto de documentos). Usa detail="full" solo si la persona pide ver el detalle completo, incluido el texto de sus documentos.',
     central: true,
     oauthBridge: true,
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    run: context => centralGetJson(context.bearer, '/api/coach_context/?include_text=true'),
+    inputSchema: {
+      type: 'object',
+      properties: { detail: { type: 'string', enum: ['summary', 'full'], description: 'summary (por defecto) o full.' } },
+      additionalProperties: false,
+    },
+    run: async (context, args) => {
+      const full = args.detail === 'full';
+      const answer = await centralGetJson(context.bearer, `/api/coach_context/?include_text=${full}`);
+      return full ? answer : summarizePersonalContext(answer as Record<string, unknown>);
+    },
   },
 ];
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+const pickKeys = (source: unknown, keys: string[]): Record<string, unknown> => {
+  const out: Record<string, unknown> = {};
+  if (isRecord(source)) for (const key of keys) if (key in source) out[key] = source[key];
+  return out;
+};
+
+/**
+ * Personal context for the model: what the Coach needs to talk with the person, without exact body measures,
+ * e-mail, document text or company ids. The full answer remains available with detail="full".
+ */
+export const summarizePersonalContext = (full: Record<string, unknown>): Record<string, unknown> => {
+  const documents = isRecord(full.documents) ? full.documents : {};
+  const business = isRecord(full.business) ? full.business : {};
+  const workspaces = Array.isArray(business.workspaces) ? business.workspaces : [];
+  const devices = isRecord(full.devices) ? full.devices : {};
+  const snapshot = isRecord(full.if_snapshot) ? full.if_snapshot : {};
+  return {
+    ...pickKeys(full, ['contract', 'generated_at']),
+    profile: pickKeys(full.profile, [
+      'plan', 'account_type', 'timezone', 'profession', 'favorite_exercise_time', 'favorite_sport', 'goal_type', 'activity_level',
+      'age_range', 'weight_range', 'height_range', 'happiness_index', 'scores', 'current_streak', 'badges',
+    ]),
+    documents: { types: documents.types ?? [], count: documents.count ?? 0 },
+    devices: { connected_providers: devices.connected_providers ?? [] },
+    if_snapshot: pickKeys(snapshot, ['week_id', 'scores', 'qualitative_interpretation']),
+    business: {
+      has_business_workspace: Boolean(business.has_business_workspace),
+      workspaces: workspaces.map(workspace => pickKeys(workspace, ['organization_name', 'role'])),
+    },
+    detail: 'summary',
+    notice: 'Resumen. Para el detalle completo (incluido el texto de tus documentos) pídelo de forma explícita con detail="full".',
+  };
+};
 
 /** Keeps the sharing policy and context of the central answer plus only the requested sections. */
 export const pickSections = (full: Record<string, unknown>, sections: string[]): Record<string, unknown> => {

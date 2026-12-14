@@ -41,6 +41,50 @@ describe('MCP con sesión GoToGym', () => {
     expect(init.headers.Authorization).toBe(`Bearer ${jwtLike}`);
   });
 
+  describe('get_my_coach_context', () => {
+    const personal = {
+      contract: 'quantum_coach.context.v1', generated_at: '2026-12-14T10:00:00Z',
+      profile: { username: 'ana', email: 'ana@example.com', full_name: 'Ana Pérez', sex: 'F', age: 34, weight: 61.5, height: 168, age_range: '30-34', weight_range: '60-64', height_range: '165-169', goal_type: 'resistencia', plan: 'premium', scores: { sleep: 7 }, daily_target_kcal_override: 2100 },
+      qaf_video_context: { name: 'Ana' },
+      documents: { summary: [{ doc_type: 'lab', file_name: 'examen.pdf', extracted_text: 'GLUCOSA 98 mg/dl' }], types: ['lab'], count: 1 },
+      devices: { connected_providers: ['fitbit'], devices: [{ provider: 'fitbit', status: 'connected' }], fitness: { fitbit: { steps: 9000 } } },
+      if_snapshot: { week_id: '2026-W50', scores: { sleep: 7 }, qualitative_interpretation: 'bien', answers: [{ value: 3 }] },
+      business: { has_business_workspace: true, workspaces: [{ organization_id: 12, organization_name: 'Empresa Sabia', organization_slug: 'sabia', role: 'member', module_access: { x: 1 } }] },
+    };
+    const callContext = async (args: object) => {
+      process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
+      const fetchMock = jest.fn(async () => ({ ok: true, json: async () => personal }) as any);
+      global.fetch = fetchMock as any;
+      const res = await rpc({ id: 8, method: 'tools/call', params: { name: 'get_my_coach_context', arguments: args } });
+      return { content: res.body.result.structuredContent, url: (fetchMock.mock.calls[0] as unknown as [string])[0] };
+    };
+
+    it('por defecto devuelve un resumen sin datos exactos, correo ni texto de documentos', async () => {
+      const { content, url } = await callContext({});
+      expect(url).toMatch(/include_text=false$/);
+      const text = JSON.stringify(content);
+      for (const secret of ['ana@example.com', 'Ana Pérez', 'GLUCOSA', 'examen.pdf', '61.5', 'organization_id', 'sabia', 'qaf_video_context', 'steps']) expect(text).not.toContain(secret);
+      expect(content.profile).toMatchObject({ age_range: '30-34', weight_range: '60-64', height_range: '165-169', goal_type: 'resistencia' });
+      expect(content.documents).toEqual({ types: ['lab'], count: 1 });
+      expect(content.business.workspaces).toEqual([{ organization_name: 'Empresa Sabia', role: 'member' }]);
+      expect(content.detail).toBe('summary');
+    });
+
+    it('con detail="full" conserva la respuesta completa y pide el texto de los documentos', async () => {
+      const { content, url } = await callContext({ detail: 'full' });
+      expect(url).toMatch(/include_text=true$/);
+      expect(content.profile.email).toBe('ana@example.com');
+      expect(content.documents.summary[0].extracted_text).toBe('GLUCOSA 98 mg/dl');
+    });
+
+    it('trata un detail desconocido como resumen, nunca como detalle completo', async () => {
+      process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
+      global.fetch = jest.fn(async () => ({ ok: true, json: async () => personal }) as any) as any;
+      const res = await rpc({ id: 9, method: 'tools/call', params: { name: 'get_my_coach_context', arguments: { detail: 'todo' } } });
+      expect(res.body.result.structuredContent.detail).toBe('summary');
+    });
+  });
+
   it('las vistas de felicidad, adopción y pausas activas proyectan solo su sección de la respuesta real', async () => {
     process.env.MCP_ACCEPT_CENTRAL_TOKENS = 'true';
     const full = {
