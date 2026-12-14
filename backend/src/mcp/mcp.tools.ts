@@ -59,6 +59,12 @@ const SIMULATED = {
   notice: 'Datos de demostración. No representan información real de ninguna persona ni organización.',
 } as const;
 
+/**
+ * Tools that only serve simulated data. They answer DATA_SOURCE_UNAVAILABLE in production, so they are not
+ * listed (nor callable) until real data is connected, unless simulated data is explicitly allowed (contract tests).
+ */
+export const SIMULATED_ONLY_TOOLS: ReadonlySet<string> = new Set(['get_coach_context', 'get_aggregate_metrics']);
+
 /** Tools that save something (a conversation, a report). Everything else only reads. Explicit list: a `get_` prefix must never decide this. */
 export const WRITING_TOOLS: ReadonlySet<string> = new Set(['query_quantum_coach_rrhh', 'generate_business_report']);
 

@@ -3,7 +3,7 @@ import * as OAuthService from '../services/oauth.service';
 import * as identity from '../services/identity.service';
 import { centralAccessFor } from './central-session-cache';
 import { DYNAMIC_CLIENT_SCOPES } from '../services/dynamic-client.service';
-import { MCP_TOOLS, SUPPORTED_SCOPES, WRITING_TOOLS, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
+import { MCP_TOOLS, SIMULATED_ONLY_TOOLS, SUPPORTED_SCOPES, WRITING_TOOLS, simulatedDataAllowed, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
 
@@ -69,7 +69,7 @@ mcpRouter.post('/mcp', async (req, res) => {
   const corporateTool=(tool:McpTool)=>tool.central && tool.name!=='get_my_coach_context';
   const boundOrg=token.active && typeof token.organization_id==='string'?/^org-(\d+)$/.exec(token.organization_id)?.[1]:undefined;
   const bridged = (tool: McpTool): boolean => Boolean(token.active && tool.oauthBridge && identity.centralEnabled() && scopesOf(token).includes('wellbeing.read') && (!corporateTool(tool)||(tool.name!=='query_quantum_coach_rrhh'&&boundOrg&&scopesOf(token).includes('organization.read'))));
-  const available = (tool: McpTool): boolean => token.active
+  const available = (tool: McpTool): boolean => (SIMULATED_ONLY_TOOLS.has(tool.name) && !simulatedDataAllowed()) ? false : token.active
     ? Boolean((tool.requiredScope && scopesOf(token).includes(tool.requiredScope)) || bridged(tool))
     : Boolean(tool.central || tool.requiredScope === 'profile.read');
 
