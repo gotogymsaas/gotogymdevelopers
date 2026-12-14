@@ -119,7 +119,9 @@ describe('flujo completo: registro, consentimiento, token y MCP', () => {
 
     const list = await request(app).post('/mcp').set('Authorization', `Bearer ${tokens.body.access_token}`).send({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
     const names = list.body.result.tools.map((tool: { name: string }) => tool.name);
-    expect(names).toEqual(expect.arrayContaining(['get_integration_documentation', 'get_coach_context']));
+    expect(names).toEqual(expect.arrayContaining(['get_integration_documentation', 'get_coach_capabilities']));
+    // Las herramientas que solo sirven datos simulados no se ofrecen a los clientes (ChatGPT, Codex, Claude).
+    expect(names).not.toContain('get_coach_context');
     expect(names).not.toContain('get_aggregate_metrics');
   });
 

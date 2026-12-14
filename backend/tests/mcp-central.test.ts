@@ -123,9 +123,14 @@ describe('MCP con sesión GoToGym', () => {
     introspect.mockResolvedValue({ active: true, scope: 'wellbeing.read analytics.read', sub: 'u', tenant_id: 't', organization_id: 'o', client_id: 'c' } as never);
     (process.env as Record<string, string>).NODE_ENV = 'production';
     try {
+      // Sin datos reales, estas herramientas no se listan ni se pueden llamar.
+      const list = await rpc({ id: 4, method: 'tools/list' }, 'oauth-token');
+      const names = list.body.result.tools.map((t: { name: string }) => t.name);
+      expect(names).not.toContain('get_aggregate_metrics');
+      expect(names).not.toContain('get_coach_context');
       const res = await rpc({ id: 5, method: 'tools/call', params: { name: 'get_aggregate_metrics', arguments: {} } }, 'oauth-token');
-      expect(res.body.result.isError).toBe(true);
-      expect(res.body.result.content[0].text).toContain('no está conectada');
+      expect(res.status).toBe(403);
+      expect(res.body.result).toBeUndefined();
     } finally {
       (process.env as Record<string, string>).NODE_ENV = previous as string;
     }
