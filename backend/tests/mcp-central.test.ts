@@ -76,6 +76,7 @@ describe('MCP con sesión GoToGym', () => {
       expect(content.profile.email).toBe('ana@example.com');
       expect(JSON.stringify(content)).not.toContain('GLUCOSA 98 mg/dl');
       expect(content.documents.summary[0].extracted_text).toBeUndefined();
+      expect(JSON.stringify(content)).not.toMatch(/"(plan|organization_plan)"/);
     });
 
     it('trata un detail desconocido como resumen, nunca como detalle completo', async () => {

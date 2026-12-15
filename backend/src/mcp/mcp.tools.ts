@@ -259,20 +259,25 @@ const pickKeys = (source: unknown, keys: string[]): Record<string, unknown> => {
   return out;
 };
 
-/** Defense in depth: even if the central answer carried document text, it never reaches the assistant. */
+/** Keys that describe commercial plans: the assistant never receives them (no subscription plans in tool responses). */
+const PLAN_KEYS = new Set(['plan', 'organization_plan', 'subscription', 'subscription_plan', 'plan_type']);
+
+/**
+ * Defense in depth for detail="full": even if the central answer carried document text, it never reaches the assistant,
+ * and neither do plan fields (personal or organization).
+ */
 export const withoutDocumentText = (full: Record<string, unknown>): Record<string, unknown> => {
-  const documents = isRecord(full.documents) ? full.documents : null;
-  if (!documents) return full;
-  const clean = (entry: unknown): unknown => {
-    if (!isRecord(entry)) return entry;
-    const { extracted_text: _extracted, text: _text, content: _content, ...rest } = entry;
-    return rest;
+  const strip = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(strip);
+    if (!isRecord(value)) return value;
+    const out: Record<string, unknown> = {};
+    for (const [key, inner] of Object.entries(value)) {
+      if (PLAN_KEYS.has(key) || key === 'extracted_text') continue;
+      out[key] = strip(inner);
+    }
+    return out;
   };
-  const cleaned: Record<string, unknown> = { ...documents };
-  for (const key of Object.keys(cleaned)) {
-    if (Array.isArray(cleaned[key])) cleaned[key] = (cleaned[key] as unknown[]).map(clean);
-  }
-  return { ...full, documents: cleaned };
+  return strip(full) as Record<string, unknown>;
 };
 
 /**
