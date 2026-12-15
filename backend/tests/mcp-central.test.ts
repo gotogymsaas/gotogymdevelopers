@@ -70,11 +70,12 @@ describe('MCP con sesión GoToGym', () => {
       expect(content.detail).toBe('summary');
     });
 
-    it('con detail="full" conserva la respuesta completa y pide el texto de los documentos', async () => {
+    it('con detail="full" devuelve valores exactos pero nunca el texto de los documentos', async () => {
       const { content, url } = await callContext({ detail: 'full' });
-      expect(url).toMatch(/include_text=true&sync=0$/);
+      expect(url).toMatch(/include_text=false&sync=0$/);
       expect(content.profile.email).toBe('ana@example.com');
-      expect(content.documents.summary[0].extracted_text).toBe('GLUCOSA 98 mg/dl');
+      expect(JSON.stringify(content)).not.toContain('GLUCOSA 98 mg/dl');
+      expect(content.documents.summary[0].extracted_text).toBeUndefined();
     });
 
     it('trata un detail desconocido como resumen, nunca como detalle completo', async () => {
