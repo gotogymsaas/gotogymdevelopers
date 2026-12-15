@@ -61,6 +61,19 @@ describe('MCP server', () => {
     expect(list.body.result.tools.map((t: { name: string }) => t.name).sort()).toEqual(['get_coach_capabilities', 'get_integration_documentation']);
   });
 
+  it('las capacidades no anuncian indicadores de empresa sin organization.read', async () => {
+    active('profile.read wellbeing.read');
+    const personal = await rpc({ id: 20, method: 'tools/call', params: { name: 'get_coach_capabilities', arguments: {} } });
+    const textoPersonal = JSON.stringify(personal.body.result);
+    expect(textoPersonal).not.toContain('aggregate_metrics');
+    expect(textoPersonal).not.toContain('corporate_wellbeing_summary');
+    expect(textoPersonal).toContain('quantum_coach.context.v1');
+
+    active('profile.read organization.read');
+    const empresa = await rpc({ id: 21, method: 'tools/call', params: { name: 'get_coach_capabilities', arguments: {} } });
+    expect(JSON.stringify(empresa.body.result)).toContain('corporate_wellbeing_summary');
+  });
+
   it('ejecuta herramientas permitidas y marca datos simulados', async () => {
     active('profile.read wellbeing.read analytics.read');
     const docs = await rpc({ id: 3, method: 'tools/call', params: { name: 'get_integration_documentation', arguments: { topic: 'mcp' } } });
