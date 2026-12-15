@@ -50,6 +50,16 @@ export const COACH_CAPABILITIES = {
   security: { consentRequired: true, aggregateOnlyMetrics: true, multiTenantEnforced: true },
 };
 
+/** Lo que se anuncia depende de lo que el token puede usar: sin organization.read no se mencionan indicadores de empresa. */
+export const capabilitiesFor = (scopes: readonly string[]) => {
+  if (scopes.includes('organization.read')) return COACH_CAPABILITIES;
+  return {
+    ...COACH_CAPABILITIES,
+    contracts: COACH_CAPABILITIES.contracts.filter((c) => c !== 'quantum_coach.aggregate_metrics.v1'),
+    supportedExperiences: COACH_CAPABILITIES.supportedExperiences.filter((e) => e !== 'corporate_wellbeing_summary'),
+  };
+};
+
 /**
  * The coach context and aggregate metrics still come from simulated generators.
  * Tools must say so: a company must never take decisions on invented data.
@@ -93,7 +103,7 @@ export const MCP_TOOLS: McpTool[] = [
     description: 'Lista los contratos y experiencias del Quantum Coach disponibles para integraciones autorizadas.',
     requiredScope: 'profile.read',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    run: () => COACH_CAPABILITIES,
+    run: (context) => capabilitiesFor(context.token ? scopesOf(context.token) : []),
   },
   {
     name: 'get_coach_context',
