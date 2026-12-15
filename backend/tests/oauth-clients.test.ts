@@ -43,6 +43,15 @@ describe('registro dinámico (RFC 7591) y metadatos', () => {
     expect(only.body.scope).toBe('profile.read');
   });
 
+  it('un host que se registra sin pedir scopes (ChatGPT) recibe los que el servidor anuncia, no solo profile.read', async () => {
+    const res = await request(app).post('/oauth/register').send(registration);
+    expect(res.status).toBe(201);
+    expect(res.body.scope).toBe('profile.read wellbeing.read');
+    // Un registro que pide explícitamente menos sigue recibiendo solo eso.
+    const explicit = await request(app).post('/oauth/register').send({ ...registration, scope: 'profile.read' });
+    expect(explicit.body.scope).toBe('profile.read');
+  });
+
   it('el recurso protegido solo anuncia los scopes que un cliente dinámico puede obtener', async () => {
     const res = await request(app).get('/.well-known/oauth-protected-resource');
     expect(res.body.scopes_supported).toEqual(expect.arrayContaining(['profile.read', 'wellbeing.read']));
