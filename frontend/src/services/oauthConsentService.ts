@@ -3,12 +3,12 @@ import { getNodeToken } from '../../auth/rbac';
 
 export const SCOPE_LABELS: Record<string, string> = {
   'profile.read': 'Ver tu perfil básico de GoToGym',
-  'wellbeing.read': 'Consultar tu información de bienestar autorizada y, si eres operador de una empresa, los indicadores agregados de tu organización',
+  'wellbeing.read': 'Consultar tu información de bienestar, que puede incluir datos relacionados con tu salud (por ejemplo, rangos de edad, peso y estatura, objetivo, nivel de actividad y puntajes de bienestar). Es información sensible: tu autorización es voluntaria y puedes retirarla cuando quieras.',
   'analytics.read': 'Consultar métricas agregadas',
   'metrics.read': 'Consultar tus métricas',
   'devices.read': 'Ver tus dispositivos conectados',
   'documents.read': 'Ver resúmenes de tus documentos',
-  'organization.read': 'Ver información de tu organización',
+  'organization.read': 'Si eres operador de una empresa, consultar indicadores agregados y anónimos de tu organización (nunca datos individuales de empleados).',
 };
 
 export type AuthorizeOutcome =

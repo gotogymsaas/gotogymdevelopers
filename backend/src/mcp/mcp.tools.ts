@@ -235,7 +235,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_my_coach_context',
     title: 'My Quantum Coach context',
-    description: 'Returns the connected user\'s own Quantum Coach context: age, weight and height ranges, wellbeing goal, activity level, wellbeing scores and happiness index. Call it whenever the user asks to see their own Quantum Coach context, profile, wellbeing or happiness index (for example "Show me my Quantum Coach context"). Summary by default; detail="full" only if the user explicitly asks for it. Does not require belonging to a company. Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa. Por defecto devuelve un resumen (rangos de edad, peso y estatura, sin correo ni texto de documentos). Usa detail="full" solo si la persona pide ver el detalle completo, incluido el texto de sus documentos.',
+    description: 'Returns the connected user\'s own Quantum Coach context: age, weight and height ranges, wellbeing goal, activity level, wellbeing scores and happiness index. Call it whenever the user asks to see their own Quantum Coach context, profile, wellbeing or happiness index (for example "Show me my Quantum Coach context"). Summary by default; detail="full" (exact values) only if the user explicitly asks for it. Document text is never returned. Does not require belonging to a company. Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa. Por defecto devuelve un resumen (rangos de edad, peso y estatura, sin correo ni texto de documentos). Usa detail="full" solo si la persona pide valores exactos; el texto de los documentos nunca se entrega.',
     central: true,
     oauthBridge: true,
     inputSchema: {
@@ -245,8 +245,9 @@ export const MCP_TOOLS: McpTool[] = [
     },
     run: async (context, args) => {
       const full = args.detail === 'full';
-      const answer = await centralGetJson(context.bearer, `/api/coach_context/?include_text=${full}&sync=0`);
-      return full ? answer : summarizePersonalContext(answer as Record<string, unknown>);
+      // The document text (nutrition and training plans, health content) is never requested: minimum data for the assistant.
+      const answer = await centralGetJson(context.bearer, '/api/coach_context/?include_text=false&sync=0');
+      return full ? withoutDocumentText(answer as Record<string, unknown>) : summarizePersonalContext(answer as Record<string, unknown>);
     },
   },
 ];
@@ -258,9 +259,25 @@ const pickKeys = (source: unknown, keys: string[]): Record<string, unknown> => {
   return out;
 };
 
+/** Defense in depth: even if the central answer carried document text, it never reaches the assistant. */
+export const withoutDocumentText = (full: Record<string, unknown>): Record<string, unknown> => {
+  const documents = isRecord(full.documents) ? full.documents : null;
+  if (!documents) return full;
+  const clean = (entry: unknown): unknown => {
+    if (!isRecord(entry)) return entry;
+    const { extracted_text: _extracted, text: _text, content: _content, ...rest } = entry;
+    return rest;
+  };
+  const cleaned: Record<string, unknown> = { ...documents };
+  for (const key of Object.keys(cleaned)) {
+    if (Array.isArray(cleaned[key])) cleaned[key] = (cleaned[key] as unknown[]).map(clean);
+  }
+  return { ...full, documents: cleaned };
+};
+
 /**
  * Personal context for the model: what the Coach needs to talk with the person, without exact body measures,
- * e-mail, document text or company ids. The full answer remains available with detail="full".
+ * e-mail, subscription plan, document text or company ids. Exact values remain available with detail="full" (still without document text).
  */
 export const summarizePersonalContext = (full: Record<string, unknown>): Record<string, unknown> => {
   const documents = isRecord(full.documents) ? full.documents : {};
@@ -271,7 +288,7 @@ export const summarizePersonalContext = (full: Record<string, unknown>): Record<
   return {
     ...pickKeys(full, ['contract', 'generated_at']),
     profile: pickKeys(full.profile, [
-      'plan', 'account_type', 'timezone', 'profession', 'favorite_exercise_time', 'favorite_sport', 'goal_type', 'activity_level',
+      'account_type', 'timezone', 'profession', 'favorite_exercise_time', 'favorite_sport', 'goal_type', 'activity_level',
       'age_range', 'weight_range', 'height_range', 'happiness_index', 'scores', 'current_streak', 'badges',
     ]),
     documents: { types: documents.types ?? [], count: documents.count ?? 0 },
@@ -282,7 +299,7 @@ export const summarizePersonalContext = (full: Record<string, unknown>): Record<
       workspaces: workspaces.map(workspace => pickKeys(workspace, ['organization_name', 'role'])),
     },
     detail: 'summary',
-    notice: 'Resumen. Para el detalle completo (incluido el texto de tus documentos) pídelo de forma explícita con detail="full".',
+    notice: 'Resumen. Para valores exactos y datos de identificación pídelos de forma explícita con detail="full". El texto de los documentos nunca se entrega.',
   };
 };
 
