@@ -3,6 +3,7 @@ import * as OAuthService from '../services/oauth.service';
 import * as identity from '../services/identity.service';
 import { centralAccessFor } from './central-session-cache';
 import { DYNAMIC_CLIENT_SCOPES } from '../services/dynamic-client.service';
+import type { DeveloperScope } from '../types/developer-scopes';
 import { MCP_TOOLS, SIMULATED_ONLY_TOOLS, SUPPORTED_SCOPES, WRITING_TOOLS, simulatedDataAllowed, centralTokensAccepted, scopesOf, type McpContext, type McpTool } from './mcp.tools';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
@@ -55,7 +56,8 @@ mcpRouter.get('/.well-known/oauth-protected-resource', (req, res) => {
     resource: `${origin}/mcp`,
     authorization_servers: [origin],
     // Only what a dynamically registered client (ChatGPT, Codex, Claude) can actually obtain.
-    scopes_supported: SUPPORTED_SCOPES.filter(scope => DYNAMIC_CLIENT_SCOPES.includes(scope)),
+    // organization.read gates the company tools (bridged through the person's own role), so it is announced too.
+    scopes_supported: Array.from(new Set<DeveloperScope>([...SUPPORTED_SCOPES, 'organization.read'])).filter(scope => DYNAMIC_CLIENT_SCOPES.includes(scope)),
     bearer_methods_supported: ['header'],
     resource_name: 'GoToGym Developers MCP',
   });
