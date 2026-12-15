@@ -30,7 +30,8 @@ export const INTEGRATION_DOCS: Record<IntegrationDocTopic, string> = {
     'Con sesión GoToGym (MCP_ACCEPT_CENTRAL_TOKENS=true): las mismas más generate_business_report.',
   ].join('\n'),
   data_status: [
-    'Estado de los datos: get_coach_context y get_aggregate_metrics (token OAuth) aún no están conectadas a datos reales: el MCP no las ofrece todavía y los endpoints REST responden DATA_SOURCE_UNAVAILABLE; para datos reales usa tu sesión GoToGym. No existen datos de ejemplo en el producto.',
-    'No deben usarse para decisiones sobre personas. El bienestar corporativo real se consulta desde la API central de GoToGym.',
+    "Data status: with a personal consent (profile.read and wellbeing.read) the MCP returns only the connected person's own Quantum Coach context through get_my_coach_context. Organization-level indicators are not offered to this kind of connection, and no sample or simulated data exists in the product.",
+    'Estado de los datos: con un consentimiento personal el MCP solo entrega el contexto propio de la persona conectada (get_my_coach_context). Los indicadores de empresa no se ofrecen a este tipo de conexión y no existen datos de ejemplo en el producto.',
+    'No deben usarse para decisiones sobre personas.',
   ].join('\n'),
 };
