@@ -58,7 +58,10 @@ export async function registerPublicClient(metadata: Record<string, unknown>, so
   if (!grants.every(grant => grant === 'authorization_code' || grant === 'refresh_token')) {
     throw new RegistrationError('invalid_client_metadata', 'grant_types no admitido.');
   }
-  const requested = typeof metadata.scope === 'string' && metadata.scope.trim() ? metadata.scope.trim().split(/\s+/) : ['profile.read'];
+  // Hosts such as ChatGPT register without a `scope` field. They must not be left with only profile.read (which hides every
+  // wellbeing tool): without a request they get the scopes this server advertises to dynamic clients. Consent is still
+  // asked per scope at authorization time, so registering grants no data.
+  const requested = typeof metadata.scope === 'string' && metadata.scope.trim() ? metadata.scope.trim().split(/\s+/) : [...ALLOWED_SCOPES];
   const named = requested.filter(scope => scope !== 'openid');
   if (!named.every(scope => isDeveloperScope(scope))) {
     throw new RegistrationError('invalid_client_metadata', `Scopes desconocidos. Permitidos: ${ALLOWED_SCOPES.join(' ')}.`);
