@@ -37,7 +37,7 @@ describe('registro dinámico (RFC 7591) y metadatos', () => {
   it('un host que pide todos los scopes anunciados (Codex) se registra con solo los que puede tener', async () => {
     const res = await request(app).post('/oauth/register').send({ ...registration, scope: 'openid profile.read wellbeing.read metrics.read analytics.read organization.read devices.read documents.read' });
     expect(res.status).toBe(201);
-    expect(res.body.scope).toBe('profile.read wellbeing.read');
+    expect(res.body.scope).toBe('profile.read wellbeing.read organization.read');
     const only = await request(app).post('/oauth/register').send({ ...registration, scope: 'analytics.read' });
     expect(only.status).toBe(201);
     expect(only.body.scope).toBe('profile.read');
@@ -149,7 +149,7 @@ describe('host que pide todos los scopes anunciados (Codex)', () => {
     const redirect = 'http://127.0.0.1:50934/callback/abc';
     const all = 'openid profile.read wellbeing.read metrics.read analytics.read organization.read devices.read documents.read';
     const client = (await request(app).post('/oauth/register').send({ client_name: 'Codex', redirect_uris: [redirect], scope: all })).body;
-    expect(client.scope).toBe('profile.read wellbeing.read');
+    expect(client.scope).toBe('profile.read wellbeing.read organization.read');
     const session = issueIdentitySession(personalUser('22222222-3333-4444-8555-666666666666', 'ana@empresa.co'));
     const bearer = { Authorization: `Bearer ${session.token}` };
     const query = new URLSearchParams({ client_id: client.client_id, redirect_uri: redirect, scope: all, code_challenge: challenge, code_challenge_method: 'S256', state: 'st' });
@@ -162,6 +162,30 @@ describe('host que pide todos los scopes anunciados (Codex)', () => {
     const tokens = await request(app).post('/oauth/token').send({ grant_type: 'authorization_code', client_id: client.client_id, code, redirect_uri: redirect, code_verifier: verifier });
     expect(tokens.status).toBe(200);
     expect(tokens.body.scope).toBe('profile.read wellbeing.read');
+  });
+
+  it('un operador de empresa recibe también organization.read; una persona sin empresa, no, y sin error', async () => {
+    const redirect = 'https://chatgpt.com/connector/oauth/callback';
+    const all = 'openid profile.read wellbeing.read organization.read';
+    const client = (await request(app).post('/oauth/register').send({ client_name: 'ChatGPT', redirect_uris: [redirect], scope: all })).body;
+    const grant = async (user: ReturnType<typeof personalUser>, tag: string) => {
+      const verifier = tag.repeat(64).slice(0, 64);
+      const challenge = require('crypto').createHash('sha256').update(verifier).digest('base64url');
+      const bearer = { Authorization: `Bearer ${issueIdentitySession(user).token}` };
+      const query = new URLSearchParams({ client_id: client.client_id, redirect_uri: redirect, scope: all, code_challenge: challenge, code_challenge_method: 'S256', state: 'st' });
+      const first = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+      expect(first.status).toBe(200);
+      await request(app).post(`/api/v1/consents/${first.body.data.consentId}/authorize`).set(bearer).send({});
+      const second = await request(app).get(`/oauth/authorize?${query}`).set(bearer);
+      const code = new URL(second.body.data.redirectUrl).searchParams.get('code');
+      const tokens = await request(app).post('/oauth/token').send({ grant_type: 'authorization_code', client_id: client.client_id, code, redirect_uri: redirect, code_verifier: verifier });
+      expect(tokens.status).toBe(200);
+      return tokens.body.scope as string;
+    };
+    const persona = personalUser('44444444-5555-4666-8777-888888888888', 'ana@empresa.co');
+    expect(await grant(persona, 'p')).toBe('profile.read wellbeing.read');
+    const operador = { ...personalUser('55555555-6666-4777-8888-999999999999', 'op@empresa.co'), role: 'company_owner' as const };
+    expect(await grant(operador, 'o')).toBe('profile.read wellbeing.read organization.read');
   });
 
   it('una aplicación registrada que pide scopes de más sigue siendo rechazada', async () => {
