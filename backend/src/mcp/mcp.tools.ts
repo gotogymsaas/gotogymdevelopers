@@ -235,7 +235,7 @@ export const MCP_TOOLS: McpTool[] = [
   {
     name: 'get_my_coach_context',
     title: 'Mi contexto del Quantum Coach',
-    description: 'Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa. Por defecto devuelve un resumen (rangos de edad, peso y estatura, sin correo ni texto de documentos). Usa detail="full" solo si la persona pide ver el detalle completo, incluido el texto de sus documentos.',
+    description: 'Returns the connected user\'s own Quantum Coach context: age, weight and height ranges, wellbeing goal, activity level, wellbeing scores and happiness index. Call it whenever the user asks to see their own Quantum Coach context, profile, wellbeing or happiness index (for example "Show me my Quantum Coach context"). Summary by default; detail="full" only if the user explicitly asks for it. Does not require belonging to a company. Tu propia información autorizada del Quantum Coach personal. No requiere pertenecer a una empresa. Por defecto devuelve un resumen (rangos de edad, peso y estatura, sin correo ni texto de documentos). Usa detail="full" solo si la persona pide ver el detalle completo, incluido el texto de sus documentos.',
     central: true,
     oauthBridge: true,
     inputSchema: {
