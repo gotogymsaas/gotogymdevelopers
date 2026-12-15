@@ -9,7 +9,7 @@ import { isDeveloperScope, type DeveloperScope } from '../types/developer-scopes
  */
 const applications = new ApplicationRepository();
 const DYNAMIC_OWNER = 'dynamic-clients';
-const ALLOWED_SCOPES: DeveloperScope[] = ['profile.read', 'wellbeing.read'];
+const ALLOWED_SCOPES: DeveloperScope[] = ['profile.read', 'wellbeing.read', 'organization.read'];
 export const DYNAMIC_CLIENT_SCOPES: readonly DeveloperScope[] = ALLOWED_SCOPES;
 const MAX_REDIRECTS = 5;
 const MAX_DYNAMIC_CLIENTS = 500;

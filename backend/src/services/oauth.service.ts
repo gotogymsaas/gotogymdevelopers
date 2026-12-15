@@ -82,11 +82,14 @@ const normalizeScopes = (scope: unknown, role = 'integrator' as AuthUser['role']
  * request is narrowed to the scopes it holds, so the person consents to exactly those and the token carries them.
  * Registered applications keep strict validation: asking for more than they hold is still an error.
  */
-const clampForDynamicClient = async (clientId: string, scope: string): Promise<string> => {
+const clampForDynamicClient = async (clientId: string, scope: string, role?: AuthUser['role']): Promise<string> => {
   const application = await applicationRepo.findByClientId(clientId);
   if (!application || application.ownerOrganizationId !== 'dynamic-clients') return scope;
   const allowed = expandDeveloperScopes(application.authorizedScopes);
-  const kept = scope.split(' ').filter(Boolean).filter(item => (allowed as string[]).includes(item));
+  // The host asks for everything it knows; each person only receives what the client holds AND their role allows
+  // (an end user asking for organization.read is narrowed down, not rejected, so personal connections keep working).
+  const roleAllows = (item: string) => !role || !isDeveloperScope(item) || DEVELOPER_SCOPE_DEFINITIONS[item].allowedRoles.includes(role);
+  const kept = scope.split(' ').filter(Boolean).filter(item => (allowed as string[]).includes(item) && roleAllows(item));
   return (kept.length > 0 ? kept : ['profile.read']).join(' ');
 };
 
@@ -324,7 +327,7 @@ export async function createAuthorizationCode(input: {
     throw badRequest('Only S256 PKCE is supported');
   }
 
-  const requestedScopes = normalizeScopes(await clampForDynamicClient(input.clientId, input.scope.replace(/\bopenid\b/g, '').trim()), input.actor.role);
+  const requestedScopes = normalizeScopes(await clampForDynamicClient(input.clientId, input.scope.replace(/\bopenid\b/g, '').trim(), input.actor.role), input.actor.role);
   await assertClientScopes(input.clientId, requestedScopes);
   await assertRedirectUri(input.clientId, input.redirectUri);
   const consentDecision = await ensureAuthorizedConsent({
