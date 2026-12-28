@@ -4,14 +4,14 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import AuthorizePage, { PENDING_AUTHORIZE_KEY } from '../../pages/AuthorizePage';
 import * as service from '../services/oauthConsentService';
 
-jest.mock('../../auth/rbac', () => ({ getNodeToken: jest.fn() }));
+jest.mock('../../auth/rbac', () => ({ getNodeToken: jest.fn(), getStoredSession: jest.fn(), clearStoredSession: jest.fn() }));
 jest.mock('../../auth/identity', () => ({ identityApiOrigin: () => 'https://api.example' }));
-const rbac = jest.requireMock('../../auth/rbac') as { getNodeToken: jest.Mock };
+const rbac = jest.requireMock('../../auth/rbac') as { getNodeToken: jest.Mock; getStoredSession: jest.Mock };
 
 const query = '?client_id=c1&redirect_uri=https%3A%2F%2Fapp.example%2Fcb&scope=profile.read&code_challenge=abc&code_challenge_method=S256&state=st';
 const renderPage = () => render(<MemoryRouter initialEntries={['/authorize']}><Routes><Route path="/authorize" element={<AuthorizePage />} /><Route path="/login" element={<p>pantalla de login</p>} /></Routes></MemoryRouter>);
 
-beforeEach(() => { sessionStorage.clear(); window.history.pushState({}, '', '/authorize' + query); rbac.getNodeToken.mockReset(); });
+beforeEach(() => { sessionStorage.clear(); window.history.pushState({}, '', '/authorize' + query); rbac.getNodeToken.mockReset(); rbac.getStoredSession.mockReset(); });
 
 describe('AuthorizePage', () => {
   it('sin sesión guarda la solicitud y envía al login', () => {
@@ -44,6 +44,15 @@ describe('AuthorizePage', () => {
     global.fetch = jest.fn(async () => ({ ok: false, status: 401, json: async () => ({}) })) as never;
     renderPage();
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Tu sesión expiró'));
+  });
+
+  it('con sesión de contraseña sin token de Developers pide el acceso universal', async () => {
+    rbac.getNodeToken.mockReturnValue('tok');
+    rbac.getStoredSession.mockReturnValue({ token: 'tok', refreshToken: 'ref' });
+    global.fetch = jest.fn(async () => ({ ok: false, status: 401, json: async () => ({}) })) as never;
+    renderPage();
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Continuar con GoToGym'));
+    expect(screen.getByRole('button', { name: 'Continuar con GoToGym' })).toBeInTheDocument();
   });
 });
 

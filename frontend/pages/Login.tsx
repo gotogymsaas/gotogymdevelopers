@@ -1,4 +1,4 @@
-import { identityAvailable, startIdentity, finishIdentity, provisionIdentity, IdentityNotLinkedError, LINK_ACCOUNT_URL, type ProvisionOffer } from '../auth/identity';
+import { identityAvailable, startIdentity, finishIdentity, provisionIdentity, linkPasswordSession, IdentityNotLinkedError, LINK_ACCOUNT_URL, type ProvisionOffer } from '../auth/identity';
 import React, { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { loginWithApi } from '../auth/rbac';
@@ -122,6 +122,7 @@ const Login: React.FC<LoginProps> = ({ isAuthenticated, onLogin }) => {
         return;
       }
 
+      await linkPasswordSession(session);
       onLogin();
       navigate('/dashboard', { replace: true });
     } finally {

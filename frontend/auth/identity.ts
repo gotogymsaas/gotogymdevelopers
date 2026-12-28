@@ -99,3 +99,17 @@ export async function provisionIdentity(acceptedTerms: boolean): Promise<boolean
   if (!response.ok) throw new Error('No se pudo crear tu cuenta en este momento. Inténtalo de nuevo.');
   return installSession(await response.json());
 }
+
+/**
+ * A password login only yields the central API token, which Developers (OAuth, consents) rejects.
+ * Adds the Developers token to that session. Fail soft: the login itself stays valid.
+ */
+export async function linkPasswordSession(session: AuthSession): Promise<void> {
+  if (!session.refreshToken) return; // Only central API sessions carry a refresh token here.
+  try {
+    const response = await fetch(base() + '/password-session', { method: 'POST', headers: { Authorization: `Bearer ${session.token}` }, cache: 'no-store' });
+    if (!response.ok) return;
+    const token = (await response.json())?.data?.token;
+    if (typeof token === 'string' && token) setStoredSession({ ...session, nodeToken: token });
+  } catch { /* The authorization page explains what to do without a Developers token. */ }
+}

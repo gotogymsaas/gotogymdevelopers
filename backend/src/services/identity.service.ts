@@ -320,5 +320,28 @@ export async function provision(ticket: string, verifier: string, seal: string, 
   const profile = openProfile(seal, subject);
   return finishCentral(subject, await centralProvision(profile));
 }
+/**
+ * Developers session for a person who signed in with email and password against the central API.
+ * The central API validates their bearer and answers which identity is linked; email is never used to match.
+ */
+export async function passwordSession(access: string) {
+  if (!centralEnabled() || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(access)) throw new Error('identity_password_session');
+  const url = httpsUrl(new URL('link/', httpsUrl(process.env.CENTRAL_SESSION_EXCHANGE_URL)).toString());
+  const body = JSON.stringify({ issuer: config().issuer, nonce: randomUUID() });
+  const stamp = String(Math.floor(Date.now() / 1000));
+  const signature = createHmac('sha256', process.env.CENTRAL_SESSION_HMAC_KEY as string).update(stamp + '.' + body).digest('hex');
+  const response = await fetch(url, {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${access}`, 'X-GTG-Dev-Timestamp': stamp, 'X-GTG-Dev-Signature': signature },
+    body,
+  });
+  if (response.status === 403) throw new Error('identity_central_not_linked');
+  if (response.status === 401) throw new Error('identity_central_token');
+  if (!response.ok) throw new Error('identity_central_unavailable');
+  const payload = await response.json() as any;
+  if (!payload || payload.success !== true || typeof payload.oid !== 'string' || !payload.oid) throw new Error('identity_central_invalid');
+  const { central: _central, ...local } = await finishCentral(payload.oid, { access, refresh: '', user: { email: payload.email } });
+  return local;
+}
 export function frontendOrigin() { return new URL(config().frontend).origin; }
 

@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { getNodeToken } from '../auth/rbac';
+import { clearStoredSession, getNodeToken } from '../auth/rbac';
+import { startIdentity } from '../auth/identity';
 import {
-  AuthorizeError, SCOPE_LABELS, approveConsent, deniedRedirect, hasRequiredParams, rejectConsent, requestAuthorization,
+  AuthorizeError, UniversalLoginRequired, SCOPE_LABELS, approveConsent, deniedRedirect, hasRequiredParams, rejectConsent, requestAuthorization,
   type AuthorizeOutcome,
 } from '../src/services/oauthConsentService';
 
@@ -12,6 +13,7 @@ const AuthorizePage: React.FC = () => {
   const [outcome, setOutcome] = useState<Extract<AuthorizeOutcome, { kind: 'consent' }> | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [needsUniversal, setNeedsUniversal] = useState(false);
   const started = useRef(false);
   const params = new URLSearchParams(window.location.search);
   const signedIn = Boolean(getNodeToken());
@@ -22,7 +24,7 @@ const AuthorizePage: React.FC = () => {
     started.current = true;
     requestAuthorization(params)
       .then(result => { if (result.kind === 'redirect') window.location.assign(result.url); else setOutcome(result); })
-      .catch(err => setError(err instanceof AuthorizeError ? err.message : 'No pudimos completar la autorización. Vuelve a abrir la solicitud.'));
+      .catch(err => { setNeedsUniversal(err instanceof UniversalLoginRequired); setError(err instanceof AuthorizeError ? err.message : 'No pudimos completar la autorización. Vuelve a abrir la solicitud.'); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, valid]);
 
@@ -31,6 +33,12 @@ const AuthorizePage: React.FC = () => {
     sessionStorage.setItem(PENDING_AUTHORIZE_KEY, window.location.pathname + window.location.search);
     return <Navigate to="/login" replace />;
   }
+
+  const continueWithGoToGym = () => {
+    sessionStorage.setItem(PENDING_AUTHORIZE_KEY, window.location.pathname + window.location.search);
+    clearStoredSession();
+    void startIdentity().catch(() => setError('No pudimos iniciar sesión con GoToGym. Vuelve a abrir la solicitud original.'));
+  };
 
   const decide = async (approve: boolean) => {
     if (!outcome || busy) return;
@@ -56,6 +64,7 @@ const AuthorizePage: React.FC = () => {
     <main style={shell}>
       <h1>Revisa quién tendrá acceso</h1>
       {error && <p role="alert" style={{ color: '#ff8a8a' }}>{error}</p>}
+      {needsUniversal && <button type="button" onClick={continueWithGoToGym} style={{ ...button, background: '#d4b46a', color: '#111' }}>Continuar con GoToGym</button>}
       {!outcome && !error && <p role="status">Verificando la solicitud…</p>}
       {outcome && (
         <>
