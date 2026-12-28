@@ -35,6 +35,17 @@ router.post('/exchange', async (req, res) => {
     res.status(400).json({ error: 'identity_exchange_failed' });
   }
 });
+router.post('/password-session', async (req, res) => {
+  try {
+    if (req.get('origin') !== identity.frontendOrigin()) { res.status(403).json({ error: 'identity_origin' }); return; }
+    const access = /^Bearer (.+)$/i.exec(req.get('authorization') || '')?.[1] || '';
+    res.json({ success: true, data: await identity.passwordSession(access) });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : '';
+    if (code === 'identity_central_not_linked') { res.status(409).json({ error: 'identity_not_linked' }); return; }
+    res.status(code === 'identity_central_token' ? 401 : 400).json({ error: 'identity_password_session_failed' });
+  }
+});
 router.post('/provision', async (req, res) => {
   try {
     if (req.get('origin') !== identity.frontendOrigin()) { res.status(403).json({ error: 'identity_origin' }); return; }
